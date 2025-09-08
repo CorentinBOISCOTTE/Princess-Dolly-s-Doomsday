@@ -79,3 +79,4 @@ Thumbs.db.meta
 # Log files can be ignored.
 fmod_editor.log
 ProjectSettings/ShaderGraphSettings.asset
+Assets/Scenes/UIManager.unitypackage.meta
