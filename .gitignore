@@ -77,3 +77,4 @@ Thumbs.db.meta
 # VS Code
 *.vscode
 .idea
+ProjectSettings/ShaderGraphSettings.asset
