@@ -25,8 +25,6 @@ public class PlayerController : MonoBehaviour
         Gravity();
         Jump();
         Move();
-        
-        Debug.Log(playerVelocity);
     }
 
     private void Gravity()
