@@ -1,0 +1,372 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using GUID = FMOD.GUID;
+
+namespace FMODUnity
+{
+    public class CreateEventPopup : EditorWindow
+    {
+        private List<BankEntry> banks;
+        private string currentFilter = "";
+        private FolderEntry currentFolder;
+        private string eventFolder = "/";
+        private string eventName = "";
+        private bool isConnected;
+
+        private int lastHover;
+
+        private SerializedProperty outputProperty;
+        private bool resetCursor = true;
+
+        private FolderEntry rootFolder;
+        private Vector2 scrollPos;
+        private Rect scrollRect;
+        private int selectedBank;
+
+        public void OnGUI()
+        {
+            Texture2D borderIcon = EditorUtils.LoadImage("Border.png");
+            GUIStyle border = new(GUI.skin.box);
+            border.normal.background = borderIcon;
+            GUI.Box(new Rect(1, 1, position.width - 1, position.height - 1), GUIContent.none, border);
+
+            if (Event.current.type == EventType.Layout) isConnected = EditorUtils.IsConnectedToStudio();
+
+            if (!isConnected)
+            {
+                ShowNotification(new GUIContent("FMOD Studio not running"));
+                return;
+            }
+
+            RemoveNotification();
+
+            if (rootFolder == null)
+            {
+                BuildTree();
+                currentFolder = rootFolder;
+            }
+
+            Texture2D arrowIcon = EditorUtils.LoadImage("ArrowIcon.png");
+            Texture2D hoverIcon = EditorUtils.LoadImage("SelectedAlt.png");
+
+            FolderEntry nextEntry = currentFolder;
+
+            var filteredEntries = currentFolder.entries.FindAll(x =>
+                x.name.StartsWith(currentFilter, StringComparison.CurrentCultureIgnoreCase));
+
+            // Process key strokes for the folder list
+            {
+                if (Event.current.keyCode == KeyCode.UpArrow)
+                {
+                    if (Event.current.type == EventType.KeyDown)
+                    {
+                        lastHover = Math.Max(lastHover - 1, 0);
+                        if (filteredEntries[lastHover].rect.y < scrollPos.y)
+                            scrollPos.y = filteredEntries[lastHover].rect.y;
+                    }
+
+                    Event.current.Use();
+                }
+
+                if (Event.current.keyCode == KeyCode.DownArrow)
+                {
+                    if (Event.current.type == EventType.KeyDown)
+                    {
+                        lastHover = Math.Min(lastHover + 1, filteredEntries.Count - 1);
+                        if (filteredEntries[lastHover].rect.y + filteredEntries[lastHover].rect.height >
+                            scrollPos.y + scrollRect.height)
+                            scrollPos.y = filteredEntries[lastHover].rect.y - scrollRect.height +
+                                          filteredEntries[lastHover].rect.height * 2;
+                    }
+
+                    Event.current.Use();
+                }
+
+                if (Event.current.keyCode == KeyCode.RightArrow)
+                {
+                    if (Event.current.type == EventType.KeyDown)
+                        nextEntry = filteredEntries[lastHover];
+                    Event.current.Use();
+                }
+
+                if (Event.current.keyCode == KeyCode.LeftArrow)
+                {
+                    if (Event.current.type == EventType.KeyDown)
+                        if (currentFolder.parent != null)
+                            nextEntry = currentFolder.parent;
+                    Event.current.Use();
+                }
+            }
+
+            var disabled = eventName.Length == 0;
+            EditorGUI.BeginDisabledGroup(disabled);
+            if (GUILayout.Button("Create Event"))
+            {
+                CreateEventInStudio();
+                Close();
+            }
+
+            EditorGUI.EndDisabledGroup();
+
+            {
+                GUI.SetNextControlName("name");
+
+                EditorGUILayout.LabelField("Name");
+                eventName = EditorGUILayout.TextField(eventName);
+            }
+
+            {
+                EditorGUILayout.LabelField("Bank");
+                selectedBank = EditorGUILayout.Popup(selectedBank, banks.Select(x => x.name).ToArray());
+            }
+
+            var updateEventPath = false;
+            {
+                GUI.SetNextControlName("folder");
+                EditorGUI.BeginChangeCheck();
+                EditorGUILayout.LabelField("Path");
+                eventFolder = GUILayout.TextField(eventFolder);
+                if (EditorGUI.EndChangeCheck()) updateEventPath = true;
+            }
+
+            if (resetCursor)
+            {
+                resetCursor = false;
+
+                TextEditor textEditor =
+                    (TextEditor)GUIUtility.GetStateObject(typeof(TextEditor), GUIUtility.keyboardControl);
+                if (textEditor != null) textEditor.MoveCursorToPosition(new Vector2(9999, 9999));
+            }
+
+            // Draw the current folder as a title bar, click to go back one level
+            {
+                Rect currentRect = EditorGUILayout.GetControlRect();
+
+                GUIStyle bg = new(GUI.skin.box);
+                Rect bgRect = new(currentRect);
+                bgRect.x = 2;
+                bgRect.width = position.width - 4;
+                GUI.Box(bgRect, GUIContent.none, bg);
+
+                Rect textureRect = currentRect;
+                textureRect.width = arrowIcon.width;
+                if (currentFolder.name != null)
+                    GUI.DrawTextureWithTexCoords(textureRect, arrowIcon, new Rect(1, 1, -1, -1));
+
+                Rect labelRect = currentRect;
+                labelRect.x += arrowIcon.width;
+                labelRect.width -= arrowIcon.width;
+                GUI.Label(labelRect, currentFolder.name != null ? currentFolder.name : "Folders",
+                    EditorStyles.boldLabel);
+
+                if (Event.current.type == EventType.MouseDown && currentRect.Contains(Event.current.mousePosition) &&
+                    currentFolder.parent != null)
+                {
+                    nextEntry = currentFolder.parent;
+                    Event.current.Use();
+                }
+            }
+
+            GUIStyle normal = new(GUI.skin.label);
+            normal.padding.left = 14;
+            GUIStyle hover = new(normal);
+            hover.normal.background = hoverIcon;
+
+            scrollPos = EditorGUILayout.BeginScrollView(scrollPos, false, false);
+
+            for (var i = 0; i < filteredEntries.Count; i++)
+            {
+                FolderEntry entry = filteredEntries[i];
+                GUIContent content = new(entry.name);
+                Rect rect = EditorGUILayout.GetControlRect();
+                if ((rect.Contains(Event.current.mousePosition) && Event.current.type == EventType.MouseMove) ||
+                    i == lastHover)
+                {
+                    lastHover = i;
+
+                    GUI.Label(rect, content, hover);
+                    if (rect.Contains(Event.current.mousePosition) && Event.current.type == EventType.MouseDown)
+                        nextEntry = entry;
+                }
+                else
+                {
+                    GUI.Label(rect, content, normal);
+                }
+
+                Rect textureRect = rect;
+                textureRect.x = textureRect.width - arrowIcon.width;
+                textureRect.width = arrowIcon.width;
+                GUI.DrawTexture(textureRect, arrowIcon);
+
+                if (Event.current.type == EventType.Repaint) entry.rect = rect;
+            }
+
+            EditorGUILayout.EndScrollView();
+
+            if (Event.current.type == EventType.Repaint) scrollRect = GUILayoutUtility.GetLastRect();
+
+            if (currentFolder != nextEntry)
+            {
+                lastHover = 0;
+                currentFolder = nextEntry;
+                UpdateTextFromList();
+                Repaint();
+            }
+
+            if (updateEventPath) UpdateListFromText();
+
+            if (Event.current.type == EventType.MouseMove) Repaint();
+        }
+
+        internal void SelectEvent(SerializedProperty property)
+        {
+            outputProperty = property;
+        }
+
+        private void BuildTree()
+        {
+            var rootGuid = EditorUtils.GetScriptOutput("studio.project.workspace.masterEventFolder.id");
+            rootFolder = new FolderEntry();
+            rootFolder.guid = rootGuid;
+            BuildTreeItem(rootFolder);
+            wantsMouseMove = true;
+            banks = new List<BankEntry>();
+
+            const string buildBankTreeFunc =
+                @"function() {
+                    var output = """";
+                    const items = [ studio.project.workspace.masterBankFolder ];
+                    while (items.length > 0) {
+                        var currentItem = items.shift();
+                        if (currentItem.isOfType(""BankFolder"")) {
+                            currentItem.items.reverse().forEach(function(val) {
+                                items.unshift(val);
+                            });
+                        } else {
+                            output += "","" + currentItem.id + currentItem.getPath().replace(""bank:/"", """");
+                        }
+                    }
+                    return output;
+                }";
+
+            var bankList = EditorUtils.GetScriptOutput(string.Format("({0})()", buildBankTreeFunc));
+            var bankListSplit = bankList.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+            foreach (var bank in bankListSplit)
+            {
+                BankEntry entry = new();
+                entry.guid = bank.Substring(0, 38);
+                entry.name = bank.Substring(38);
+                banks.Add(entry);
+            }
+        }
+
+        private void BuildTreeItem(FolderEntry entry)
+        {
+            // lookup the entry
+            EditorUtils.GetScriptOutput(string.Format("cur = studio.project.lookup(\"{0}\");", entry.guid));
+
+            // get child count
+            var itemCountString = EditorUtils.GetScriptOutput("cur.items.length;");
+            int itemCount;
+            int.TryParse(itemCountString, out itemCount);
+
+            // iterate children looking for folder
+            for (var item = 0; item < itemCount; item++)
+            {
+                EditorUtils.GetScriptOutput(string.Format("child = cur.items[{0}]", item));
+
+                // check if it's a folder
+                var isFolder = EditorUtils.GetScriptOutput("child.isOfExactType(\"EventFolder\")");
+                if (isFolder == "false") continue;
+
+                // Get guid and name
+                var info = EditorUtils.GetScriptOutput("child.id + child.name");
+
+                FolderEntry childEntry = new();
+                childEntry.guid = info.Substring(0, 38);
+                childEntry.name = info.Substring(38);
+                childEntry.parent = entry;
+                entry.entries.Add(childEntry);
+            }
+
+            // Recurse for child entries
+            foreach (FolderEntry childEntry in entry.entries) BuildTreeItem(childEntry);
+        }
+
+        private void CreateEventInStudio()
+        {
+            var eventGuid = EditorUtils.CreateStudioEvent(eventFolder, eventName);
+
+            if (!string.IsNullOrEmpty(eventGuid))
+            {
+                EditorUtils.GetScriptOutput(string.Format(
+                    "studio.project.lookup(\"{0}\").relationships.banks.add(studio.project.lookup(\"{1}\"));",
+                    eventGuid, banks[selectedBank].guid));
+                EditorUtils.GetScriptOutput("studio.project.build();");
+
+                if (!eventFolder.EndsWith("/")) eventFolder += "/";
+
+                var fullPath = "event:" + eventFolder + eventName;
+                outputProperty.SetEventReference(GUID.Parse(eventGuid), fullPath);
+                EditorUtils.UpdateParamsOnEmitter(outputProperty.serializedObject, fullPath);
+                outputProperty.serializedObject.ApplyModifiedProperties();
+            }
+        }
+
+        private void UpdateListFromText()
+        {
+            var endFolders = eventFolder.LastIndexOf("/");
+            currentFilter = eventFolder.Substring(endFolders + 1);
+
+            var folders = eventFolder.Split(new[] { '/' }, StringSplitOptions.RemoveEmptyEntries);
+            FolderEntry entry = rootFolder;
+            int i;
+            for (i = 0; i < folders.Length; i++)
+            {
+                FolderEntry newEntry = entry.entries.Find(x =>
+                    x.name.Equals(folders[i], StringComparison.CurrentCultureIgnoreCase));
+                if (newEntry == null) break;
+                entry = newEntry;
+            }
+
+            currentFolder = entry;
+
+            // Treat an exact filter match as being in that folder and clear the filter
+            if (entry.name != null && entry.name.Equals(currentFilter, StringComparison.CurrentCultureIgnoreCase))
+                currentFilter = "";
+        }
+
+        private void UpdateTextFromList()
+        {
+            var path = "";
+            FolderEntry entry = currentFolder;
+            while (entry.parent != null)
+            {
+                path = entry.name + "/" + path;
+                entry = entry.parent;
+            }
+
+            eventFolder = "/" + path;
+            resetCursor = true;
+            currentFilter = "";
+        }
+
+        private class FolderEntry
+        {
+            public readonly List<FolderEntry> entries = new();
+            public string guid;
+            public string name;
+            public FolderEntry parent;
+            public Rect rect;
+        }
+
+        private class BankEntry
+        {
+            public string guid;
+            public string name;
+        }
+    }
+}
