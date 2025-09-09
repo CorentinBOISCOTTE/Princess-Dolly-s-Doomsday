@@ -1,10 +1,11 @@
+using System.Collections;
 using UnityEngine;
 
 
 public class WeaponBase : MonoBehaviour
 {
     [Tooltip("The number of bullets shots (per minute)")] [SerializeField] protected float fireRate = 0.1f;
-    [Tooltip("The reload time (in seconds)")] [SerializeField] protected float reloadTime = 0.1f;
+    [Tooltip("The reload time (in seconds)")] [SerializeField] protected float reloadTime = 1.0f;
     [Tooltip("The default damage value for this weapon")] [SerializeField] protected int defaultDamage = 100;
     [Tooltip("The max critical damage multiplier (1 = default)")] [SerializeField] protected float damageMultiplier = 2.0f;
     [Tooltip("The max weapon range")] [SerializeField] protected float maxWeaponRange = 500.0f;
@@ -56,14 +57,12 @@ public class WeaponBase : MonoBehaviour
     
     public virtual void OnReload()
     {
-        if (m_isReloading)
+        if (!m_canReload)
             return;
         
         m_isReloading = true;
         m_canReload = false;
         m_canShoot = false;
-        
-        
         
         m_isReloading = false;
         m_canReload = true;

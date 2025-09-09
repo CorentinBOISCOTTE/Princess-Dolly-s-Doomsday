@@ -169,6 +169,7 @@ GameObject:
   - component: {fileID: 199821801}
   - component: {fileID: 199821802}
   - component: {fileID: 199821803}
+  - component: {fileID: 199821804}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -332,6 +333,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_maxLife: 10
+--- !u!114 &199821804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 199821796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa17ff53fc0801748b8aa2dfa33d6077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fireRate: 0.1
+  reloadTime: 0.1
+  defaultDamage: 100
+  damageMultiplier: 2
+  maxWeaponRange: 500
+  magazineSize: 5
+  maxAmmoCount: 130
+  defaultAmmoCount: 100
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
