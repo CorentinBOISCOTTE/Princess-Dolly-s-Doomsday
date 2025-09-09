@@ -60,10 +60,19 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Rotate",
+                    "name": "RotateX",
                     "type": "Value",
-                    "id": "b27b092b-61e1-484a-ae37-29a4cdbfde0b",
-                    "expectedControlType": "Vector2",
+                    "id": "7b00fa02-7441-424a-ab14-c2c4a6b8a620",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "RotateY",
+                    "type": "Value",
+                    "id": "ddae8df7-c942-485a-a782-704c92da972d",
+                    "expectedControlType": "Axis",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
@@ -171,6 +180,17 @@
                 },
                 {
                     "name": "",
+                    "id": "db99b708-d9ea-4244-8a4f-565fa674cb9b",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard",
+                    "action": "Pause_UnPause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "3f090fe7-ee81-4bc3-93e3-58740dbb0ae6",
                     "path": "<Gamepad>/rightShoulder",
                     "interactions": "",
@@ -226,23 +246,45 @@
                 },
                 {
                     "name": "",
-                    "id": "7dcb2e25-a393-4b3c-b2f5-8460b73bfbff",
-                    "path": "<Gamepad>/rightStick",
+                    "id": "b61c25eb-58a0-43b7-862a-8522db2d3fa4",
+                    "path": "<Gamepad>/rightStick/y",
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",
-                    "action": "Rotate",
+                    "action": "RotateX",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "65abd947-4802-4efa-90e5-41045a7d5982",
-                    "path": "<Mouse>/delta",
+                    "id": "204f67cc-f7c1-44db-8ed2-2a8add2c05da",
+                    "path": "<Mouse>/delta/y",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard",
-                    "action": "Rotate",
+                    "action": "RotateX",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a59b661f-1525-4e15-970a-10b25750178c",
+                    "path": "<Gamepad>/rightStick/x",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "RotateY",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "8b1f7cb1-c051-4838-b9ef-0f9d5f2cf6ad",
+                    "path": "<Mouse>/delta/x",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard",
+                    "action": "RotateY",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
