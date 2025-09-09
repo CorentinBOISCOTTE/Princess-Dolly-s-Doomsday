@@ -148,8 +148,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_agent: {fileID: 6821883987207676865}
   m_health: 40
-  m_damage: 10
-  m_speed: 1.5
+  m_damage: 15
+  m_speed: 2
   m_state: 0
   m_hitTimer: 1.5
   m_hitBox: {fileID: 9217363218013526653}
