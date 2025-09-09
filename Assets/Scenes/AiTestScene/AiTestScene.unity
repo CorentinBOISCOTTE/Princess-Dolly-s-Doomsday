@@ -957,6 +957,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemySmallFighter
       objectReference: {fileID: 0}
+    - target: {fileID: 7723020754284343539, guid: d8344f62044be3141bff643bf1f5a09b,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -979,6 +984,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: EnemyBigFighter
+      objectReference: {fileID: 0}
+    - target: {fileID: 4515975146365882255, guid: fee0593428cc7ea4b9b5d36ef3be24f9,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8370836828658059984, guid: fee0593428cc7ea4b9b5d36ef3be24f9,
         type: 3}

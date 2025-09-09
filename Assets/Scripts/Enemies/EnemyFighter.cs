@@ -11,8 +11,6 @@ public class EnemyFighter : EnemyBase
     [SerializeField] private TriggerDispatcher m_hitBox;
     [SerializeField] private TriggerDispatcher m_detectionBox;
     [SerializeField] private TriggerDispatcher m_looseDetectionBox;
-    [SerializeField] private PlayerCharacter m_player; // Player
-    [SerializeField] private string m_playerDetectionTag = "Player";
 
     private float m_currentHitTimer = 0f;
 
@@ -28,8 +26,10 @@ public class EnemyFighter : EnemyBase
         m_looseDetectionBox.OnExit += OnDetectionBoxExit;
     }
 
-    void Update()
+    protected override void Update()
     {
+        base.Update();
+        
         if (m_state == State.Idle)
         {
             m_agent.isStopped = true;
