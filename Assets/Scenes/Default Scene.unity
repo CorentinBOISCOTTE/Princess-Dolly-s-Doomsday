@@ -275,23 +275,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d2a6fb6f25e8344c84c32d0869305ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveAction: {fileID: 141315009327254156, guid: c8b2613e9ed231245b6e09f165b4409c,
+  m_moveAction: {fileID: 141315009327254156, guid: c8b2613e9ed231245b6e09f165b4409c,
     type: 3}
-  jumpAction: {fileID: -3439338250442394149, guid: c8b2613e9ed231245b6e09f165b4409c,
+  m_jumpAction: {fileID: -3439338250442394149, guid: c8b2613e9ed231245b6e09f165b4409c,
     type: 3}
-  rotateAction: {fileID: 4019557549187355229, guid: c8b2613e9ed231245b6e09f165b4409c,
+  m_rotateAction: {fileID: 4019557549187355229, guid: c8b2613e9ed231245b6e09f165b4409c,
     type: 3}
-  shootAction: {fileID: 5365949115054557323, guid: c8b2613e9ed231245b6e09f165b4409c,
+  m_shootAction: {fileID: 5365949115054557323, guid: c8b2613e9ed231245b6e09f165b4409c,
     type: 3}
-  reloadAction: {fileID: 381372104298195015, guid: c8b2613e9ed231245b6e09f165b4409c,
+  m_reloadAction: {fileID: 381372104298195015, guid: c8b2613e9ed231245b6e09f165b4409c,
     type: 3}
-  meleeAction: {fileID: 3214254442479366378, guid: c8b2613e9ed231245b6e09f165b4409c,
+  m_meleeAction: {fileID: 3214254442479366378, guid: c8b2613e9ed231245b6e09f165b4409c,
     type: 3}
-  pauseAction: {fileID: -6374493581652255678, guid: c8b2613e9ed231245b6e09f165b4409c,
+  m_pauseAction: {fileID: -6374493581652255678, guid: c8b2613e9ed231245b6e09f165b4409c,
     type: 3}
-  jumpForce: 1.5
-  movementSpeed: 5
-  controller: {fileID: 199821802}
+  m_jumpForce: 1.5
+  m_movementSpeed: 5
+  m_controller: {fileID: 199821802}
 --- !u!143 &199821802
 CharacterController:
   m_ObjectHideFlags: 0
@@ -474,11 +474,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 837e84e025526074d8637513bbe651a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  player: {fileID: 199821800}
-  smooth: 0
-  offset: {x: 0, y: 0.5, z: 0}
-  rotation: {x: 0, y: 0, z: 0}
-  rotateAction: {fileID: 4920603881023897032, guid: c8b2613e9ed231245b6e09f165b4409c,
+  m_player: {fileID: 199821800}
+  m_smoothValue: 0
+  m_offset: {x: 0, y: 0, z: 0}
+  m_rotation: {x: 0, y: 0, z: 0}
+  m_rotateAction: {fileID: 4920603881023897032, guid: c8b2613e9ed231245b6e09f165b4409c,
     type: 3}
 --- !u!1 &410087039
 GameObject:

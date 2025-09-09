@@ -7,15 +7,21 @@ public class PlayerCharacter : MonoBehaviour
     [SerializeField] private int m_maxLife;
 
     private int m_life = 0;
-    
-    // Start is called before the first frame update
-    void Start()
+
+    public void TakeDamage(int damage)
+    {
+        m_life -= damage;
+
+        if (m_life <= 0)
+            Die();
+    }
+
+    public void DealDamage(int damage)
     {
         
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Die()
     {
         
     }
