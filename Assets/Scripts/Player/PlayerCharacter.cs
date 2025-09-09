@@ -8,6 +8,10 @@ public class PlayerCharacter : MonoBehaviour
 
     private int m_life = 0;
 
+    private void Start()
+    {
+        m_life = m_maxLife;
+    }
     public void TakeDamage(int damage)
     {
         m_life -= damage;
@@ -23,6 +27,7 @@ public class PlayerCharacter : MonoBehaviour
 
     private void Die()
     {
-        
+        Debug.Log("Player Dead");
+        gameObject.SetActive(false);
     }
 }
