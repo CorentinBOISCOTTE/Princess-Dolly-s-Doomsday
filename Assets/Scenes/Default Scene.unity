@@ -168,6 +168,7 @@ GameObject:
   - component: {fileID: 199821797}
   - component: {fileID: 199821801}
   - component: {fileID: 199821802}
+  - component: {fileID: 199821803}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -275,13 +276,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d2a6fb6f25e8344c84c32d0869305ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveAction: {fileID: 141315009327254156, guid: c8b2613e9ed231245b6e09f165b4409c,
+  m_moveAction: {fileID: 141315009327254156, guid: c8b2613e9ed231245b6e09f165b4409c,
     type: 3}
-  jumpAction: {fileID: -3439338250442394149, guid: c8b2613e9ed231245b6e09f165b4409c,
+  m_jumpAction: {fileID: -3439338250442394149, guid: c8b2613e9ed231245b6e09f165b4409c,
     type: 3}
-  jumpForce: 1.5
-  movementSpeed: 5
-  controller: {fileID: 199821802}
+  m_rotateAction: {fileID: 4019557549187355229, guid: c8b2613e9ed231245b6e09f165b4409c,
+    type: 3}
+  m_shootAction: {fileID: 5365949115054557323, guid: c8b2613e9ed231245b6e09f165b4409c,
+    type: 3}
+  m_reloadAction: {fileID: 381372104298195015, guid: c8b2613e9ed231245b6e09f165b4409c,
+    type: 3}
+  m_meleeAction: {fileID: 3214254442479366378, guid: c8b2613e9ed231245b6e09f165b4409c,
+    type: 3}
+  m_pauseAction: {fileID: -6374493581652255678, guid: c8b2613e9ed231245b6e09f165b4409c,
+    type: 3}
+  m_jumpForce: 1.5
+  m_movementSpeed: 5
+  m_controller: {fileID: 199821802}
 --- !u!143 &199821802
 CharacterController:
   m_ObjectHideFlags: 0
@@ -308,6 +319,19 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &199821803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 199821796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 775f3931bc17b7f438cfb37a9b18b60c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_maxLife: 10
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -464,10 +488,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 837e84e025526074d8637513bbe651a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  player: {fileID: 199821800}
-  smooth: 0
-  offset: {x: 0, y: 0.5, z: 0}
-  rotation: {x: 0, y: 0, z: 0}
+  m_player: {fileID: 199821800}
+  m_smoothValue: 0
+  m_offset: {x: 0, y: 0, z: 0}
+  m_rotation: {x: 0, y: 0, z: 0}
+  m_rotateAction: {fileID: 4920603881023897032, guid: c8b2613e9ed231245b6e09f165b4409c,
+    type: 3}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -586,6 +612,52 @@ MonoBehaviour:
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
   m_SoftShadowQuality: 1
+--- !u!1 &411798937
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 411798939}
+  - component: {fileID: 411798938}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &411798938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411798937}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f5303a6fdc58a447b4ed33bdae3b2d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_XSensitivity: 100
+  m_YSensitivity: 100
+--- !u!4 &411798939
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411798937}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 7.2547956, y: -2.2668371, z: 1.7303102}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -750,3 +822,4 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 102508881}
   - {fileID: 199821800}
+  - {fileID: 411798939}

@@ -4,95 +4,200 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     [Header("Input Actions")]
-    [SerializeField] private InputActionReference moveAction;
-    [SerializeField] private InputActionReference jumpAction;
+    [SerializeField] private InputActionReference m_moveAction;
+    [SerializeField] private InputActionReference m_jumpAction;
+    [SerializeField] private InputActionReference m_rotateAction;
+    [SerializeField] private InputActionReference m_shootAction;
+    [SerializeField] private InputActionReference m_reloadAction;
+    [SerializeField] private InputActionReference m_meleeAction;
+    [SerializeField] private InputActionReference m_pauseAction;
     
     [Header("Movement")]
-    [SerializeField] private float jumpForce = 1.5f;
-    [SerializeField] private float movementSpeed = 5.0f;
+    [SerializeField] private float m_jumpForce = 1.5f;
+    [SerializeField] private float m_movementSpeed = 5.0f;
     
-    [SerializeField] private CharacterController controller;
+    [SerializeField] private CharacterController m_controller;
 
-    private readonly float gravityValue = -9.81f;
+    private readonly float m_gravityValue = -9.81f;
 
-    private bool groundedPlayer;
-    private Vector3 playerVelocity;
-    private Vector2 moveInput;
-    private bool canJump = false;
+    private bool m_groundedPlayer;
+    private Vector3 m_playerVelocity;
+    private Vector2 m_moveInput;
+    private bool m_canJump = false;
+    private float m_yRotation = 0f;
+    
+    private GameManager mGameManager;
+
+    private GameManager m_gameManager
+    {
+        get
+        {
+            if (mGameManager == null)
+                mGameManager = GameManager.Get;
+            return mGameManager;
+        }
+    }
+
 
     private void Update()
     {
+        if (!m_gameManager.isPlaying)
+            return;
+        
         Gravity();
         Jump();
         Move();
+        Rotate();
     }
 
     private void Gravity()
     {
-        groundedPlayer = controller.isGrounded;
-        if (groundedPlayer && playerVelocity.y < 0f)
+        m_groundedPlayer = m_controller.isGrounded;
+        if (m_groundedPlayer && m_playerVelocity.y < 0f)
         {
-            playerVelocity.y = -1f;
+            m_playerVelocity.y = -1f;
             return;
         }
         
         // Apply gravity
-        playerVelocity.y += gravityValue * Time.deltaTime;
+        m_playerVelocity.y += m_gravityValue * Time.deltaTime;
         
     }
 
     private void Jump()
     {
-        if (!canJump)
+        if (!m_canJump)
             return;
         
         // Jump
-        playerVelocity.y = Mathf.Sqrt(jumpForce * -2.0f * gravityValue);
-        canJump = false;
+        m_playerVelocity.y = Mathf.Sqrt(m_jumpForce * -2.0f * m_gravityValue);
+        m_canJump = false;
     }
 
     private void Move()
     {
         // Read input
-        Vector2 input = moveInput.normalized;
-        Vector3 move = new(input.x, 0, input.y);
+        Vector2 input = m_moveInput.normalized;
+        Vector3 move = transform.right * input.x + transform.forward * input.y;
+        move.y = 0f;
         move = Vector3.ClampMagnitude(move, 1f);
         
         // Combine horizontal and vertical movement
-        Vector3 finalMove = move * movementSpeed + playerVelocity.y * Vector3.up;
-        controller.Move(finalMove * Time.deltaTime);
+        Vector3 finalMove = move * m_movementSpeed + m_playerVelocity.y * Vector3.up;
+        m_controller.Move(finalMove * Time.deltaTime);
+    }
+    
+    private void Rotate()
+    {
+        float rotationAmount = m_yRotation * Time.deltaTime * m_gameManager.ySensitivity;
+        transform.Rotate(0f, rotationAmount, 0f, Space.Self);
     }
 
     private void OnEnable()
     {
-        moveAction.action.Enable();
-        jumpAction.action.Enable();
+        m_moveAction.action.Enable();
+        m_jumpAction.action.Enable();
+        m_rotateAction.action.Enable();
+        m_shootAction.action.Enable();
+        m_reloadAction.action.Enable();
+        m_meleeAction.action.Enable();
+        m_pauseAction.action.Enable();
 
-        moveAction.action.performed += OnMove;
-        moveAction.action.canceled += OnMove;
+        m_moveAction.action.performed += OnMove;
+        m_moveAction.action.canceled += OnMove;
         
-        jumpAction.action.performed += OnJump;
+        m_jumpAction.action.performed += OnJump;
+        
+        m_rotateAction.action.performed += OnRotate;
+        m_rotateAction.action.canceled += OnRotate;
+
+        m_shootAction.action.performed += OnShoot;
+        m_shootAction.action.canceled += OnStopShooting;
+        
+        m_reloadAction.action.performed += OnReload;
+        
+        m_meleeAction.action.performed += OnMelee;
+        
+        m_pauseAction.action.performed += OnPause;
     }
 
     private void OnDisable()
     {
-        moveAction.action.Disable();
-        jumpAction.action.Disable();
+        m_moveAction.action.Disable();
+        m_jumpAction.action.Disable();
+        m_rotateAction.action.Disable();
+        m_shootAction.action.Disable();
+        m_reloadAction.action.Disable();
+        m_meleeAction.action.Disable();
+        m_pauseAction.action.Disable();
         
-        moveAction.action.performed -= OnMove;
-        moveAction.action.canceled -= OnMove;
+        m_moveAction.action.performed -= OnMove;
+        m_moveAction.action.canceled -= OnMove;
         
-        jumpAction.action.performed -= OnJump;
+        m_jumpAction.action.performed -= OnJump;
+        
+        m_rotateAction.action.performed -= OnRotate;
+        m_rotateAction.action.canceled -= OnRotate;
+
+        m_shootAction.action.performed -= OnShoot;
+        m_shootAction.action.canceled -= OnStopShooting;
+        
+        m_reloadAction.action.performed -= OnReload;
+        
+        m_meleeAction.action.performed -= OnMelee;
+        
+        m_pauseAction.action.performed -= OnPause;
     }
 
     private void OnMove(InputAction.CallbackContext context)
     {
-        moveInput = context.ReadValue<Vector2>();
+        m_moveInput = context.ReadValue<Vector2>();
     }
     
     private void OnJump(InputAction.CallbackContext context)
     {
-        if (groundedPlayer)
-            canJump = true;
+        if (m_groundedPlayer)
+            m_canJump = true;
+    }
+    
+    private void OnRotate(InputAction.CallbackContext context)
+    {
+        m_yRotation =  context.ReadValue<float>();
+    }
+    
+    private void OnShoot(InputAction.CallbackContext context)
+    {
+        
+    }
+
+    private void OnStopShooting(InputAction.CallbackContext context)
+    {
+        
+    }
+
+    private void OnReload(InputAction.CallbackContext context)
+    {
+        
+    }
+
+    private void OnMelee(InputAction.CallbackContext context)
+    {
+        
+    }
+
+    private void OnPause(InputAction.CallbackContext context)
+    {
+        if (Cursor.lockState == CursorLockMode.Locked)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            m_gameManager.Pause();
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+            m_gameManager.Resume();
+        }
     }
 }
