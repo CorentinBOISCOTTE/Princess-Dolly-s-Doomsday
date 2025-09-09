@@ -1,20 +1,20 @@
 public class WeaponRifle : WeaponBase
 {
 
-    public override void OnShoot()
+    public override void Shoot()
     {
-        base.OnShoot();
+        base.Shoot();
     }
 
     
-    public override void OnHit()
+    public override void Hit()
     {
-        base.OnHit();
+        base.Hit();
     }
 
     
-    public override void OnReload()
+    public override void Reload()
     {
-        base.OnReload();
+        base.Reload();
     }
 }

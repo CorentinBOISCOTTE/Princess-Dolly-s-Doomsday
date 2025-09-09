@@ -192,7 +192,7 @@
                 {
                     "name": "",
                     "id": "3f090fe7-ee81-4bc3-93e3-58740dbb0ae6",
-                    "path": "<Gamepad>/rightShoulder",
+                    "path": "<Gamepad>/rightTrigger",
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",

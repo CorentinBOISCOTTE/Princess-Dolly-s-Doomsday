@@ -353,6 +353,10 @@ MonoBehaviour:
   magazineSize: 5
   maxAmmoCount: 130
   defaultAmmoCount: 100
+  shootAction: {fileID: 5365949115054557323, guid: c8b2613e9ed231245b6e09f165b4409c,
+    type: 3}
+  reloadAction: {fileID: 381372104298195015, guid: c8b2613e9ed231245b6e09f165b4409c,
+    type: 3}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0

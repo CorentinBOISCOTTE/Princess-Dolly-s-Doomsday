@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 
 public class WeaponBase : MonoBehaviour
@@ -12,13 +13,45 @@ public class WeaponBase : MonoBehaviour
     [Tooltip("The size of the magazine")] [SerializeField] protected int magazineSize = 5;
     [Tooltip("The maximum ammo count a player can have a once for this weapon")] [SerializeField] protected int maxAmmoCount = 130;
     [Tooltip("The default ammo count (when starting the game)")] [SerializeField] protected int defaultAmmoCount = 100;
+    [SerializeField] protected InputActionReference shootAction;
+    [SerializeField] protected InputActionReference reloadAction;
     protected int currentTotalAmmoCount = 0;
     protected int currentAmmoCountInMagazine = 0;
     
     private bool m_isReloading = false;
     private bool m_canShoot = true;
     private bool m_canReload = true;
+    
+    protected GameManager mGameManager;
+    protected GameManager m_gameManager
+    {
+        get
+        {
+            if (mGameManager == null)
+                mGameManager = GameManager.Get;
+            return mGameManager;
+        }
+    }
 
+    protected virtual void OnEnable()
+    {
+        shootAction.action.Enable();
+        reloadAction.action.Enable();
+
+        shootAction.action.performed += OnShoot;
+        
+        reloadAction.action.performed += OnReload;
+    }
+
+    protected virtual void OnDisable()
+    {
+        shootAction.action.Disable();
+        reloadAction.action.Disable();
+
+        shootAction.action.performed -= OnShoot;
+        
+        reloadAction.action.performed -= OnReload;
+    }
 
     private void Awake()
     {
@@ -26,15 +59,7 @@ public class WeaponBase : MonoBehaviour
         currentAmmoCountInMagazine = magazineSize;
     }
 
-
-    private void Update()
-    {
-        if (Input.GetMouseButtonDown(0))
-            OnShoot();
-    }
-
-
-    public virtual void OnShoot()
+    public virtual void Shoot()
     {
         if (currentTotalAmmoCount <= 0 || currentAmmoCountInMagazine <= 0)
             m_canShoot = false;
@@ -55,7 +80,7 @@ public class WeaponBase : MonoBehaviour
     }
 
     
-    public virtual void OnReload()
+    public virtual void Reload()
     {
         if (!m_canReload)
             return;
@@ -70,11 +95,27 @@ public class WeaponBase : MonoBehaviour
     }
 
 
-    public virtual void OnHit()
+    public virtual void Hit()
     {
         /*
          * if (hitTarget == enemy)
          * then deal damage to enemy
          */
+    }
+
+    protected virtual void OnShoot(InputAction.CallbackContext context)
+    {
+        if (!m_gameManager.isPlaying)
+            return;
+        
+        Shoot();
+    }
+
+    protected virtual void OnReload(InputAction.CallbackContext context)
+    {
+        if (!m_gameManager.isPlaying)
+            return;
+        
+        Reload();
     }
 }
