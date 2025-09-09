@@ -275,13 +275,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d2a6fb6f25e8344c84c32d0869305ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveAction: {fileID: 141315009327254156, guid: c8b2613e9ed231245b6e09f165b4409c,
+  m_moveAction: {fileID: 141315009327254156, guid: c8b2613e9ed231245b6e09f165b4409c,
     type: 3}
-  jumpAction: {fileID: -3439338250442394149, guid: c8b2613e9ed231245b6e09f165b4409c,
+  m_jumpAction: {fileID: -3439338250442394149, guid: c8b2613e9ed231245b6e09f165b4409c,
     type: 3}
-  jumpForce: 1.5
-  movementSpeed: 5
-  controller: {fileID: 199821802}
+  m_rotateAction: {fileID: 4019557549187355229, guid: c8b2613e9ed231245b6e09f165b4409c,
+    type: 3}
+  m_shootAction: {fileID: 5365949115054557323, guid: c8b2613e9ed231245b6e09f165b4409c,
+    type: 3}
+  m_reloadAction: {fileID: 381372104298195015, guid: c8b2613e9ed231245b6e09f165b4409c,
+    type: 3}
+  m_meleeAction: {fileID: 3214254442479366378, guid: c8b2613e9ed231245b6e09f165b4409c,
+    type: 3}
+  m_pauseAction: {fileID: -6374493581652255678, guid: c8b2613e9ed231245b6e09f165b4409c,
+    type: 3}
+  m_jumpForce: 1.5
+  m_movementSpeed: 5
+  m_controller: {fileID: 199821802}
 --- !u!143 &199821802
 CharacterController:
   m_ObjectHideFlags: 0
@@ -464,10 +474,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 837e84e025526074d8637513bbe651a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  player: {fileID: 199821800}
-  smooth: 0
-  offset: {x: 0, y: 0.5, z: 0}
-  rotation: {x: 0, y: 0, z: 0}
+  m_player: {fileID: 199821800}
+  m_smoothValue: 0
+  m_offset: {x: 0, y: 0, z: 0}
+  m_rotation: {x: 0, y: 0, z: 0}
+  m_rotateAction: {fileID: 4920603881023897032, guid: c8b2613e9ed231245b6e09f165b4409c,
+    type: 3}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -773,6 +785,52 @@ MonoBehaviour:
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: 8636a9ca401cfdd44b142c7b55b2c54f, type: 2}
   m_BuildHeightMesh: 0
+--- !u!1 &1168525052
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1168525054}
+  - component: {fileID: 1168525053}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1168525053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1168525052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f5303a6fdc58a447b4ed33bdae3b2d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_XSensitivity: 70
+  m_YSensitivity: 70
+--- !u!4 &1168525054
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1168525052}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.8496165, y: -2.0163646, z: -2.2634106}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1285296890
 GameObject:
   m_ObjectHideFlags: 0
@@ -819,12 +877,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_surface: {fileID: 1057143343}
   m_player: {fileID: 199821801}
---- !u!195 &1962609427 stripped
-NavMeshAgent:
-  m_CorrespondingSourceObject: {fileID: 6821883987207676865, guid: 45fafdc6fd57b9b4099607a873aa08fe,
-    type: 3}
-  m_PrefabInstance: {fileID: 4840870552141849248}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4840870552141849248
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -838,11 +890,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemyFighter
       objectReference: {fileID: 0}
-    - target: {fileID: 4023963609907080346, guid: 45fafdc6fd57b9b4099607a873aa08fe,
-        type: 3}
-      propertyPath: m_agent
-      value: 
-      objectReference: {fileID: 1962609427}
     - target: {fileID: 6796098632175512506, guid: 45fafdc6fd57b9b4099607a873aa08fe,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -909,3 +956,4 @@ SceneRoots:
   - {fileID: 199821800}
   - {fileID: 1285296891}
   - {fileID: 4840870552141849248}
+  - {fileID: 1168525054}

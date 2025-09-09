@@ -145,9 +145,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab0549ff64e719444b312b85c8dbe30f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_agent: {fileID: 6821883987207676865}
   m_health: 100
   m_damage: 100
   m_speed: 2
+  m_state: 0
   m_hitBox: {fileID: 9217363218013526653}
   m_detectionBox: {fileID: 9062817665311918288}
 --- !u!1 &7335832371389914900
