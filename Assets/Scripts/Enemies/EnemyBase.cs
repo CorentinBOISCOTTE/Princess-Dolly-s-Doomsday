@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -9,16 +10,33 @@ public class EnemyBase : MonoBehaviour
     {
         Idle = 0,
         Running = 1,
-        Hitting = 2
+        Hitting = 2,
+        Dead = 3
     }
     
+    [Header("NavMesh Settings")]
     [SerializeField] protected NavMeshAgent m_agent;
 
-    [SerializeField] protected float m_health = 100f;
-    [SerializeField] protected float m_damage = 10f;
+    [Header("Character Settings")]
+    [SerializeField] protected int m_health = 100;
+    [SerializeField] protected int m_damage = 10;
     [SerializeField] protected float m_speed = 3.5f;
-
+    
+    [Header("State machine Settings")]
     [SerializeField] protected State m_state = State.Idle;
+    
+    [Header("Player Settings")]
+    [SerializeField] protected PlayerCharacter m_player; // Player
+    [SerializeField] protected string m_playerDetectionTag = "Player";
+    /* Direction :
+     - 0 : Front
+     - 1 : Front Left
+     - 2 : Back Right
+     - 3 : Back
+     - 4 : Back Left
+     - 5 : Right
+     */
+    protected int m_direction = 0;
 
     protected virtual void Start()
     {
@@ -40,8 +58,52 @@ public class EnemyBase : MonoBehaviour
         m_agent.speed = m_speed;
     }
     
-    protected virtual void ReceiveDamages(float damage)
+    protected virtual void Update()
     {
-        m_health -= damage;
+        ComputeDirection();
+        Debug.Log(m_direction);
+    }
+    
+    protected virtual void ReceiveDamages(int damage)
+    {
+        if (m_health - damage <= 0)
+        {
+            m_state = State.Dead;
+        }
+    }
+
+    protected virtual void ComputeDirection()
+    {
+        float angle = 0f;
+        angle = Vector3.Angle(transform.forward, m_player.transform.position - transform.position);
+
+        if (angle >= 330f && angle <= 30f)
+        {
+            m_direction = 0;
+        }
+        else if (angle > 30f && angle <= 90f)
+        {
+            m_direction = 1;
+        }
+        else if (angle > 90f && angle <= 150f)
+        {
+            m_direction = 2;
+        }
+        else if (angle > 150f && angle <= 210)
+        {
+            m_direction = 3;
+        }
+        else if (angle > 210 && angle <= 270)
+        {
+            m_direction = 4;
+        }
+        else if (angle > 270 && angle <= 330)
+        {
+            m_direction = 5;
+        }
+    }
+    protected virtual int GetDirection()
+    {
+        return m_direction;
     }
 }
