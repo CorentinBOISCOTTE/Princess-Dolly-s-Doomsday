@@ -1,3 +1,6 @@
+using System;
+using System.Collections;
+using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,7 +8,7 @@ using UnityEngine.InputSystem;
 public class WeaponBase : MonoBehaviour
 {
     [Tooltip("The number of bullets shots (per minute)")] [SerializeField] protected float fireRate = 0.1f;
-    [Tooltip("The reload time (in seconds)")] [SerializeField] protected float reloadTime = 1.0f;
+    [Tooltip("The max reload time (in seconds)")] [SerializeField] protected float maxReloadTime = 3.0f;
     [Tooltip("The default damage value for this weapon")] [SerializeField] protected int defaultDamage = 100;
     [Tooltip("The max critical damage multiplier (1 = default)")] [SerializeField] protected float damageMultiplier = 2.0f;
     [Tooltip("The max weapon range")] [SerializeField] protected float maxWeaponRange = 500.0f;
@@ -18,6 +21,10 @@ public class WeaponBase : MonoBehaviour
     private bool m_isReloading = false;
     private bool m_canShoot = true;
     private bool m_canReload = true;
+
+    protected float reloadTimer = 0.0f;
+    
+    private Coroutine m_currentReloadCoroutine = null;
     
     protected GameManager mGameManager;
     protected GameManager m_gameManager
@@ -61,16 +68,44 @@ public class WeaponBase : MonoBehaviour
     
     public virtual void Reload()
     {
-        if (!m_canReload)
+        if (!m_canReload || currentAmmoCountInMagazine >= magazineSize ||currentTotalAmmoCount <= 0)
             return;
-        
+
+        if (m_isReloading && m_currentReloadCoroutine != null)
+        {
+            StopCoroutine(m_currentReloadCoroutine);
+            m_isReloading = false;
+            m_canReload = true;
+        }
+
+        m_currentReloadCoroutine = StartCoroutine(ReloadProcess());
+    }
+
+
+    IEnumerator ReloadProcess()
+    {
         m_isReloading = true;
         m_canReload = false;
         m_canShoot = false;
         
+        float bulletsToLoad = magazineSize - currentAmmoCountInMagazine;
+        if (bulletsToLoad <= 0)
+            yield break;
+        
+        float timePerBullet = maxReloadTime / magazineSize;
+
+        for (int bulletAdded = 0; bulletAdded < bulletsToLoad; ++bulletAdded)
+        {
+            yield return new WaitForSeconds(timePerBullet);
+            ++currentAmmoCountInMagazine;
+            --currentTotalAmmoCount;
+
+            if (bulletAdded == 0)
+                m_canShoot = true;
+        }
+        
         m_isReloading = false;
         m_canReload = true;
-        m_canShoot = true;
     }
 
 
