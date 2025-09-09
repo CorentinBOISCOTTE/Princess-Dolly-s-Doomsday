@@ -12,7 +12,7 @@ public class EnemyBase : MonoBehaviour
         Hitting = 2
     }
     
-    protected NavMeshAgent m_agent;
+    [SerializeField] protected NavMeshAgent m_agent;
 
     [SerializeField] protected float m_health = 100f;
     [SerializeField] protected float m_damage = 10f;
