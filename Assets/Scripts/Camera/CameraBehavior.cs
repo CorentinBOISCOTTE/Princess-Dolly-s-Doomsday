@@ -38,7 +38,7 @@ public class CameraBehavior : MonoBehaviour
     private void Awake()
     {
         this.transform.position = m_player.position + m_offset;
-        m_Smooth = 0f;
+        m_smooth = 0f;
         m_smoothTimer = 0f;
     }
     
@@ -46,7 +46,7 @@ public class CameraBehavior : MonoBehaviour
     {
         SmoothTimer();
         Vector3 target = m_player.position + m_offset;
-        Vector3 dir = Vector3.SmoothDamp(this.transform.position, target, ref m_velocity, m_Smooth);
+        Vector3 dir = Vector3.SmoothDamp(this.transform.position, target, ref m_velocity, m_smooth);
         this.transform.position = dir;
         Rotate();
     }
@@ -71,7 +71,7 @@ public class CameraBehavior : MonoBehaviour
     {
         m_smoothTimer += Time.deltaTime;
         if (m_smoothTimer >= m_smoothTime)
-            m_Smooth = m_smoothValue;
+            m_smooth = m_smoothValue;
     }
 
     private void Rotate()
