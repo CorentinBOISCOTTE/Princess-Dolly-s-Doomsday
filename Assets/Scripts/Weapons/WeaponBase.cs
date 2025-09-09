@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,8 +12,6 @@ public class WeaponBase : MonoBehaviour
     [Tooltip("The size of the magazine")] [SerializeField] protected int magazineSize = 5;
     [Tooltip("The maximum ammo count a player can have a once for this weapon")] [SerializeField] protected int maxAmmoCount = 130;
     [Tooltip("The default ammo count (when starting the game)")] [SerializeField] protected int defaultAmmoCount = 100;
-    [SerializeField] protected InputActionReference shootAction;
-    [SerializeField] protected InputActionReference reloadAction;
     protected int currentTotalAmmoCount = 0;
     protected int currentAmmoCountInMagazine = 0;
     
@@ -32,32 +29,14 @@ public class WeaponBase : MonoBehaviour
             return mGameManager;
         }
     }
-
-    protected virtual void OnEnable()
-    {
-        shootAction.action.Enable();
-        reloadAction.action.Enable();
-
-        shootAction.action.performed += OnShoot;
-        
-        reloadAction.action.performed += OnReload;
-    }
-
-    protected virtual void OnDisable()
-    {
-        shootAction.action.Disable();
-        reloadAction.action.Disable();
-
-        shootAction.action.performed -= OnShoot;
-        
-        reloadAction.action.performed -= OnReload;
-    }
-
+    
+    
     private void Awake()
     {
         currentTotalAmmoCount = defaultAmmoCount;
         currentAmmoCountInMagazine = magazineSize;
     }
+    
 
     public virtual void Shoot()
     {
@@ -101,21 +80,5 @@ public class WeaponBase : MonoBehaviour
          * if (hitTarget == enemy)
          * then deal damage to enemy
          */
-    }
-
-    protected virtual void OnShoot(InputAction.CallbackContext context)
-    {
-        if (!m_gameManager.isPlaying)
-            return;
-        
-        Shoot();
-    }
-
-    protected virtual void OnReload(InputAction.CallbackContext context)
-    {
-        if (!m_gameManager.isPlaying)
-            return;
-        
-        Reload();
     }
 }
