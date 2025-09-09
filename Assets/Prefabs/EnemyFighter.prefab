@@ -155,7 +155,7 @@ MonoBehaviour:
   m_hitBox: {fileID: 9217363218013526653}
   m_detectionBox: {fileID: 9062817665311918288}
   m_looseDetectionBox: {fileID: 4026061618945181349}
-  m_target: {fileID: 0}
+  m_player: {fileID: 0}
   m_playerDetectionTag: Player
 --- !u!1 &7335832371389914900
 GameObject:
