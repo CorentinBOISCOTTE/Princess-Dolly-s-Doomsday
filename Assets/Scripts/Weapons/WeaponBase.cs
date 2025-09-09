@@ -47,7 +47,7 @@ public class WeaponBase : MonoBehaviour
     private bool m_canShoot = true;
     private bool m_canReload = true;
 
-    private float m_lastShootTime = Time.time;
+    private float m_lastShootTime = 0.0f;
     
     private Coroutine m_currentReloadCoroutine = null;
 
@@ -72,14 +72,12 @@ public class WeaponBase : MonoBehaviour
         
         m_lastShootTime = Time.time;
         m_canShoot = false;
-        
-        RaycastHit hit = new();
+
         Ray ray = Camera.main!.ScreenPointToRay(Input.mousePosition);
-        
         // TODO: Remove debug lines & cleanup
         Debug.DrawRay(ray.origin, ray.direction * maxWeaponRange, Color.red, 5.0f);
 
-        if (Physics.Raycast(ray, out hit, maxWeaponRange))
+        if (Physics.Raycast(ray, out RaycastHit hit, maxWeaponRange))
             HandleHit(hit, defaultDamage);
         
         --CurrentAmmoCountInMagazine;

@@ -13,14 +13,14 @@ public class WeaponRocketLauncher : WeaponBase
         
         Instantiate(m_rocketPrefab, ray.origin, Quaternion.LookRotation(ray.direction));
     }
-    
-    
-    public override void Hit()
+
+
+    protected override void HandleHit(RaycastHit hitTarget, float damage)
     {
-        base.Hit();
+        base.HandleHit(hitTarget, damage);
     }
 
-    
+
     public override void Reload()
     {
         base.Reload();

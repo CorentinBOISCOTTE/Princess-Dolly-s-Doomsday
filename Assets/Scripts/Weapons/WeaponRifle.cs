@@ -1,3 +1,5 @@
+using UnityEngine;
+
 public class WeaponRifle : WeaponBase
 {
 
@@ -6,13 +8,13 @@ public class WeaponRifle : WeaponBase
         base.Shoot();
     }
 
-    
-    public override void Hit()
+
+    protected override void HandleHit(RaycastHit hitTarget, float damage)
     {
-        base.Hit();
+        base.HandleHit(hitTarget, damage);
     }
 
-    
+
     public override void Reload()
     {
         base.Reload();
