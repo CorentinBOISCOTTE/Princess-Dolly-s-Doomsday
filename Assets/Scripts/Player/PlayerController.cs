@@ -6,6 +6,10 @@ public class PlayerController : MonoBehaviour
     [Header("Input Actions")]
     [SerializeField] private InputActionReference moveAction;
     [SerializeField] private InputActionReference jumpAction;
+    [SerializeField] private InputActionReference rotateAction;
+    [SerializeField] private InputActionReference shootAction;
+    [SerializeField] private InputActionReference reloadAction;
+    [SerializeField] private InputActionReference meleeAction;
     
     [Header("Movement")]
     [SerializeField] private float jumpForce = 1.5f;
@@ -19,12 +23,27 @@ public class PlayerController : MonoBehaviour
     private Vector3 playerVelocity;
     private Vector2 moveInput;
     private bool canJump = false;
+    private float yRotation = 0f;
+    
+    private GameManager mGameManager;
+
+    private GameManager gameManager
+    {
+        get
+        {
+            if (mGameManager == null)
+                mGameManager = GameManager.Get;
+            return mGameManager;
+        }
+    }
+
 
     private void Update()
     {
         Gravity();
         Jump();
         Move();
+        Rotate();
     }
 
     private void Gravity()
@@ -62,27 +81,58 @@ public class PlayerController : MonoBehaviour
         Vector3 finalMove = move * movementSpeed + playerVelocity.y * Vector3.up;
         controller.Move(finalMove * Time.deltaTime);
     }
+    
+    private void Rotate()
+    {
+        float rotationAmount = yRotation * Time.deltaTime;
+        transform.Rotate(0f, rotationAmount, 0f, Space.Self);
+    }
 
     private void OnEnable()
     {
         moveAction.action.Enable();
         jumpAction.action.Enable();
+        rotateAction.action.Enable();
+        shootAction.action.Enable();
+        reloadAction.action.Enable();
+        meleeAction.action.Enable();
 
         moveAction.action.performed += OnMove;
         moveAction.action.canceled += OnMove;
         
         jumpAction.action.performed += OnJump;
+        
+        rotateAction.action.performed += OnRotate;
+        rotateAction.action.canceled += OnRotate;
+
+        shootAction.action.performed += OnShoot;
+        shootAction.action.canceled += OnStopShooting;
+        
+        reloadAction.action.performed += OnReload;
+        
+        meleeAction.action.performed += OnMelee;
     }
 
     private void OnDisable()
     {
         moveAction.action.Disable();
         jumpAction.action.Disable();
+        rotateAction.action.Disable();
         
         moveAction.action.performed -= OnMove;
         moveAction.action.canceled -= OnMove;
         
         jumpAction.action.performed -= OnJump;
+        
+        rotateAction.action.performed -= OnRotate;
+        rotateAction.action.canceled -= OnRotate;
+
+        shootAction.action.performed -= OnShoot;
+        shootAction.action.canceled -= OnStopShooting;
+        
+        reloadAction.action.performed -= OnReload;
+        
+        meleeAction.action.performed -= OnMelee;
     }
 
     private void OnMove(InputAction.CallbackContext context)
@@ -94,5 +144,31 @@ public class PlayerController : MonoBehaviour
     {
         if (groundedPlayer)
             canJump = true;
+    }
+    
+    private void OnRotate(InputAction.CallbackContext context)
+    {
+        yRotation =  context.ReadValue<Vector2>().x;
+        Debug.Log(yRotation);
+    }
+    
+    private void OnShoot(InputAction.CallbackContext context)
+    {
+        
+    }
+
+    private void OnStopShooting(InputAction.CallbackContext context)
+    {
+        
+    }
+
+    private void OnReload(InputAction.CallbackContext context)
+    {
+        
+    }
+
+    private void OnMelee(InputAction.CallbackContext context)
+    {
+        
     }
 }

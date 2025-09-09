@@ -15,6 +15,18 @@ public class CameraBehavior : MonoBehaviour
     private float mSmooth;
     private float smoothTimer;
     private float smoothTime = 0.1f;
+    
+    private GameManager mGameManager;
+
+    private GameManager gameManager
+    {
+        get
+        {
+            if (mGameManager == null)
+                mGameManager = GameManager.Get;
+            return mGameManager;
+        }
+    }
 
     #endregion
 
@@ -32,7 +44,7 @@ public class CameraBehavior : MonoBehaviour
         Vector3 dir = Vector3.SmoothDamp(this.transform.position, target, ref velocity, mSmooth);
 
         this.transform.position = dir;
-        this.transform.rotation = Quaternion.Euler(rotation);
+        this.transform.rotation = player.rotation * Quaternion.Euler(rotation.x, rotation.y, rotation.z);
     }
 
     private void SmoothTimer()
