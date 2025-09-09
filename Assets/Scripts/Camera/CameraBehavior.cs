@@ -44,6 +44,9 @@ public class CameraBehavior : MonoBehaviour
     
     void Update()
     {
+        if (!m_gameManager.isPlaying)
+            return;
+        
         SmoothTimer();
         Vector3 target = m_player.position + m_offset;
         Vector3 dir = Vector3.SmoothDamp(this.transform.position, target, ref m_velocity, m_smooth);

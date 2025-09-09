@@ -41,6 +41,9 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (!m_gameManager.isPlaying)
+            return;
+        
         Gravity();
         Jump();
         Move();
@@ -188,13 +191,13 @@ public class PlayerController : MonoBehaviour
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
-            m_gameManager.Resume();
+            m_gameManager.Pause();
         }
         else
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
-            m_gameManager.Pause();
+            m_gameManager.Resume();
         }
     }
 }
