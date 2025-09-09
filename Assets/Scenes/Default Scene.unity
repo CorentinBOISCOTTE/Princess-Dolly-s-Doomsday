@@ -279,13 +279,15 @@ MonoBehaviour:
     type: 3}
   jumpAction: {fileID: -3439338250442394149, guid: c8b2613e9ed231245b6e09f165b4409c,
     type: 3}
-  rotateAction: {fileID: -8629630330945774265, guid: c8b2613e9ed231245b6e09f165b4409c,
+  rotateAction: {fileID: 4019557549187355229, guid: c8b2613e9ed231245b6e09f165b4409c,
     type: 3}
   shootAction: {fileID: 5365949115054557323, guid: c8b2613e9ed231245b6e09f165b4409c,
     type: 3}
   reloadAction: {fileID: 381372104298195015, guid: c8b2613e9ed231245b6e09f165b4409c,
     type: 3}
   meleeAction: {fileID: 3214254442479366378, guid: c8b2613e9ed231245b6e09f165b4409c,
+    type: 3}
+  pauseAction: {fileID: -6374493581652255678, guid: c8b2613e9ed231245b6e09f165b4409c,
     type: 3}
   jumpForce: 1.5
   movementSpeed: 5
@@ -476,6 +478,8 @@ MonoBehaviour:
   smooth: 0
   offset: {x: 0, y: 0.5, z: 0}
   rotation: {x: 0, y: 0, z: 0}
+  rotateAction: {fileID: 4920603881023897032, guid: c8b2613e9ed231245b6e09f165b4409c,
+    type: 3}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -623,6 +627,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f5303a6fdc58a447b4ed33bdae3b2d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_XSensitivity: 100
+  m_YSensitivity: 100
 --- !u!4 &411798939
 Transform:
   m_ObjectHideFlags: 0

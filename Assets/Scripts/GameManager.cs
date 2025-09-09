@@ -17,6 +17,12 @@ public class GameManager : MonoBehaviour
         Instance = this;
     }
 
+    [SerializeField] private float m_XSensitivity = 1.0f;
+    [HideInInspector] public float xSensitivity => m_XSensitivity;
+    
+    [SerializeField] private float m_YSensitivity = 1.0f;
+    [HideInInspector] public float ySensitivity => m_YSensitivity;
+
     
     // Start is called before the first frame update
     void Start()
