@@ -148,7 +148,7 @@ public class PlayerController : MonoBehaviour
     
     private void OnRotate(InputAction.CallbackContext context)
     {
-        yRotation =  context.ReadValue<Vector2>().x;
+        yRotation =  context.ReadValue<Vector2>().normalized.x;
         Debug.Log(yRotation);
     }
     

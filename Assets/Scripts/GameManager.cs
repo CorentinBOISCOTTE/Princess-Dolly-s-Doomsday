@@ -5,12 +5,16 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     private static GameManager Instance;
-    public static GameManager Get
+    public static GameManager Get => Instance;
+    
+    public void Awake()
     {
-        get
+        if (Instance != null)
         {
-            return Instance;
+            Destroy(this);
+            return;
         }
+        Instance = this;
     }
 
     
