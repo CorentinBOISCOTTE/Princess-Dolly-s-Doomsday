@@ -8,22 +8,22 @@ public class CameraBehavior : MonoBehaviour
 {
     #region Private members
 
-    [SerializeField] private Transform player;
-    [SerializeField] private float smooth;
-    [SerializeField] private Vector3 offset;
-    [SerializeField] private Vector3 rotation;
-    [SerializeField] private InputActionReference rotateAction;
+    [SerializeField] private Transform m_player;
+    [SerializeField] private float m_smoothValue;
+    [SerializeField] private Vector3 m_offset;
+    [SerializeField] private Vector3 m_rotation;
+    [SerializeField] private InputActionReference m_rotateAction;
     
-    private Vector3 velocity = Vector3.zero;
-    private float mSmooth;
-    private float smoothTimer;
-    private float smoothTime = 0.1f;
-    private float xRotation = 0f;
-    private float look;
+    private Vector3 m_velocity = Vector3.zero;
+    private float m_smooth;
+    private float m_smoothTimer;
+    private float m_smoothTime = 0.1f;
+    private float m_xRotation = 0f;
+    private float m_look;
     
     private GameManager mGameManager;
 
-    private GameManager gameManager
+    private GameManager m_gameManager
     {
         get
         {
@@ -37,53 +37,53 @@ public class CameraBehavior : MonoBehaviour
 
     private void Awake()
     {
-        this.transform.position = player.position + offset;
-        mSmooth = 0f;
-        smoothTimer = 0f;
+        this.transform.position = m_player.position + m_offset;
+        m_Smooth = 0f;
+        m_smoothTimer = 0f;
     }
     
     void Update()
     {
         SmoothTimer();
-        Vector3 target = player.position + offset;
-        Vector3 dir = Vector3.SmoothDamp(this.transform.position, target, ref velocity, mSmooth);
+        Vector3 target = m_player.position + m_offset;
+        Vector3 dir = Vector3.SmoothDamp(this.transform.position, target, ref m_velocity, m_Smooth);
         this.transform.position = dir;
         Rotate();
     }
 
     private void OnEnable()
     {
-        rotateAction.action.Enable();
+        m_rotateAction.action.Enable();
         
-        rotateAction.action.performed += OnRotate;
-        rotateAction.action.canceled += OnRotate;
+        m_rotateAction.action.performed += OnRotate;
+        m_rotateAction.action.canceled += OnRotate;
     }
 
     private void OnDisable()
     {
-        rotateAction.action.Disable();
+        m_rotateAction.action.Disable();
         
-        rotateAction.action.performed -= OnRotate;
-        rotateAction.action.canceled -= OnRotate;
+        m_rotateAction.action.performed -= OnRotate;
+        m_rotateAction.action.canceled -= OnRotate;
     }
 
     private void SmoothTimer()
     {
-        smoothTimer += Time.deltaTime;
-        if (smoothTimer >= smoothTime)
-            mSmooth = smooth;
+        m_smoothTimer += Time.deltaTime;
+        if (m_smoothTimer >= m_smoothTime)
+            m_Smooth = m_smoothValue;
     }
 
     private void Rotate()
     {
-        xRotation -= look * gameManager.xSensitivity * Time.deltaTime;
-        xRotation = Mathf.Clamp(xRotation, -80f, 80f);
-        transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
-        transform.rotation = Quaternion.Euler(xRotation, player.eulerAngles.y, 0f);
+        m_xRotation -= m_look * m_gameManager.xSensitivity * Time.deltaTime;
+        m_xRotation = Mathf.Clamp(m_xRotation, -80f, 80f);
+        transform.localRotation = Quaternion.Euler(m_xRotation, 0f, 0f);
+        transform.rotation = Quaternion.Euler(m_xRotation, m_player.eulerAngles.y, 0f);
     }
 
     private void OnRotate(InputAction.CallbackContext context)
     {
-        look = context.ReadValue<float>();
+        m_look = context.ReadValue<float>();
     }
 }

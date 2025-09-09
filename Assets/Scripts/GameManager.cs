@@ -4,17 +4,17 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    private static GameManager Instance;
-    public static GameManager Get => Instance;
+    private static GameManager m_instance;
+    public static GameManager Get => m_instance;
     
     public void Awake()
     {
-        if (Instance != null)
+        if (m_instance != null)
         {
             Destroy(this);
             return;
         }
-        Instance = this;
+        m_instance = this;
     }
 
     [SerializeField] private float m_XSensitivity = 1.0f;
@@ -23,16 +23,16 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float m_YSensitivity = 1.0f;
     [HideInInspector] public float ySensitivity => m_YSensitivity;
 
-    
-    // Start is called before the first frame update
-    void Start()
+    private bool m_isPlaying = false;
+    [HideInInspector] public bool isPlaying => m_isPlaying;
+
+    public void Pause()
     {
-        
+        m_isPlaying = false;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void Resume()
     {
-        
+        m_isPlaying = true;
     }
 }
