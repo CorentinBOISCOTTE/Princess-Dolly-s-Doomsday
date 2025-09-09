@@ -61,7 +61,6 @@ public class EnemyFighter : EnemyBase
             }
             m_state = State.Running;
         }
-        Debug.Log("Detection Box Enter");
     }
     
     private void OnDetectionBoxExit(Collider other)
@@ -70,7 +69,6 @@ public class EnemyFighter : EnemyBase
         {
             m_state = State.Idle;
         }
-        Debug.Log("Detection Box Exit");
     }
     
     // Hit box for close combat
@@ -91,7 +89,6 @@ public class EnemyFighter : EnemyBase
             {
                 player.TakeDamage(m_damage);
                 m_currentHitTimer = 0f;
-                Debug.Log("Hit");
             }
         }
     }
