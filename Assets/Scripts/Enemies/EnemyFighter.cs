@@ -104,5 +104,4 @@ public class EnemyFighter : EnemyBase
             m_state = State.Running;
         }
     }
-    
 }
