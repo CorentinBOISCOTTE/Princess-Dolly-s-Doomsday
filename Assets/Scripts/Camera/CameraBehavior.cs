@@ -1,8 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
 
 public class CameraBehavior : MonoBehaviour
 {
@@ -50,7 +47,7 @@ public class CameraBehavior : MonoBehaviour
         SmoothTimer();
         Vector3 target = m_player.position + m_offset;
         Vector3 dir = Vector3.SmoothDamp(this.transform.position, target, ref m_velocity, m_smooth);
-        this.transform.position = dir;
+        //this.transform.position = dir;
         Rotate();
     }
 
