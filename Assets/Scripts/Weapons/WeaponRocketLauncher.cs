@@ -6,7 +6,7 @@ public class WeaponRocketLauncher : WeaponBase
 {
     public override void Shoot()
     {
-        base.Shoot();
+        Debug.Log("RRRRRRRROCKET");
     }
 
     
