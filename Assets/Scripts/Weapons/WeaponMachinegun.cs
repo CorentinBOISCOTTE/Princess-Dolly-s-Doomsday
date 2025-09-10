@@ -8,9 +8,8 @@ public class WeaponMachinegun : WeaponBase
     {
         base.Shoot();
         
-        
         PlayerController playerController = transform.root.gameObject.GetComponent<PlayerController>();
-        Vector3 force = -transform.forward.normalized * m_recoilForce;
+        Vector3 force = -Cam.transform.forward.normalized * m_recoilForce;
         playerController.AddVelocity(force);
     }
 }
