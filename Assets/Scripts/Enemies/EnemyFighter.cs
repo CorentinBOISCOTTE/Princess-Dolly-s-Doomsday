@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class EnemyFighter : EnemyBase
 {
-    [Header("Hitting Settings")]
+    [Header("Behaviour Settings")]
     [SerializeField] private float m_hitTimer = 5f;
     [SerializeField] private TriggerDispatcher m_hitBox;
     [SerializeField] private TriggerDispatcher m_detectionBox;
@@ -20,10 +20,18 @@ public class EnemyFighter : EnemyBase
 
         m_hitBox.OnEnter += OnHitBoxEnter;
         m_hitBox.OnExit += OnHitBoxExit;
-        m_hitBox.OnStay += OnHitBoxStay;
 
         m_detectionBox.OnEnter += OnDetectionBoxEnter;
         m_looseDetectionBox.OnExit += OnDetectionBoxExit;
+    }
+    
+    protected void OnDestroy()
+    {
+        m_hitBox.OnEnter -= OnHitBoxEnter;
+        m_hitBox.OnExit -= OnHitBoxExit;
+
+        m_detectionBox.OnEnter -= OnDetectionBoxEnter;
+        m_looseDetectionBox.OnExit -= OnDetectionBoxExit;
     }
 
     protected override void Update()
@@ -46,17 +54,12 @@ public class EnemyFighter : EnemyBase
         else if (m_state == State.Hitting)
         {
             m_currentHitTimer += Time.deltaTime;
+            if (m_state == State.Hitting && m_currentHitTimer >= m_hitTimer)
+            {
+                m_player.TakeDamage(m_damage);
+                m_currentHitTimer = 0f;
+            }
         }
-    }
-
-    public void SetTarget(PlayerCharacter target)
-    {
-        m_player = target;
-    }
-
-    public State GetState()
-    {
-        return m_state;
     }
 
     // Detection box 
@@ -87,15 +90,6 @@ public class EnemyFighter : EnemyBase
         if (other.CompareTag(m_playerDetectionTag))
         {
             m_state = State.Hitting;
-        }
-    }
-
-    private void OnHitBoxStay(Collider other)
-    {
-        if (m_state == State.Hitting && m_currentHitTimer >= m_hitTimer)
-        {
-            m_player.TakeDamage(m_damage);
-            m_currentHitTimer = 0f;
         }
     }
 
