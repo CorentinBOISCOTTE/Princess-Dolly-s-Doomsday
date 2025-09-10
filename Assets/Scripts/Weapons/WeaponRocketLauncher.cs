@@ -23,6 +23,6 @@ public class WeaponRocketLauncher : WeaponBase
 
     public override void Reload()
     {
-        base.Reload();
+        
     }
 }
