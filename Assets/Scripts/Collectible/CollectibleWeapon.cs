@@ -8,6 +8,6 @@ public class CollectibleWeapon : CollectibleBase
     
     protected override void GiveToPLayer(GameObject player)
     {
-        player.GetComponent<PlayerCharacter>().AddWeapon(m_weaponToGive);
+        player.GetComponent<PlayerCharacter>().AddWeapon(m_weaponToGive.Clone(player));
     }
 }
