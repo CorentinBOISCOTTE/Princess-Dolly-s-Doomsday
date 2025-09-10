@@ -52,7 +52,6 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         m_player = GetComponent<PlayerCharacter>();
-        Debug.Log(m_player);
     }
 
 
