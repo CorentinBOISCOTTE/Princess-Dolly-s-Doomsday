@@ -15,7 +15,6 @@ public class PlayerCharacter : MonoBehaviour
     private void Start()
     {
         m_life = m_maxLife;
-        EquippedWeapon = m_availableWeapons[0];
     }
     public void TakeDamage(int damage)
     {

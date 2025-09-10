@@ -79,6 +79,13 @@ public abstract class WeaponBase : MonoBehaviour
         if (Time.time - m_lastShootTime < fireRate)
             return;
 
+        if (IsReloading && CurrentReloadCoroutine != null)
+        {
+            StopCoroutine(CurrentReloadCoroutine);
+            IsReloading = false;
+            CanReload = true;
+        }
+
         m_lastShootTime = Time.time;
 
         Ray ray = Cam.ScreenPointToRay(Input.mousePosition);
