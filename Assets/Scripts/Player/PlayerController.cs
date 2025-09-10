@@ -1,8 +1,11 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+    private PlayerCharacter m_player;
+    
     [Header("Input Actions")]
     [SerializeField] private InputActionReference m_moveAction;
     [SerializeField] private InputActionReference m_jumpAction;
@@ -32,10 +35,17 @@ public class PlayerController : MonoBehaviour
     {
         get
         {
-            if (mGameManager == null)
+            if (!mGameManager)
                 mGameManager = GameManager.Get;
             return mGameManager;
         }
+    }
+
+
+    private void Awake()
+    {
+        m_player = GetComponent<PlayerCharacter>();
+        Debug.Log(m_player);
     }
 
 
@@ -167,7 +177,7 @@ public class PlayerController : MonoBehaviour
     
     private void OnShoot(InputAction.CallbackContext context)
     {
-        
+        m_player.GetEquipedWeapon.Shoot();
     }
 
     private void OnStopShooting(InputAction.CallbackContext context)
@@ -177,7 +187,7 @@ public class PlayerController : MonoBehaviour
 
     private void OnReload(InputAction.CallbackContext context)
     {
-        
+        m_player.GetEquipedWeapon.Reload();
     }
 
     private void OnMelee(InputAction.CallbackContext context)
