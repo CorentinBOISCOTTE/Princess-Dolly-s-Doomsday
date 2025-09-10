@@ -56,7 +56,7 @@ public abstract class WeaponBase : MonoBehaviour
     
     private int m_currentTotalAmmoCount = 0; // The total amount count available (does not include the currentAmmoCountInMagazine)
     private int m_currentAmmoCountInMagazine = 0;
-    private float m_lastShootTime = 0.0f;
+    protected float m_lastShootTime = 0.0f;
 
 
     private void Awake()

@@ -62,6 +62,7 @@ public class PlayerController : MonoBehaviour
         CheckGrounded();
         Gravity();
         Jump();
+        ApplyDrag();
         Move();
         Rotate();
         
@@ -85,7 +86,7 @@ public class PlayerController : MonoBehaviour
     {
         if (m_groundedPlayer && m_playerVelocity.y < 0f)
         {
-            m_playerVelocity = new Vector3(0f, -1f, 0f);
+            m_playerVelocity.y = -1f;
             return;
         }
         
@@ -102,6 +103,13 @@ public class PlayerController : MonoBehaviour
         // Jump
         m_playerVelocity.y = Mathf.Sqrt(m_jumpForce * -2.0f * m_gravityValue);
         m_canJump = false;
+    }
+    
+    private void ApplyDrag()
+    {
+        float drag = 5f;
+        m_playerVelocity.x /= (1 + drag * Time.deltaTime);
+        m_playerVelocity.z /= (1 + drag * Time.deltaTime);
     }
 
     private void Move()
