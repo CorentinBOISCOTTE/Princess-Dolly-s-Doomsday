@@ -335,7 +335,7 @@ MonoBehaviour:
   m_maxLife: 10
   m_availableWeapons:
   - {fileID: 199821805}
-  m_equipedWeapon: {fileID: 835020929}
+  m_equipedWeapon: {fileID: 199821805}
 --- !u!114 &199821805
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -349,17 +349,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fireRate: 0.1
-  reloadTime: 1
+  maxReloadTime: 3
   defaultDamage: 100
   damageMultiplier: 2
   maxWeaponRange: 500
   magazineSize: 5
   maxAmmoCount: 130
   defaultAmmoCount: 100
-  shootAction: {fileID: 5365949115054557323, guid: c8b2613e9ed231245b6e09f165b4409c,
-    type: 3}
-  reloadAction: {fileID: 381372104298195015, guid: c8b2613e9ed231245b6e09f165b4409c,
-    type: 3}
   m_rocketPrefab: {fileID: 5121601022880219735, guid: 0a54235c7789db042bce0ede78f62f08,
     type: 3}
 --- !u!1 &330585543
@@ -838,7 +834,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fireRate: 0.1
-  reloadTime: 1
+  maxReloadTime: 3
   defaultDamage: 100
   damageMultiplier: 2
   maxWeaponRange: 500
@@ -1050,3 +1046,4 @@ SceneRoots:
   - {fileID: 199821800}
   - {fileID: 411798939}
   - {fileID: 835020933}
+  - {fileID: 792451689}
