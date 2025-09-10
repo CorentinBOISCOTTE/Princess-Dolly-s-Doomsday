@@ -31,6 +31,7 @@ public class WeaponBase : MonoBehaviour
     [SerializeField] private LineRenderer lineRenderer;
     private LayerMask m_hitLayers;
     private string[] m_layerNames = new string[3];
+    private Camera m_camera;
     
     public int CurrentTotalAmmoCount
     {
@@ -61,6 +62,7 @@ public class WeaponBase : MonoBehaviour
         CurrentTotalAmmoCount = defaultAmmoCount;
         CurrentAmmoCountInMagazine = magazineSize;
         m_hitLayers = LayerMask.GetMask("HeadCollider", "BodyCollider", "Object");
+        m_camera = Camera.main;
     }
     
 
@@ -74,11 +76,10 @@ public class WeaponBase : MonoBehaviour
 
         if (Time.time - m_lastShootTime < fireRate)
             return;
-        
-        m_lastShootTime = Time.time;
-        m_canShoot = false;
 
-        Ray ray = Camera.main!.ScreenPointToRay(Input.mousePosition);
+        m_lastShootTime = Time.time;
+
+        Ray ray = m_camera.ScreenPointToRay(Input.mousePosition);
         // TODO: Remove debug lines & cleanup
         Debug.DrawRay(ray.origin, ray.direction * maxWeaponRange, Color.red, 5.0f);
 
@@ -89,7 +90,6 @@ public class WeaponBase : MonoBehaviour
             lineRenderer.endWidth = 0.1f;
             lineRenderer.positionCount = 2;
             lineRenderer.SetPosition(0, ray.origin);
-            Debug.Log("Line Renderer");
             
             if (Physics.Raycast(ray, out RaycastHit hit, maxWeaponRange, m_hitLayers))
             {
