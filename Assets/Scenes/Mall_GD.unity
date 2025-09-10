@@ -4974,7 +4974,7 @@ PrefabInstance:
         type: 3}
       propertyPath: m_equipedWeapon
       value: 
-      objectReference: {fileID: 1805884221}
+      objectReference: {fileID: 1805884226}
     - target: {fileID: 3037086818024528733, guid: d58f4daa8a6d85e419fb809add204f27,
         type: 3}
       propertyPath: m_availableWeapons.Array.size
@@ -4984,7 +4984,7 @@ PrefabInstance:
         type: 3}
       propertyPath: m_availableWeapons.Array.data[0]
       value: 
-      objectReference: {fileID: 1805884221}
+      objectReference: {fileID: 1805884226}
     - target: {fileID: 3184461055762227410, guid: d58f4daa8a6d85e419fb809add204f27,
         type: 3}
       propertyPath: m_Name
@@ -5005,6 +5005,36 @@ PrefabInstance:
       propertyPath: m_movementSpeed
       value: 13
       objectReference: {fileID: 0}
+    - target: {fileID: 6410908903124147395, guid: d58f4daa8a6d85e419fb809add204f27,
+        type: 3}
+      propertyPath: m_weaponAction1
+      value: 
+      objectReference: {fileID: 1312801656357472539, guid: c8b2613e9ed231245b6e09f165b4409c,
+        type: 3}
+    - target: {fileID: 6410908903124147395, guid: d58f4daa8a6d85e419fb809add204f27,
+        type: 3}
+      propertyPath: m_weaponAction2
+      value: 
+      objectReference: {fileID: -2471814241373353191, guid: c8b2613e9ed231245b6e09f165b4409c,
+        type: 3}
+    - target: {fileID: 6410908903124147395, guid: d58f4daa8a6d85e419fb809add204f27,
+        type: 3}
+      propertyPath: m_weaponAction3
+      value: 
+      objectReference: {fileID: -1380600705341808744, guid: c8b2613e9ed231245b6e09f165b4409c,
+        type: 3}
+    - target: {fileID: 6410908903124147395, guid: d58f4daa8a6d85e419fb809add204f27,
+        type: 3}
+      propertyPath: m_weaponAction4
+      value: 
+      objectReference: {fileID: 6366259273138719675, guid: c8b2613e9ed231245b6e09f165b4409c,
+        type: 3}
+    - target: {fileID: 6410908903124147395, guid: d58f4daa8a6d85e419fb809add204f27,
+        type: 3}
+      propertyPath: m_throwableAction
+      value: 
+      objectReference: {fileID: 1022079475617028673, guid: c8b2613e9ed231245b6e09f165b4409c,
+        type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8287,37 +8317,14 @@ GameObject:
   - component: {fileID: 1805884224}
   - component: {fileID: 1805884223}
   - component: {fileID: 1805884222}
-  - component: {fileID: 1805884221}
+  - component: {fileID: 1805884226}
   m_Layer: 0
-  m_Name: Rocket Launcher
+  m_Name: Machine Gun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1805884221
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1805884220}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d8e62c76cf008e44494766bac869a285, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fireRate: 0.1
-  maxReloadTime: 3
-  defaultDamage: 100
-  damageMultiplier: 2
-  maxWeaponRange: 500
-  magazineSize: 5
-  maxAmmoCount: 130
-  defaultAmmoCount: 100
-  lineRenderer: {fileID: 980525256}
-  m_rocketPrefab: {fileID: 5121601022880219735, guid: 0a54235c7789db042bce0ede78f62f08,
-    type: 3}
 --- !u!135 &1805884222
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -8404,6 +8411,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1805884226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1805884220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf42d895b75403540a25271a9ab23d33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fireRate: 0.1
+  maxReloadTime: 3
+  defaultDamage: 100
+  damageMultiplier: 2
+  maxWeaponRange: 500
+  magazineSize: 5
+  maxAmmoCount: 130
+  defaultAmmoCount: 100
 --- !u!1 &1811820476
 GameObject:
   m_ObjectHideFlags: 0
