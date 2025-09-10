@@ -27,8 +27,7 @@ public class WeaponBase : MonoBehaviour
     
     [Tooltip("The default ammo count (when starting the game)")] [SerializeField]
     protected int defaultAmmoCount = 100;
-
-    [SerializeField] private LineRenderer lineRenderer;
+    
     private LayerMask m_hitLayers;
     private string[] m_layerNames = new string[3];
     private Camera m_camera;
@@ -82,23 +81,9 @@ public class WeaponBase : MonoBehaviour
         Ray ray = m_camera.ScreenPointToRay(Input.mousePosition);
         // TODO: Remove debug lines & cleanup
         Debug.DrawRay(ray.origin, ray.direction * maxWeaponRange, Color.red, 5.0f);
-
-        if (lineRenderer)
-        {
-            lineRenderer.enabled = true;
-            lineRenderer.startWidth = 0.1f;
-            lineRenderer.endWidth = 0.1f;
-            lineRenderer.positionCount = 2;
-            lineRenderer.SetPosition(0, ray.origin);
-            
-            if (Physics.Raycast(ray, out RaycastHit hit, maxWeaponRange, m_hitLayers))
-            {
-                lineRenderer.SetPosition(1, hit.point);
-                HandleHit(hit, defaultDamage);
-            }
-            else 
-                lineRenderer.SetPosition(1, ray.direction * maxWeaponRange);
-        }
+        
+        if (Physics.Raycast(ray, out RaycastHit hit, maxWeaponRange, m_hitLayers))
+            HandleHit(hit, defaultDamage);
         
         --CurrentAmmoCountInMagazine;
 
@@ -108,7 +93,7 @@ public class WeaponBase : MonoBehaviour
     
     public virtual void Reload()
     {
-        if (!m_canReload || CurrentAmmoCountInMagazine >= magazineSize ||CurrentTotalAmmoCount <= 0)
+        if (!m_canReload || CurrentAmmoCountInMagazine >= magazineSize || CurrentTotalAmmoCount <= 0)
             return;
 
         if (m_isReloading && m_currentReloadCoroutine != null)
@@ -147,23 +132,14 @@ public class WeaponBase : MonoBehaviour
         m_canReload = false;
         m_canShoot = false;
         
-        float bulletsToLoad = magazineSize - CurrentAmmoCountInMagazine;
-        if (bulletsToLoad <= 0)
-            yield break;
+        int bulletsToLoad = magazineSize - CurrentAmmoCountInMagazine;
+        yield return new WaitForSeconds(maxReloadTime);
         
-        float timePerBullet = maxReloadTime / magazineSize;
-
-        for (int bulletAdded = 0; bulletAdded < bulletsToLoad; ++bulletAdded)
-        {
-            yield return new WaitForSeconds(timePerBullet);
-            ++CurrentAmmoCountInMagazine;
-            --CurrentTotalAmmoCount;
-
-            if (bulletAdded == 0)
-                m_canShoot = true;
-        }
+        CurrentAmmoCountInMagazine += bulletsToLoad;
+        m_currentTotalAmmoCount -= bulletsToLoad;
         
         m_isReloading = false;
         m_canReload = true;
+        m_canShoot = true;
     }
 }
