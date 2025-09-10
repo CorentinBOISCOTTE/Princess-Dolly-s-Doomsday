@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class CollectibleWeapon : CollectibleBase
 {
-    [SerializeField] private WeaponBase m_weaponToGive;
+    [SerializeField] private GameObject m_weaponToGive;
     
     protected override void GiveToPLayer(GameObject player)
     {

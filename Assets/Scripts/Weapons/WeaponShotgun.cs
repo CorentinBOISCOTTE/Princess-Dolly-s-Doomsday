@@ -52,4 +52,17 @@ public class WeaponShotgun : WeaponBase
         m_shotgun_canReload = true;
     }
     
+    public override WeaponBase Clone(GameObject target)
+    {
+        WeaponShotgun copy = target.AddComponent<WeaponShotgun>();
+        copy.fireRate = fireRate;
+        copy.maxReloadTime = maxReloadTime;
+        copy.defaultDamage = defaultDamage;
+        copy.damageMultiplier = damageMultiplier;
+        copy.maxWeaponRange = maxWeaponRange;
+        copy.magazineSize = magazineSize;
+        copy.maxAmmoCount = maxAmmoCount;
+        copy.defaultAmmoCount = defaultAmmoCount;
+        return copy;
+    }
 }

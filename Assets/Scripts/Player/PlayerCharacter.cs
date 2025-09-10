@@ -15,6 +15,7 @@ public class PlayerCharacter : MonoBehaviour
     private void Start()
     {
         m_life = m_maxLife;
+        m_equipedWeapon = m_availableWeapons[0];
     }
     public void TakeDamage(int damage)
     {
@@ -34,18 +35,22 @@ public class PlayerCharacter : MonoBehaviour
         m_equipedWeapon = m_availableWeapons[weapon - 1];
     }
 
-    public void AddWeapon(WeaponBase weapon)
+    public void AddWeapon(GameObject weapon)
     {
+        WeaponBase weaponComponent = weapon.GetComponent<WeaponBase>();
+        if (!weaponComponent)
+            return;
+        
         foreach (var w in m_availableWeapons)
         {
-            if (w.GetType() == weapon.GetType())
+            if (w.GetType() == weaponComponent.GetType())
             {
                 Debug.Log("Already have weapon");
                 return;
             }
         }
 
-        m_availableWeapons.Add(weapon);
+        m_availableWeapons.Add(weaponComponent);
     }
 
     private void Die()
