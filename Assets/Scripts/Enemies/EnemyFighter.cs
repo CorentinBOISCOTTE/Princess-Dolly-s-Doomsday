@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using Debug = FMOD.Debug;
 
 public class EnemyFighter : EnemyBase
 {
@@ -37,7 +38,7 @@ public class EnemyFighter : EnemyBase
     protected override void Update()
     {
         base.Update();
-        
+
         if (m_state == State.Idle)
         {
             SetAgentMovingState(false);
