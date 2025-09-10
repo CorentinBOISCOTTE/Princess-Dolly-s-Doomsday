@@ -291,7 +291,7 @@ GameObject:
   - component: {fileID: 3943309089603037025}
   - component: {fileID: 9062817665311918288}
   - component: {fileID: 2971505368091221221}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: DetectionBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -440,7 +440,7 @@ GameObject:
   - component: {fileID: 4788208203634173768}
   - component: {fileID: 4026061618945181349}
   - component: {fileID: 3488984429920678193}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: LooseDetectionBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}

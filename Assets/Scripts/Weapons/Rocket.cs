@@ -16,7 +16,6 @@ public class Rocket : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
     }
 
     // Update is called once per frame
@@ -50,6 +49,7 @@ public class Rocket : MonoBehaviour
         foreach (Collider collider in colliders)
         {
             GameObject root = collider.transform.root.gameObject;
+            Debug.Log(root.name);
 
             if (!processed.Add(root))
                 return;
