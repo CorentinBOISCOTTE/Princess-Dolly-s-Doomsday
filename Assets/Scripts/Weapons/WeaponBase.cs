@@ -27,6 +27,8 @@ public class WeaponBase : MonoBehaviour
     
     [Tooltip("The default ammo count (when starting the game)")] [SerializeField]
     protected int defaultAmmoCount = 100;
+
+    [SerializeField] private LineRenderer lineRenderer;
     
     public int CurrentTotalAmmoCount
     {
@@ -77,8 +79,23 @@ public class WeaponBase : MonoBehaviour
         // TODO: Remove debug lines & cleanup
         Debug.DrawRay(ray.origin, ray.direction * maxWeaponRange, Color.red, 5.0f);
 
-        if (Physics.Raycast(ray, out RaycastHit hit, maxWeaponRange))
-            HandleHit(hit, defaultDamage);
+        if (lineRenderer)
+        {
+            lineRenderer.enabled = true;
+            lineRenderer.startWidth = 0.1f;
+            lineRenderer.endWidth = 0.1f;
+            lineRenderer.positionCount = 2;
+            lineRenderer.SetPosition(0, ray.origin);
+            Debug.Log("Line Renderer");
+            
+            if (Physics.Raycast(ray, out RaycastHit hit, maxWeaponRange))
+            {
+                lineRenderer.SetPosition(1, hit.point);
+                HandleHit(hit, defaultDamage);
+            }
+            else 
+                lineRenderer.SetPosition(1, ray.direction * maxWeaponRange);
+        }
         
         --CurrentAmmoCountInMagazine;
 
@@ -104,10 +121,7 @@ public class WeaponBase : MonoBehaviour
 
     protected virtual void HandleHit(RaycastHit hitTarget, float damage)
     {
-        /*
-         * if (hitTarget == enemy)
-         * then deal damage to enemy
-         */
+        //if (hitTarget.collider && hitTarget.collider)
     }
 
 
