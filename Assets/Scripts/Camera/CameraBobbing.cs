@@ -39,7 +39,7 @@ public class CameraHolder : MonoBehaviour
             return;
         
         Vector3 targetPosition = player.position + offset;
-        transform.position = Vector3.SmoothDamp(transform.position, targetPosition, ref m_velocity, smoothTime);
+        //transform.position = Vector3.SmoothDamp(transform.position, targetPosition, ref m_velocity, smoothTime);
 
         float speed = m_characterController ? m_characterController.velocity.magnitude : 0.0f;
         float targetWeight = speed > m_bobbingThreshold ? 1f : 0f;
