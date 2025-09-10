@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -22,12 +23,12 @@ public class EnemyBase : MonoBehaviour
     [SerializeField] protected int m_damage = 10;
     [SerializeField] protected float m_speed = 3.5f;
     
-    [Header("State machine Settings")]
-    [SerializeField] protected State m_state = State.Idle;
-    
     [Header("Player Settings")]
     [SerializeField] protected PlayerCharacter m_player; // Player
     [SerializeField] protected string m_playerDetectionTag = "Player";
+    
+    [NonSerialized] protected State m_state = State.Idle;
+    
     /* Direction :
      - 0 : Front
      - 1 : Front Left
@@ -61,10 +62,9 @@ public class EnemyBase : MonoBehaviour
     protected virtual void Update()
     {
         ComputeDirection();
-        Debug.Log(m_direction);
     }
     
-    protected virtual void ReceiveDamages(int damage)
+    public void ReceiveDamages(int damage)
     {
         if (m_health - damage <= 0)
         {
@@ -72,7 +72,7 @@ public class EnemyBase : MonoBehaviour
         }
     }
 
-    protected virtual void ComputeDirection()
+    private void ComputeDirection()
     {
         float angle = 0f;
         angle = Vector3.Angle(transform.forward, m_player.transform.position - transform.position);
@@ -102,8 +102,18 @@ public class EnemyBase : MonoBehaviour
             m_direction = 5;
         }
     }
-    protected virtual int GetDirection()
+    public int GetDirection()
     {
         return m_direction;
+    }
+    
+    public State GetState()
+    {
+        return m_state;
+    }
+    
+    public void SetTarget(PlayerCharacter target)
+    {
+        m_player = target;
     }
 }
