@@ -53,16 +53,28 @@ public class PlayerController : MonoBehaviour
     {
         if (!m_gameManager.isPlaying)
             return;
-        
+
+        CheckGrounded();
         Gravity();
         Jump();
         Move();
         Rotate();
     }
 
+    private void CheckGrounded()
+    {
+        float radius = m_controller.radius;
+        float height = m_controller.height;
+        Vector3 origin = transform.position - new Vector3(0f, (height * 0.5f) - radius, 0f);
+        Vector3 direction = Vector3.down;
+        float distance = 0.1f;
+
+        RaycastHit hit;
+        m_groundedPlayer = Physics.SphereCast(origin, radius, direction, out hit, distance);
+    }
+
     private void Gravity()
     {
-        m_groundedPlayer = m_controller.isGrounded;
         if (m_groundedPlayer && m_playerVelocity.y < 0f)
         {
             m_playerVelocity = new Vector3(0f, -1f, 0f);
