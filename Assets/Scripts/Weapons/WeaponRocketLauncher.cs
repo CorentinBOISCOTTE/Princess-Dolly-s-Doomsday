@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class WeaponRocketLauncher : WeaponBase
@@ -29,24 +27,17 @@ public class WeaponRocketLauncher : WeaponBase
 
         Ray ray = Cam.ScreenPointToRay(Input.mousePosition);
         
-        Instantiate(m_rocketPrefab, ray.origin, Quaternion.LookRotation(ray.direction));
+        GameObject rocket = Instantiate(m_rocketPrefab, ray.origin, Quaternion.LookRotation(ray.direction));
+        Debug.Log("ROCKET MAN");
         
-        m_rocketPrefab.GetComponent<Rocket>().SetDamage(defaultDamage);
+        rocket.GetComponent<Rocket>().SetDamage(defaultDamage);
         
         --CurrentAmmoCountInMagazine;
-        
-        Reload();
     }
 
 
     protected override void HandleHit(RaycastHit hitTarget, int damage)
     {
         
-    }
-
-
-    public override void Reload()
-    {
-        base.Reload();
     }
 }
