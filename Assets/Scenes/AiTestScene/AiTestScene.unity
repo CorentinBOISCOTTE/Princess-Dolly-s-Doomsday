@@ -334,6 +334,50 @@ MonoBehaviour:
   m_rotation: {x: 0, y: 0, z: 0}
   m_rotateAction: {fileID: 4920603881023897032, guid: c8b2613e9ed231245b6e09f165b4409c,
     type: 3}
+--- !u!1 &331974426
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 331974428}
+  - component: {fileID: 331974427}
+  m_Layer: 0
+  m_Name: Spawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &331974427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 331974426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 551d571ac765c544e800db10a8472a39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &331974428
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 331974426}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.0801377, y: -13.641479, z: 10.2916155}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -743,6 +787,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_surface: {fileID: 1057143343}
   m_player: {fileID: 199821801}
+  m_enemySmallFighterPrefab: {fileID: 1321891462982881990, guid: d8344f62044be3141bff643bf1f5a09b,
+    type: 3}
+  m_enemyFighterPrefab: {fileID: 1499786037362994917, guid: 45fafdc6fd57b9b4099607a873aa08fe,
+    type: 3}
+  m_enemyBigFighterPrefab: {fileID: 8570283899928681191, guid: fee0593428cc7ea4b9b5d36ef3be24f9,
+    type: 3}
+  m_enemyDistancePrefab: {fileID: 7719670921573659960, guid: 6e5beaf01b60a654480c166bdba976ae,
+    type: 3}
+  m_enemyBuffDistancePrefab: {fileID: 8911293321599289055, guid: 48dd5113bbab0264d89babd48ea4cddf,
+    type: 3}
+  m_spawners: []
 --- !u!1001 &1939930283852024656
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1202,3 +1257,4 @@ SceneRoots:
   - {fileID: 9099744553564213236}
   - {fileID: 5612768280870702796}
   - {fileID: 1939930283852024656}
+  - {fileID: 331974428}

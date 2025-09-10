@@ -43,7 +43,6 @@ public class WeaponBase : MonoBehaviour
 
         m_canShoot = false;
         
-        RaycastHit hit = new();
         Ray ray = Camera.main!.ScreenPointToRay(Input.mousePosition);
         Debug.DrawRay(ray.origin, ray.direction * maxWeaponRange, Color.red, 5.0f);
         Debug.Log("Boom");

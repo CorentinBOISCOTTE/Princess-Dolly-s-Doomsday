@@ -92,7 +92,6 @@ public class EnemyFighter : EnemyBase
 
     private void OnHitBoxExit(Collider other)
     {
-        PlayerCharacter player;
         if (other.CompareTag(m_playerDetectionTag))
         {
             m_state = State.Running;
