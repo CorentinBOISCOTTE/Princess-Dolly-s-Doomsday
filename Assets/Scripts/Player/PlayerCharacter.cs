@@ -51,7 +51,9 @@ public class PlayerCharacter : MonoBehaviour
         }
 
         GameObject weaponChild = Instantiate(weapon, transform);
-        m_availableWeapons.Add(weaponChild.GetComponent<WeaponBase>());
+        WeaponBase weaponChildComponent = weaponChild.GetComponent<WeaponBase>();
+        m_availableWeapons.Add(weaponChildComponent);
+        m_equipedWeapon = weaponChildComponent;
     }
 
     private void Die()
