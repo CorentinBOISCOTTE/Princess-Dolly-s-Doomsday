@@ -526,7 +526,7 @@ MonoBehaviour:
   defaultDamage: 100
   damageMultiplier: 2
   maxWeaponRange: 500
-  magazineSize: 5
+  magazineSize: 1
   maxAmmoCount: 130
   defaultAmmoCount: 100
   m_rocketPrefab: {fileID: 5121601022880219735, guid: 0a54235c7789db042bce0ede78f62f08,
