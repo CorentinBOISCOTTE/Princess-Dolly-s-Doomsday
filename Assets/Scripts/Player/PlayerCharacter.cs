@@ -1,13 +1,21 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerCharacter : MonoBehaviour
 {
-    [SerializeField] private int m_maxLife;
+    [SerializeField] private int m_maxLife = 100;
+    [SerializeField] private WeaponBase[] m_availableWeapons;
+    [SerializeField] private WeaponBase m_equipedWeapon;
 
     private int m_life = 0;
 
+
+    public WeaponBase GetEquipedWeapon => m_equipedWeapon;
+
+
+    private void Start()
+    {
+        m_life = m_maxLife;
+    }
     public void TakeDamage(int damage)
     {
         m_life -= damage;
@@ -23,6 +31,7 @@ public class PlayerCharacter : MonoBehaviour
 
     private void Die()
     {
-        
+        Debug.Log("Player Dead");
+        gameObject.SetActive(false);
     }
 }
