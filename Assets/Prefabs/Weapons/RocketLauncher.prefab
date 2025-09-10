@@ -52,6 +52,7 @@ MonoBehaviour:
   magazineSize: 5
   maxAmmoCount: 130
   defaultAmmoCount: 100
-  lineRendererPrefab: {fileID: 0}
+  lineRendererPrefab: {fileID: 146466144291684433, guid: 8dd96de04824f5b4f8919f4fac682c86,
+    type: 3}
   m_rocketPrefab: {fileID: 5121601022880219735, guid: 0a54235c7789db042bce0ede78f62f08,
     type: 3}
