@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -67,7 +66,7 @@ public class PlayerController : MonoBehaviour
         Rotate();
         
         if (m_isShooting)
-            m_player.GetEquipedWeapon.Shoot();
+            m_player.GetEquippedWeapon.Shoot();
     }
 
     private void CheckGrounded()
@@ -231,7 +230,7 @@ public class PlayerController : MonoBehaviour
         m_isShooting = true;
         
         if (m_isShooting) 
-            m_player.GetEquipedWeapon.Shoot();
+            m_player.GetEquippedWeapon.Shoot();
     }
 
     private void OnStopShooting(InputAction.CallbackContext context)
@@ -241,7 +240,7 @@ public class PlayerController : MonoBehaviour
 
     private void OnReload(InputAction.CallbackContext context)
     {
-        m_player.GetEquipedWeapon.Reload();
+        m_player.GetEquippedWeapon.Reload();
     }
 
     private void OnMelee(InputAction.CallbackContext context)

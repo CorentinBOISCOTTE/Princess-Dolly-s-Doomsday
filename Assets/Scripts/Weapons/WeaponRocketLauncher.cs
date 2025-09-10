@@ -6,10 +6,11 @@ public class WeaponRocketLauncher : WeaponBase
 {
     [SerializeField] private GameObject m_rocketPrefab;
     
+    
     public override void Shoot()
     {
         Debug.Log("RRRRRRRROCKET");
-        Ray ray = Camera.main!.ScreenPointToRay(Input.mousePosition);
+        Ray ray = Cam.ScreenPointToRay(Input.mousePosition);
         
         Instantiate(m_rocketPrefab, ray.origin, Quaternion.LookRotation(ray.direction));
         
@@ -28,20 +29,5 @@ public class WeaponRocketLauncher : WeaponBase
     public override void Reload()
     {
         base.Reload();
-    }
-    
-    public override WeaponBase Clone(GameObject target)
-    {
-        WeaponRocketLauncher copy = target.AddComponent<WeaponRocketLauncher>();
-        copy.fireRate = fireRate;
-        copy.maxReloadTime = maxReloadTime;
-        copy.defaultDamage = defaultDamage;
-        copy.damageMultiplier = damageMultiplier;
-        copy.maxWeaponRange = maxWeaponRange;
-        copy.magazineSize = magazineSize;
-        copy.maxAmmoCount = maxAmmoCount;
-        copy.defaultAmmoCount = defaultAmmoCount;
-        copy.m_rocketPrefab = m_rocketPrefab;
-        return copy;
     }
 }

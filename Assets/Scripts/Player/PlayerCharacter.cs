@@ -5,17 +5,17 @@ public class PlayerCharacter : MonoBehaviour
 {
     [SerializeField] private int m_maxLife = 100;
     [SerializeField] private List<WeaponBase> m_availableWeapons = new(4);
-    [SerializeField] private WeaponBase m_equipedWeapon;
+    [SerializeField] private WeaponBase EquippedWeapon;
 
     private int m_life = 0;
 
-    public WeaponBase GetEquipedWeapon => m_equipedWeapon;
+    public WeaponBase GetEquippedWeapon => EquippedWeapon;
 
 
     private void Start()
     {
         m_life = m_maxLife;
-        m_equipedWeapon = m_availableWeapons[0];
+        EquippedWeapon = m_availableWeapons[0];
     }
     public void TakeDamage(int damage)
     {
@@ -32,7 +32,7 @@ public class PlayerCharacter : MonoBehaviour
 
     public void SwitchWeapon(int weapon)
     {
-        m_equipedWeapon = m_availableWeapons[weapon - 1];
+        EquippedWeapon = m_availableWeapons[weapon - 1];
     }
 
     public void AddWeapon(GameObject weapon)
@@ -53,7 +53,7 @@ public class PlayerCharacter : MonoBehaviour
         GameObject weaponChild = Instantiate(weapon, transform);
         WeaponBase weaponChildComponent = weaponChild.GetComponent<WeaponBase>();
         m_availableWeapons.Add(weaponChildComponent);
-        m_equipedWeapon = weaponChildComponent;
+        EquippedWeapon = weaponChildComponent;
     }
 
     private void Die()
