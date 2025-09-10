@@ -33,6 +33,7 @@ public class PlayerController : MonoBehaviour
     private Vector2 m_moveInput;
     private bool m_canJump = false;
     private float m_yRotation = 0f;
+    private bool m_isShooting = false;
     
     private GameManager mGameManager;
 
@@ -63,6 +64,9 @@ public class PlayerController : MonoBehaviour
         Jump();
         Move();
         Rotate();
+        
+        if (m_isShooting)
+            m_player.GetEquipedWeapon.Shoot();
     }
 
     private void Gravity()
@@ -212,12 +216,15 @@ public class PlayerController : MonoBehaviour
     
     private void OnShoot(InputAction.CallbackContext context)
     {
-        m_player.GetEquipedWeapon.Shoot();
+        m_isShooting = true;
+        
+        if (m_isShooting) 
+            m_player.GetEquipedWeapon.Shoot();
     }
 
     private void OnStopShooting(InputAction.CallbackContext context)
     {
-        
+        m_isShooting = false;
     }
 
     private void OnReload(InputAction.CallbackContext context)

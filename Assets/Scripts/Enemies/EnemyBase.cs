@@ -11,8 +11,9 @@ public class EnemyBase : MonoBehaviour
     {
         Idle = 0,
         Running = 1,
-        Hitting = 2,
-        Dead = 3
+        Fled = 2,
+        Hitting = 3,
+        Dead = 4
     }
     
     [Header("NavMesh Settings")]
@@ -31,11 +32,9 @@ public class EnemyBase : MonoBehaviour
     
     /* Direction :
      - 0 : Front
-     - 1 : Front Left
-     - 2 : Back Right
-     - 3 : Back
-     - 4 : Back Left
-     - 5 : Right
+     - 1 : Right
+     - 2 : Back
+     - 2 : Left
      */
     protected int m_direction = 0;
 
@@ -102,6 +101,8 @@ public class EnemyBase : MonoBehaviour
             m_direction = 5;
         }
     }
+    
+    
     public int GetDirection()
     {
         return m_direction;
@@ -115,5 +116,17 @@ public class EnemyBase : MonoBehaviour
     public void SetTarget(PlayerCharacter target)
     {
         m_player = target;
+    }
+    
+    protected void SetAgentMovingState(bool canMove)
+    {
+        if (canMove && m_agent.isStopped)
+        {
+            m_agent.isStopped = false;
+        }
+        else if (!canMove && !m_agent.isStopped)
+        {
+            m_agent.isStopped = true;
+        }
     }
 }
