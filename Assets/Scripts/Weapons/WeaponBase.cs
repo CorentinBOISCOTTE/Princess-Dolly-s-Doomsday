@@ -126,14 +126,13 @@ public class WeaponBase : MonoBehaviour
     {
         if (hitTarget.transform.gameObject.layer == LayerMask.NameToLayer("HeadCollider"))
         {
-            Debug.Log("Headshot!");
             hitTarget.collider.gameObject.transform.parent.GetComponent<EnemyBase>().ReceiveDamages(damage);
-            return;
+            Debug.Log("Headshot!");
         }
         else if (hitTarget.transform.gameObject.layer == LayerMask.NameToLayer("BodyCollider"))
         {
+            hitTarget.collider.gameObject.transform.parent.GetComponent<EnemyBase>().ReceiveDamages(damage);
             Debug.Log("Bodyshot!");
-            return;
         }
         else
         {
