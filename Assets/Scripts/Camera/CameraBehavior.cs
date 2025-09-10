@@ -24,7 +24,7 @@ public class CameraBehavior : MonoBehaviour
     {
         get
         {
-            if (mGameManager == null)
+            if (!mGameManager)
                 mGameManager = GameManager.Get;
             return mGameManager;
         }
@@ -34,20 +34,20 @@ public class CameraBehavior : MonoBehaviour
 
     private void Awake()
     {
-        this.transform.position = m_player.position + m_offset;
+        transform.position = m_player.position + m_offset;
         m_smooth = 0f;
         m_smoothTimer = 0f;
     }
-    
-    void Update()
+
+    private void Update()
     {
         if (!m_gameManager.isPlaying)
             return;
         
         SmoothTimer();
         Vector3 target = m_player.position + m_offset;
-        Vector3 dir = Vector3.SmoothDamp(this.transform.position, target, ref m_velocity, m_smooth);
-        //this.transform.position = dir;
+        Vector3 dir = Vector3.SmoothDamp(transform.position, target, ref m_velocity, m_smooth);
+        //transform.position = dir;
         Rotate();
     }
 
