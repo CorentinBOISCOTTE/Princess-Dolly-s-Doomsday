@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class WeaponMachinegun : WeaponBase
 {
+    [SerializeField] private float m_recoilForce = 1.0f;
+    
     public override WeaponBase Clone(GameObject target)
     {
         WeaponMachinegun copy = target.AddComponent<WeaponMachinegun>();
@@ -14,7 +16,8 @@ public class WeaponMachinegun : WeaponBase
         copy.maxAmmoCount = maxAmmoCount;
         copy.defaultAmmoCount = defaultAmmoCount;
         return copy;
-    [SerializeField] private float m_recoilForce = 1.0f;
+
+    }
     
     public override void Shoot()
     {
