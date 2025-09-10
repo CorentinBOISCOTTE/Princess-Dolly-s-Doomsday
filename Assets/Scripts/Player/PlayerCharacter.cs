@@ -29,6 +29,11 @@ public class PlayerCharacter : MonoBehaviour
         
     }
 
+    public void SwitchWeapon(int weapon)
+    {
+        m_equipedWeapon = m_availableWeapons[weapon - 1];
+    }
+
     private void Die()
     {
         Debug.Log("Player Dead");
