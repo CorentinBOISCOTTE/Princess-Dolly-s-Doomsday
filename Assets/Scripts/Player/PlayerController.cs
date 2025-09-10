@@ -18,6 +18,7 @@ public class PlayerController : MonoBehaviour
     [Header("Movement")]
     [SerializeField] private float m_jumpForce = 1.5f;
     [SerializeField] private float m_movementSpeed = 5.0f;
+    [SerializeField] private float gravityScale = 1.0f;
     
     [SerializeField] private CharacterController m_controller;
 
@@ -70,7 +71,7 @@ public class PlayerController : MonoBehaviour
         }
         
         // Apply gravity
-        m_playerVelocity.y += m_gravityValue * Time.deltaTime;
+        m_playerVelocity.y += m_gravityValue * gravityScale * Time.deltaTime;
         
     }
 
