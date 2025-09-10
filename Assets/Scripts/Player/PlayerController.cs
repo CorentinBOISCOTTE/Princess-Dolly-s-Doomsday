@@ -65,7 +65,7 @@ public class PlayerController : MonoBehaviour
         m_groundedPlayer = m_controller.isGrounded;
         if (m_groundedPlayer && m_playerVelocity.y < 0f)
         {
-            m_playerVelocity.y = -1f;
+            m_playerVelocity = new Vector3(0f, -1f, 0f);
             return;
         }
         
@@ -93,7 +93,7 @@ public class PlayerController : MonoBehaviour
         move = Vector3.ClampMagnitude(move, 1f);
         
         // Combine horizontal and vertical movement
-        Vector3 finalMove = move * m_movementSpeed + m_playerVelocity.y * Vector3.up;
+        Vector3 finalMove = move * m_movementSpeed + m_playerVelocity;
         m_controller.Move(finalMove * Time.deltaTime);
     }
     
@@ -101,6 +101,12 @@ public class PlayerController : MonoBehaviour
     {
         float rotationAmount = m_yRotation * Time.deltaTime * m_gameManager.ySensitivity;
         transform.Rotate(0f, rotationAmount, 0f, Space.Self);
+    }
+
+    public void AddVelocity(Vector3 velocity)
+    {
+        m_playerVelocity += velocity;
+        Debug.Log("Added velocity: " + velocity);
     }
 
     private void OnEnable()
