@@ -183,6 +183,7 @@ GameObject:
   - component: {fileID: 312720324}
   - component: {fileID: 312720322}
   - component: {fileID: 312720323}
+  - component: {fileID: 312720325}
   m_Layer: 0
   m_Name: Zone2
   m_TagString: Untagged
@@ -239,6 +240,20 @@ Transform:
   - {fileID: 730211769}
   m_Father: {fileID: 1285296891}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &312720325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 312720321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f59f320317f6594ba8a9a21bbb99b8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_spawners:
+  - {fileID: 730211768}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -410,7 +425,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 331974428}
-  - component: {fileID: 331974427}
   m_Layer: 0
   m_Name: Spawner z1
   m_TagString: Untagged
@@ -418,19 +432,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &331974427
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 331974426}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 551d571ac765c544e800db10a8472a39, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  zone: 0
 --- !u!4 &331974428
 Transform:
   m_ObjectHideFlags: 0
@@ -457,6 +458,7 @@ GameObject:
   - component: {fileID: 334617607}
   - component: {fileID: 334617605}
   - component: {fileID: 334617606}
+  - component: {fileID: 334617608}
   m_Layer: 0
   m_Name: Zone3
   m_TagString: Untagged
@@ -513,6 +515,20 @@ Transform:
   - {fileID: 336691166}
   m_Father: {fileID: 1285296891}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &334617608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 334617604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f59f320317f6594ba8a9a21bbb99b8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_spawners:
+  - {fileID: 336691165}
 --- !u!1 &336691165
 GameObject:
   m_ObjectHideFlags: 0
@@ -522,7 +538,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 336691166}
-  - component: {fileID: 336691167}
   m_Layer: 0
   m_Name: Spawner z3
   m_TagString: Untagged
@@ -545,19 +560,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 334617607}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &336691167
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 336691165}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 551d571ac765c544e800db10a8472a39, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  zone: 0
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -685,7 +687,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 730211769}
-  - component: {fileID: 730211770}
   m_Layer: 0
   m_Name: Spawner z2
   m_TagString: Untagged
@@ -708,19 +709,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 312720324}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &730211770
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 730211768}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 551d571ac765c544e800db10a8472a39, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  zone: 0
 --- !u!114 &810507484 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3037086818024528733, guid: d58f4daa8a6d85e419fb809add204f27,
@@ -977,6 +965,7 @@ GameObject:
   - component: {fileID: 1185131592}
   - component: {fileID: 1185131594}
   - component: {fileID: 1185131593}
+  - component: {fileID: 1185131595}
   m_Layer: 0
   m_Name: NonSpawnableZone
   m_TagString: Untagged
@@ -1032,6 +1021,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 50, y: 50, z: 50}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1185131595
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1185131591}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f59f320317f6594ba8a9a21bbb99b8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_spawners: []
 --- !u!1 &1285296890
 GameObject:
   m_ObjectHideFlags: 0
@@ -1096,13 +1098,10 @@ MonoBehaviour:
   m_zone2TriggerDispatcher: {fileID: 312720322}
   m_zone3TriggerDispatcher: {fileID: 334617605}
   m_nonSpawnableZoneTriggerDispatcher: {fileID: 1185131593}
-  m_zone1Spawners:
-  - {fileID: 331974427}
-  m_zone2Spawners:
-  - {fileID: 730211770}
-  m_zone3Spawners:
-  - {fileID: 336691167}
-  m_nonSpawnableZoneSpawners: []
+  m_zone1: {fileID: 1456874374}
+  m_zone2: {fileID: 312720325}
+  m_zone3: {fileID: 334617608}
+  m_nonSpawnableZone: {fileID: 1185131595}
 --- !u!1 &1456874370
 GameObject:
   m_ObjectHideFlags: 0
@@ -1114,6 +1113,7 @@ GameObject:
   - component: {fileID: 1456874373}
   - component: {fileID: 1456874371}
   - component: {fileID: 1456874372}
+  - component: {fileID: 1456874374}
   m_Layer: 0
   m_Name: Zone1
   m_TagString: Untagged
@@ -1170,6 +1170,20 @@ Transform:
   - {fileID: 331974428}
   m_Father: {fileID: 1285296891}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1456874374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1456874370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f59f320317f6594ba8a9a21bbb99b8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_spawners:
+  - {fileID: 331974426}
 --- !u!1001 &1939930283852024656
 PrefabInstance:
   m_ObjectHideFlags: 0

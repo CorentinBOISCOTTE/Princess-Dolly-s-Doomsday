@@ -45,14 +45,19 @@ public class AiManager : MonoBehaviour
     [SerializeField] private TriggerDispatcher m_zone3TriggerDispatcher;
     [SerializeField] private TriggerDispatcher m_nonSpawnableZoneTriggerDispatcher;
     
-    [SerializeField] private List<Spawner> m_zone1Spawners;
-    [SerializeField] private List<Spawner> m_zone2Spawners;
-    [SerializeField] private List<Spawner> m_zone3Spawners;
-    [SerializeField] private List<Spawner> m_nonSpawnableZoneSpawners;
+    [SerializeField] private Zone m_zone1;
+    [SerializeField] private Zone m_zone2;
+    [SerializeField] private Zone m_zone3;
+    [SerializeField] private Zone m_nonSpawnableZone;
     
+    // Wave & enemies managment
     private int m_currentWave = 1;
-    private SpawnZone m_currentPlayerZone = SpawnZone.NonSpawnableZone;
     private List<EnemyBase> m_currentEnemies;
+    
+    // Zone managment
+    private Zone m_currentPlayerZone;
+    private List<Zone> m_activeSpawnZones;
+    private List<Zone> m_allZones;
     
     
     private const string m_playerDetectionTag = "Player";
@@ -87,6 +92,10 @@ public class AiManager : MonoBehaviour
         {
             m_player = FindObjectOfType<PlayerController>();
         }
+
+        m_currentEnemies = new List<EnemyBase>(); 
+        m_activeSpawnZones = new List<Zone>();
+        m_allZones = new List<Zone>(){m_zone1, m_zone2, m_zone3};
         
         m_zone1TriggerDispatcher.OnEnter += OnZone1TriggerEnter;
         m_zone1TriggerDispatcher.OnExit += OnZoneTriggerExit;
@@ -117,21 +126,29 @@ public class AiManager : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        Debug.Log(m_currentWave);
-        if (Input.GetKeyDown(KeyCode.T))
+        if (Input.GetKeyDown(KeyCode.T) && m_currentPlayerZone != m_nonSpawnableZone)
         {
             m_currentWave++;
             if (m_currentWave <= 15)
             {
-                
+                m_activeSpawnZones.Clear();
+                m_activeSpawnZones.Add(m_currentPlayerZone);
             }
             else if (m_currentWave > 15 && m_currentWave <= 30)
             {
-                
+                m_activeSpawnZones.Clear();
+                m_activeSpawnZones.Add(m_currentPlayerZone);
+
+                List<Zone> availableZones = new List<Zone>(m_allZones);
+                availableZones.Remove(m_currentPlayerZone);
+
+                Zone randomZone = availableZones[Random.Range(0, availableZones.Count)];
+                m_activeSpawnZones.Add(randomZone);
             }
-            else
+            else if (m_currentWave > 30)
             {
-                
+                m_activeSpawnZones.Clear();
+                m_activeSpawnZones.AddRange(m_allZones);
             }
         }
     }
@@ -141,7 +158,7 @@ public class AiManager : MonoBehaviour
     {
         if (other.CompareTag(m_playerDetectionTag))
         {
-            m_currentPlayerZone = SpawnZone.Zone1;
+            m_currentPlayerZone = m_zone1;
         }
     }
     
@@ -149,7 +166,7 @@ public class AiManager : MonoBehaviour
     {
         if (other.CompareTag(m_playerDetectionTag))
         {
-            m_currentPlayerZone = SpawnZone.Zone2;
+            m_currentPlayerZone = m_zone2;
         }
     }
     
@@ -157,7 +174,7 @@ public class AiManager : MonoBehaviour
     {
         if (other.CompareTag(m_playerDetectionTag))
         {
-            m_currentPlayerZone = SpawnZone.Zone3;
+            m_currentPlayerZone = m_zone3;
         }
     }
     
@@ -165,7 +182,7 @@ public class AiManager : MonoBehaviour
     {
         if (other.CompareTag(m_playerDetectionTag))
         {
-            m_currentPlayerZone = SpawnZone.NonSpawnableZone;
+            m_currentPlayerZone = m_nonSpawnableZone;
         }
     }
     
@@ -173,7 +190,7 @@ public class AiManager : MonoBehaviour
     {
         if (other.CompareTag(m_playerDetectionTag))
         {
-            m_currentPlayerZone = SpawnZone.NonSpawnableZone;
+            m_currentPlayerZone = m_nonSpawnableZone;
         }
     }
     #endregion

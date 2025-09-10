@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Zone : MonoBehaviour
 {
-    [SerializeField]
+    [SerializeField] private List<GameObject> m_spawners = new List<GameObject>();
     void Start()
     {
         
