@@ -4,15 +4,10 @@ using UnityEngine;
 
 public class CollectibleWeapon : CollectibleBase
 {
-    // Start is called before the first frame update
-    void Start()
+    [SerializeField] private WeaponBase m_weaponToGive;
+    
+    protected override void GiveToPLayer(GameObject player)
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        player.GetComponent<PlayerCharacter>().AddWeapon(m_weaponToGive);
     }
 }

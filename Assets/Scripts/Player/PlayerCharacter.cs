@@ -34,6 +34,20 @@ public class PlayerCharacter : MonoBehaviour
         m_equipedWeapon = m_availableWeapons[weapon - 1];
     }
 
+    public void AddWeapon(WeaponBase weapon)
+    {
+        foreach (var w in m_availableWeapons)
+        {
+            if (w.GetType() == weapon.GetType())
+            {
+                Debug.Log("Already have weapon");
+                return;
+            }
+        }
+
+        m_availableWeapons.Add(weapon);
+    }
+
     private void Die()
     {
         Debug.Log("Player Dead");
