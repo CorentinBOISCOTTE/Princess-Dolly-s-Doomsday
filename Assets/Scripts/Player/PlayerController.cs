@@ -58,17 +58,23 @@ public class PlayerController : MonoBehaviour
     {
         if (!m_gameManager.isPlaying)
             return;
-
-        CheckGrounded();
-        Gravity();
-        Jump();
-        ApplyDrag();
-        Move();
+        
         Rotate();
+        Move();
         
         if (m_isShooting)
             m_player.GetEquippedWeapon.Shoot();
     }
+
+
+    private void FixedUpdate()
+    {
+        CheckGrounded();
+        Gravity();
+        Jump();
+        ApplyDrag();
+    }
+    
 
     private void CheckGrounded()
     {
@@ -91,7 +97,7 @@ public class PlayerController : MonoBehaviour
         }
         
         // Apply gravity
-        m_playerVelocity.y += m_gravityValue * gravityScale * Time.deltaTime;
+        m_playerVelocity.y += m_gravityValue * gravityScale * Time.fixedDeltaTime;
         
     }
 
@@ -108,8 +114,8 @@ public class PlayerController : MonoBehaviour
     private void ApplyDrag()
     {
         float drag = 5f;
-        m_playerVelocity.x /= (1 + drag * Time.deltaTime);
-        m_playerVelocity.z /= (1 + drag * Time.deltaTime);
+        m_playerVelocity.x /= (1 + drag * Time.fixedDeltaTime);
+        m_playerVelocity.z /= (1 + drag * Time.fixedDeltaTime);
     }
 
     private void Move()

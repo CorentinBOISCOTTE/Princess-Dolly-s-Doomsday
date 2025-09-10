@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8e62c76cf008e44494766bac869a285, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fireRate: 10
+  fireRate: 2
   maxReloadTime: 3
   defaultDamage: 100
   damageMultiplier: 2
