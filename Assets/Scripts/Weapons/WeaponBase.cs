@@ -28,6 +28,8 @@ public class WeaponBase : MonoBehaviour
     [Tooltip("The default ammo count (when starting the game)")] [SerializeField]
     protected int defaultAmmoCount = 100;
     
+    [SerializeField] protected GameObject lineRendererPrefab;
+    
     private LayerMask m_hitLayers;
     private string[] m_layerNames = new string[3];
     private Camera m_camera;
@@ -79,14 +81,30 @@ public class WeaponBase : MonoBehaviour
         m_lastShootTime = Time.time;
 
         Ray ray = m_camera.ScreenPointToRay(Input.mousePosition);
-        // TODO: Remove debug lines & cleanup
-        Debug.DrawRay(ray.origin, ray.direction * maxWeaponRange, Color.red, 5.0f);
+        Vector3 startPoint = ray.origin;
+        Vector3 endPoint = startPoint + ray.direction * maxWeaponRange;
         
         if (Physics.Raycast(ray, out RaycastHit hit, maxWeaponRange, m_hitLayers))
+        {
+            endPoint = hit.point;
             HandleHit(hit, defaultDamage);
+        }
+        
+        GameObject lineRdr = Instantiate(lineRendererPrefab);
+        LineRenderer line = lineRdr.GetComponent<LineRenderer>();
+
+        if (lineRdr)
+        {
+            line.positionCount = 2;
+            line.SetPosition(0, startPoint);
+            line.SetPosition(1, endPoint);
+            line.startWidth = 0.1f;
+            line.endWidth = 0.1f;
+        }
+        
+        Destroy(lineRdr, 0.2f);
         
         --CurrentAmmoCountInMagazine;
-
         m_canShoot = true;
     }
 
