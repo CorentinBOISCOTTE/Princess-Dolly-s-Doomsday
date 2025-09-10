@@ -14,6 +14,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private InputActionReference m_reloadAction;
     [SerializeField] private InputActionReference m_meleeAction;
     [SerializeField] private InputActionReference m_pauseAction;
+    [SerializeField] private InputActionReference m_weaponAction1;
+    [SerializeField] private InputActionReference m_weaponAction2;
+    [SerializeField] private InputActionReference m_weaponAction3;
+    [SerializeField] private InputActionReference m_weaponAction4;
+    [SerializeField] private InputActionReference m_throwableAction;
     
     [Header("Movement")]
     [SerializeField] private float m_jumpForce = 1.5f;
@@ -29,6 +34,7 @@ public class PlayerController : MonoBehaviour
     private Vector2 m_moveInput;
     private bool m_canJump = false;
     private float m_yRotation = 0f;
+    private bool m_isShooting = false;
     
     private GameManager mGameManager;
 
@@ -60,6 +66,9 @@ public class PlayerController : MonoBehaviour
         Jump();
         Move();
         Rotate();
+        
+        if (m_isShooting)
+            m_player.GetEquipedWeapon.Shoot();
     }
 
     private void CheckGrounded()
@@ -131,6 +140,11 @@ public class PlayerController : MonoBehaviour
         m_reloadAction.action.Enable();
         m_meleeAction.action.Enable();
         m_pauseAction.action.Enable();
+        m_weaponAction1.action.Enable();
+        m_weaponAction2.action.Enable();
+        m_weaponAction3.action.Enable();
+        m_weaponAction4.action.Enable();
+        m_throwableAction.action.Enable();
 
         m_moveAction.action.performed += OnMove;
         m_moveAction.action.canceled += OnMove;
@@ -148,6 +162,13 @@ public class PlayerController : MonoBehaviour
         m_meleeAction.action.performed += OnMelee;
         
         m_pauseAction.action.performed += OnPause;
+
+        m_weaponAction1.action.performed += OnWeapon1;
+        m_weaponAction2.action.performed += OnWeapon2;
+        m_weaponAction3.action.performed += OnWeapon3;
+        m_weaponAction4.action.performed += OnWeapon4;
+
+        m_throwableAction.action.performed += OnThrowable;
     }
 
     private void OnDisable()
@@ -159,6 +180,11 @@ public class PlayerController : MonoBehaviour
         m_reloadAction.action.Disable();
         m_meleeAction.action.Disable();
         m_pauseAction.action.Disable();
+        m_weaponAction1.action.Disable();
+        m_weaponAction2.action.Disable();
+        m_weaponAction3.action.Disable();
+        m_weaponAction4.action.Disable();
+        m_throwableAction.action.Disable();
         
         m_moveAction.action.performed -= OnMove;
         m_moveAction.action.canceled -= OnMove;
@@ -176,6 +202,13 @@ public class PlayerController : MonoBehaviour
         m_meleeAction.action.performed -= OnMelee;
         
         m_pauseAction.action.performed -= OnPause;
+        
+        m_weaponAction1.action.performed -= OnWeapon1;
+        m_weaponAction2.action.performed -= OnWeapon2;
+        m_weaponAction3.action.performed -= OnWeapon3;
+        m_weaponAction4.action.performed -= OnWeapon4;
+        
+        m_throwableAction.action.performed -= OnThrowable;
     }
 
     private void OnMove(InputAction.CallbackContext context)
@@ -196,12 +229,15 @@ public class PlayerController : MonoBehaviour
     
     private void OnShoot(InputAction.CallbackContext context)
     {
-        m_player.GetEquipedWeapon.Shoot();
+        m_isShooting = true;
+        
+        if (m_isShooting) 
+            m_player.GetEquipedWeapon.Shoot();
     }
 
     private void OnStopShooting(InputAction.CallbackContext context)
     {
-        
+        m_isShooting = false;
     }
 
     private void OnReload(InputAction.CallbackContext context)
@@ -211,7 +247,7 @@ public class PlayerController : MonoBehaviour
 
     private void OnMelee(InputAction.CallbackContext context)
     {
-        
+        Debug.Log("Melee");
     }
 
     private void OnPause(InputAction.CallbackContext context)
@@ -228,5 +264,34 @@ public class PlayerController : MonoBehaviour
             Cursor.visible = false;
             m_gameManager.Resume();
         }
+    }
+
+    private void OnWeapon1(InputAction.CallbackContext context)
+    {
+        m_player.SwitchWeapon(1);
+        Debug.Log("Weapon1");
+    }
+
+    private void OnWeapon2(InputAction.CallbackContext context)
+    {
+        m_player.SwitchWeapon(2);
+        Debug.Log("Weapon2");
+    }
+
+    private void OnWeapon3(InputAction.CallbackContext context)
+    {
+        m_player.SwitchWeapon(3);
+        Debug.Log("Weapon3");
+    }
+
+    private void OnWeapon4(InputAction.CallbackContext context)
+    {
+        m_player.SwitchWeapon(4);
+        Debug.Log("Weapon4");
+    }
+
+    private void OnThrowable(InputAction.CallbackContext context)
+    {
+        Debug.Log("Throwable");
     }
 }

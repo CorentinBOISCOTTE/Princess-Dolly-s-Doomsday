@@ -7,10 +7,11 @@ public class Rocket : MonoBehaviour
 {
     [SerializeField] private float m_speed;
     [SerializeField] private float m_radius;
-    [SerializeField] private int m_damage;
     [SerializeField] private float m_lifeTime;
     [SerializeField] private Rigidbody m_rigidBody;
     [SerializeField] private float m_ejectingForce;
+    
+    private int m_damage;
 
     private float m_timeAlive = 0f;
     
@@ -63,5 +64,10 @@ public class Rocket : MonoBehaviour
                 playerController.AddVelocity(force);
             }
         }
+    }
+
+    public void SetDamage(int damage)
+    {
+        m_damage = damage;
     }
 }
