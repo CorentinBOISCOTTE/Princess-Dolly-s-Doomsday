@@ -18,6 +18,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private InputActionReference m_weaponAction2;
     [SerializeField] private InputActionReference m_weaponAction3;
     [SerializeField] private InputActionReference m_weaponAction4;
+    [SerializeField] private InputActionReference m_throwableAction;
     
     [Header("Movement")]
     [SerializeField] private float m_jumpForce = 1.5f;
@@ -130,6 +131,7 @@ public class PlayerController : MonoBehaviour
         m_weaponAction2.action.Enable();
         m_weaponAction3.action.Enable();
         m_weaponAction4.action.Enable();
+        m_throwableAction.action.Enable();
 
         m_moveAction.action.performed += OnMove;
         m_moveAction.action.canceled += OnMove;
@@ -152,6 +154,8 @@ public class PlayerController : MonoBehaviour
         m_weaponAction2.action.performed += OnWeapon2;
         m_weaponAction3.action.performed += OnWeapon3;
         m_weaponAction4.action.performed += OnWeapon4;
+
+        m_throwableAction.action.performed += OnThrowable;
     }
 
     private void OnDisable()
@@ -167,6 +171,7 @@ public class PlayerController : MonoBehaviour
         m_weaponAction2.action.Disable();
         m_weaponAction3.action.Disable();
         m_weaponAction4.action.Disable();
+        m_throwableAction.action.Disable();
         
         m_moveAction.action.performed -= OnMove;
         m_moveAction.action.canceled -= OnMove;
@@ -189,6 +194,8 @@ public class PlayerController : MonoBehaviour
         m_weaponAction2.action.performed -= OnWeapon2;
         m_weaponAction3.action.performed -= OnWeapon3;
         m_weaponAction4.action.performed -= OnWeapon4;
+        
+        m_throwableAction.action.performed -= OnThrowable;
     }
 
     private void OnMove(InputAction.CallbackContext context)
@@ -268,5 +275,10 @@ public class PlayerController : MonoBehaviour
     {
         m_player.SwitchWeapon(4);
         Debug.Log("Weapon4");
+    }
+
+    private void OnThrowable(InputAction.CallbackContext context)
+    {
+        Debug.Log("Throwable");
     }
 }
