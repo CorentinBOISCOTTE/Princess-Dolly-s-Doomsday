@@ -79,7 +79,6 @@ public class WeaponBase : MonoBehaviour
         // TODO: Remove debug lines & cleanup
         Debug.DrawRay(ray.origin, ray.direction * maxWeaponRange, Color.red, 5.0f);
 
-
         if (lineRenderer)
         {
             lineRenderer.enabled = true;
@@ -87,6 +86,7 @@ public class WeaponBase : MonoBehaviour
             lineRenderer.endWidth = 0.1f;
             lineRenderer.positionCount = 2;
             lineRenderer.SetPosition(0, ray.origin);
+            Debug.Log("Line Renderer");
             
             if (Physics.Raycast(ray, out RaycastHit hit, maxWeaponRange))
             {
@@ -121,10 +121,7 @@ public class WeaponBase : MonoBehaviour
 
     protected virtual void HandleHit(RaycastHit hitTarget, float damage)
     {
-        /*
-         * if (hitTarget == enemy)
-         * then deal damage to enemy
-         */
+        //if (hitTarget.collider && hitTarget.collider)
     }
 
 
