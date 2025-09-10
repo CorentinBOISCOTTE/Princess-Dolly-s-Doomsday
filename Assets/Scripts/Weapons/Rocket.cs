@@ -1,13 +1,18 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class Rocket : MonoBehaviour
 {
-    [SerializeField] private float speed;
-    [SerializeField] private float radius;
-    [SerializeField] private int damage;
-    [SerializeField] private Rigidbody rigidBody;
+    [SerializeField] private float m_speed;
+    [SerializeField] private float m_radius;
+    [SerializeField] private int m_damage;
+    [SerializeField] private float m_lifeTime;
+    [SerializeField] private Rigidbody m_rigidBody;
+    [SerializeField] private float m_ejectingForce;
+
+    private float m_timeAlive = 0f;
     
     // Start is called before the first frame update
     void Start()
@@ -18,8 +23,45 @@ public class Rocket : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        rigidBody.MovePosition(transform.forward * speed * Time.deltaTime + transform.position);
+        m_rigidBody.MovePosition((transform.forward * m_speed * Time.deltaTime) + transform.position);
+        
+        m_timeAlive += Time.deltaTime;
+        
+        if (m_timeAlive >= m_lifeTime)
+        {
+            Explode();
+            Destroy(this.gameObject);
+        }
     }
-    
-    
+
+    private void OnTriggerEnter(Collider collider)
+    {
+        if (collider.gameObject.CompareTag("Player"))
+            return;
+        
+        Explode();
+        Destroy(this.gameObject);
+    }
+
+    private void Explode()
+    {
+        Collider[] colliders = Physics.OverlapSphere(transform.position, m_radius);
+        HashSet<GameObject> processed = new HashSet<GameObject>();
+
+        foreach (Collider collider in colliders)
+        {
+            GameObject root = collider.transform.root.gameObject;
+
+            if (!processed.Add(root))
+                return;
+            
+            if (root.CompareTag("Player"))
+            {
+                PlayerController playerController = root.GetComponent<PlayerController>();
+                Vector3 direction = (playerController.gameObject.transform.position - transform.position).normalized;
+                Vector3 force = new Vector3(direction.x * m_ejectingForce * 0.25f, direction.y * m_ejectingForce, direction.z * m_ejectingForce * 0.25f);
+                playerController.AddVelocity(force);
+            }
+        }
+    }
 }

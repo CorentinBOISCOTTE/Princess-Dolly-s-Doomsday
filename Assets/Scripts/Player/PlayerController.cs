@@ -54,19 +54,31 @@ public class PlayerController : MonoBehaviour
     {
         if (!m_gameManager.isPlaying)
             return;
-        
+
+        CheckGrounded();
         Gravity();
         Jump();
         Move();
         Rotate();
     }
 
+    private void CheckGrounded()
+    {
+        float radius = m_controller.radius;
+        float height = m_controller.height;
+        Vector3 origin = transform.position - new Vector3(0f, (height * 0.5f) - radius, 0f);
+        Vector3 direction = Vector3.down;
+        float distance = 0.1f;
+
+        RaycastHit hit;
+        m_groundedPlayer = Physics.SphereCast(origin, radius, direction, out hit, distance);
+    }
+
     private void Gravity()
     {
-        m_groundedPlayer = m_controller.isGrounded;
         if (m_groundedPlayer && m_playerVelocity.y < 0f)
         {
-            m_playerVelocity.y = -1f;
+            m_playerVelocity = new Vector3(0f, -1f, 0f);
             return;
         }
         
@@ -94,7 +106,7 @@ public class PlayerController : MonoBehaviour
         move = Vector3.ClampMagnitude(move, 1f);
         
         // Combine horizontal and vertical movement
-        Vector3 finalMove = move * m_movementSpeed + m_playerVelocity.y * Vector3.up;
+        Vector3 finalMove = move * m_movementSpeed + m_playerVelocity;
         m_controller.Move(finalMove * Time.deltaTime);
     }
     
@@ -102,6 +114,12 @@ public class PlayerController : MonoBehaviour
     {
         float rotationAmount = m_yRotation * Time.deltaTime * m_gameManager.ySensitivity;
         transform.Rotate(0f, rotationAmount, 0f, Space.Self);
+    }
+
+    public void AddVelocity(Vector3 velocity)
+    {
+        m_playerVelocity += velocity;
+        Debug.Log("Added velocity: " + velocity);
     }
 
     private void OnEnable()
