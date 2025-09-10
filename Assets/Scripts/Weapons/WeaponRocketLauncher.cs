@@ -27,4 +27,19 @@ public class WeaponRocketLauncher : WeaponBase
     {
         
     }
+    
+    public override WeaponBase Clone(GameObject target)
+    {
+        WeaponRocketLauncher copy = target.AddComponent<WeaponRocketLauncher>();
+        copy.fireRate = fireRate;
+        copy.maxReloadTime = maxReloadTime;
+        copy.defaultDamage = defaultDamage;
+        copy.damageMultiplier = damageMultiplier;
+        copy.maxWeaponRange = maxWeaponRange;
+        copy.magazineSize = magazineSize;
+        copy.maxAmmoCount = maxAmmoCount;
+        copy.defaultAmmoCount = defaultAmmoCount;
+        copy.m_rocketPrefab = m_rocketPrefab;
+        return copy;
+    }
 }

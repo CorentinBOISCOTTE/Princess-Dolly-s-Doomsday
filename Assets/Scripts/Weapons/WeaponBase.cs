@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 
-public class WeaponBase : MonoBehaviour
+public abstract class WeaponBase : MonoBehaviour
 {
     [Tooltip("The number of bullets shots (per minute)")] [SerializeField] 
     protected float fireRate = 0.1f;
@@ -33,6 +33,9 @@ public class WeaponBase : MonoBehaviour
     private LayerMask m_hitLayers;
     private string[] m_layerNames = new string[3];
     private Camera m_camera;
+    
+    protected WeaponBase() { }
+    protected WeaponBase(WeaponBase other) { }
     
     public int CurrentTotalAmmoCount
     {
@@ -124,10 +127,7 @@ public class WeaponBase : MonoBehaviour
         m_currentReloadCoroutine = StartCoroutine(ReloadProcess());
     }
 
-    public virtual WeaponBase Copy()
-    {
-        return gameObject.AddComponent<WeaponBase>();
-    }
+    public abstract WeaponBase Clone(GameObject target);
 
     protected virtual void HandleHit(RaycastHit hitTarget, int damage)
     {
