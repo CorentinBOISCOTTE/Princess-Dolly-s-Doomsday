@@ -40,7 +40,7 @@ public class EnemyFighter : EnemyBase
         
         if (m_state == State.Idle)
         {
-            m_agent.isStopped = true;
+            SetAgentMovingState(false);
         }
         else if (m_state == State.Running)
         {
@@ -67,10 +67,7 @@ public class EnemyFighter : EnemyBase
     {
         if (other.CompareTag(m_playerDetectionTag))
         {
-            if (m_agent.isStopped)
-            {
-                m_agent.isStopped = false;
-            }
+            SetAgentMovingState(true);
 
             m_state = State.Running;
         }

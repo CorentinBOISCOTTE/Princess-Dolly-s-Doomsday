@@ -1,13 +1,13 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerCharacter : MonoBehaviour
 {
     [SerializeField] private int m_maxLife = 100;
-    [SerializeField] private WeaponBase[] m_availableWeapons;
+    [SerializeField] private List<WeaponBase> m_availableWeapons = new(4);
     [SerializeField] private WeaponBase m_equipedWeapon;
 
     private int m_life = 0;
-
 
     public WeaponBase GetEquipedWeapon => m_equipedWeapon;
 
@@ -15,6 +15,7 @@ public class PlayerCharacter : MonoBehaviour
     private void Start()
     {
         m_life = m_maxLife;
+        m_equipedWeapon = m_availableWeapons[0];
     }
     public void TakeDamage(int damage)
     {
@@ -27,6 +28,29 @@ public class PlayerCharacter : MonoBehaviour
     public void DealDamage(int damage)
     {
         
+    }
+
+    public void SwitchWeapon(int weapon)
+    {
+        m_equipedWeapon = m_availableWeapons[weapon - 1];
+    }
+
+    public void AddWeapon(GameObject weapon)
+    {
+        WeaponBase weaponComponent = weapon.GetComponent<WeaponBase>();
+        if (!weaponComponent)
+            return;
+        
+        foreach (var w in m_availableWeapons)
+        {
+            if (w.GetType() == weaponComponent.GetType())
+            {
+                Debug.Log("Already have weapon");
+                return;
+            }
+        }
+
+        m_availableWeapons.Add(weaponComponent);
     }
 
     private void Die()
