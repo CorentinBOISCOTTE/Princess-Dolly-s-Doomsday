@@ -29,6 +29,8 @@ public class WeaponBase : MonoBehaviour
     protected int defaultAmmoCount = 100;
 
     [SerializeField] private LineRenderer lineRenderer;
+    private LayerMask m_hitLayers;
+    private string[] m_layerNames = new string[3];
     
     public int CurrentTotalAmmoCount
     {
@@ -58,6 +60,7 @@ public class WeaponBase : MonoBehaviour
     {
         CurrentTotalAmmoCount = defaultAmmoCount;
         CurrentAmmoCountInMagazine = magazineSize;
+        m_hitLayers = LayerMask.GetMask("HeadCollider", "BodyCollider", "Object");
     }
     
 
@@ -88,7 +91,7 @@ public class WeaponBase : MonoBehaviour
             lineRenderer.SetPosition(0, ray.origin);
             Debug.Log("Line Renderer");
             
-            if (Physics.Raycast(ray, out RaycastHit hit, maxWeaponRange))
+            if (Physics.Raycast(ray, out RaycastHit hit, maxWeaponRange, m_hitLayers))
             {
                 lineRenderer.SetPosition(1, hit.point);
                 HandleHit(hit, defaultDamage);
@@ -119,9 +122,23 @@ public class WeaponBase : MonoBehaviour
     }
 
 
-    protected virtual void HandleHit(RaycastHit hitTarget, float damage)
+    protected virtual void HandleHit(RaycastHit hitTarget, int damage)
     {
-        //if (hitTarget.collider && hitTarget.collider)
+        if (hitTarget.transform.gameObject.layer == LayerMask.NameToLayer("HeadCollider"))
+        {
+            Debug.Log("Headshot!");
+            hitTarget.collider.gameObject.transform.parent.GetComponent<EnemyBase>().ReceiveDamages(damage);
+            return;
+        }
+        else if (hitTarget.transform.gameObject.layer == LayerMask.NameToLayer("BodyCollider"))
+        {
+            Debug.Log("Bodyshot!");
+            return;
+        }
+        else
+        {
+            Debug.Log("Hit an object : " + hitTarget.transform.gameObject.name);
+        }
     }
 
 

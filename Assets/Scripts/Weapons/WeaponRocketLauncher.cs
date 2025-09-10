@@ -15,7 +15,7 @@ public class WeaponRocketLauncher : WeaponBase
     }
 
 
-    protected override void HandleHit(RaycastHit hitTarget, float damage)
+    protected override void HandleHit(RaycastHit hitTarget, int damage)
     {
         base.HandleHit(hitTarget, damage);
     }
