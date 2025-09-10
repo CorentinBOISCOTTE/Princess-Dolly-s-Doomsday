@@ -124,6 +124,10 @@ public class WeaponBase : MonoBehaviour
         m_currentReloadCoroutine = StartCoroutine(ReloadProcess());
     }
 
+    public virtual WeaponBase Copy()
+    {
+        return gameObject.AddComponent<WeaponBase>();
+    }
 
     protected virtual void HandleHit(RaycastHit hitTarget, int damage)
     {
