@@ -256,9 +256,7 @@ public class PlayerController : MonoBehaviour
     private void OnShoot(InputAction.CallbackContext context)
     {
         m_isShooting = true;
-        
-        if (m_isShooting) 
-            m_player.GetEquippedWeapon.Shoot();
+        m_player.GetEquippedWeapon.Shoot();
     }
 
     private void OnStopShooting(InputAction.CallbackContext context)

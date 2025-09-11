@@ -812,20 +812,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c72838ac0c795b4c845525de4c67f00, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <ambience>k__BackingField:
+  <musicMenu>k__BackingField:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
-  <music>k__BackingField:
+      Data1: 2067487281
+      Data2: 1230240677
+      Data3: -885981310
+      Data4: -1549596687
+    Path: event:/MUSIC/MUSIC_Menu
+  <musicGame>k__BackingField:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 1581034994
+      Data2: 1145234838
+      Data3: -2068328259
+      Data4: 878767888
+    Path: event:/MUSIC/MUSIC_Lv1
+  <ambMenu>k__BackingField:
+    Guid:
+      Data1: -1600296681
+      Data2: 1118626972
+      Data3: -1306966096
+      Data4: -1626047712
+    Path: event:/AMB/AMB_Menu
+  <ambGame>k__BackingField:
+    Guid:
+      Data1: -309515572
+      Data2: 1242005526
+      Data3: 1849011647
+      Data4: -669524465
+    Path: event:/AMB/AMB_Lv1
   <playerFootsteps>k__BackingField:
     Guid:
       Data1: -495676248

@@ -4,16 +4,24 @@ using UnityEngine;
 
 public class FMODEvents : MonoBehaviour
 {
-    [field: Header("Ambience")]
-    [field: SerializeField] public EventReference ambience { get; private set; }
+    public static FMODEvents instance { get; private set; }
+    
+    
+    [field: Header("Ambient")]
+    [field: SerializeField] public EventReference musicMenu { get; private set; }
+    [field: SerializeField] public EventReference musicGame { get; private set; }
+    
 
     [field: Header("Music")]
-    [field: SerializeField] public EventReference music { get; private set; }
+    [field: SerializeField] public EventReference ambMenu { get; private set; }
+    [field: SerializeField] public EventReference ambGame { get; private set; }
+    
+    
 
     [field: Header("Player SFX")]
     [field: SerializeField] public EventReference playerFootsteps { get; private set; }
+    
 
-    public static FMODEvents instance { get; private set; }
 
     
     private void Awake()

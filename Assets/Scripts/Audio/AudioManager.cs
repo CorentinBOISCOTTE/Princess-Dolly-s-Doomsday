@@ -33,8 +33,8 @@ public class AudioManager : MonoBehaviour
 
     private void Start()
     {
-        InitAmbient(FMODEvents.instance.ambience);
-        InitMusic(FMODEvents.instance.music);
+        InitAmbient(FMODEvents.instance.ambGame);
+        //InitMusic(FMODEvents.instance.music);
     }
 
 
