@@ -1,0 +1,153 @@
+using Global;
+using UnityEngine;
+using UnityEngine.Events;
+
+public enum Gamestate
+    {
+        Menus,
+        Playing
+    }
+
+    public enum Gamescene
+    {
+        Mainmenu,
+        Level1
+    }
+
+public class GameManager : MonoBehaviour
+{
+    #region Parameters
+
+    private static GameManager instance;
+
+    private Gamestate state;
+    private Gamescene scene;
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    [SerializeField] private float m_XSensitivity = 1.0f;
+    [HideInInspector] public float xSensitivity => m_XSensitivity;
+    
+    [SerializeField] private float m_YSensitivity = 1.0f;
+    [HideInInspector] public float ySensitivity => m_YSensitivity;
+    
+    
+    
+    private bool m_isPlaying = false;
+    [HideInInspector] public bool IsPlaying => m_isPlaying;
+
+    public void Pause()
+    {
+        m_isPlaying = false;
+    }
+
+    public void Resume()
+    {
+        m_isPlaying = true;
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    #endregion
+
+    #region Getters/Setters
+    public static GameManager Instance
+    {
+        get
+        {
+            if (instance == null)
+            {
+                Debug.LogError("There is no existing instance of GameManager!");
+                instance = FindObjectOfType<GameManager>();
+            }
+
+            return instance;
+        }
+    }
+    
+
+    public Gamestate State
+    {
+        get => state;
+
+        set
+        {
+            if (state == value)
+                return;
+            
+            state = value;
+            onGamestateUpdate.Invoke(state);
+        }
+    }
+
+    public Gamescene Scene
+    {
+        get => scene;
+
+        set
+        {
+            if (scene == value)
+                return;
+            
+            scene = value;
+            onGamesceneUpdate.Invoke(scene);
+        }
+    }
+    #endregion
+
+    #region Event List
+    [HideInInspector] public UnityEvent<Gamestate> onGamestateUpdate;
+    [HideInInspector] public UnityEvent<Gamescene> onGamesceneUpdate;
+    #endregion
+
+    #region Unity Methods
+    private void Awake()
+    {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+        Cursor.lockState = CursorLockMode.Confined;
+    }
+
+    private void OnDestroy()
+    {
+        /*if (data != null)
+            data.onPlayerDeath.RemoveListener(HandlePlayerDeath);*/
+    }
+    #endregion
+
+    #region Custom Methods
+    public void HandlePlayerDeath()
+    {
+        State = Gamestate.Menus;
+        UIManager.Instance.SwitchPanel(UIState.Lose);
+        SwitchTimescale();
+    }
+
+    public void SwitchTimescale()
+    {
+        if (state.Equals(Gamestate.Menus) && Time.timeScale != 0f)
+            Time.timeScale = 0f;
+        else if (state.Equals(Gamestate.Playing) && Time.timeScale != 1f)
+            Time.timeScale = 1f;
+    }
+    #endregion
+}

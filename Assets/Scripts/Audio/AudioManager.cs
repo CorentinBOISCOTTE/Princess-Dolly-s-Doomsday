@@ -38,14 +38,14 @@ public class AudioManager : MonoBehaviour
     }
 
 
-    private void InitAmbient(EventReference ambientEventRef)
+    public void InitAmbient(EventReference ambientEventRef)
     {
         m_ambientEventInstance = CreateEventInstance(ambientEventRef);
         m_ambientEventInstance.start();
     }
 
 
-    private void InitMusic(EventReference musicEventRef)
+    public void InitMusic(EventReference musicEventRef)
     {
         m_musicEventInstance = CreateEventInstance(musicEventRef);
         m_musicEventInstance.start();
@@ -56,12 +56,6 @@ public class AudioManager : MonoBehaviour
     {
         m_ambientEventInstance.setParameterByName(paramName, paramValue);
     }
-
-
-    /*public void SetMusicArea(MusicArea area)
-    {
-        m_musicEventInstance.setParameterByName("area", (float)area);
-    }*/
 
 
     public void PlaySingleTime(EventReference soundToPlay, Vector3 worldPos)

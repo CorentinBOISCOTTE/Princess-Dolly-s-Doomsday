@@ -1,9 +1,11 @@
 fileFormatVersion: 2
-guid: 6f5303a6fdc58a447b4ed33bdae3b2d4
+guid: b34daa896443bc6409b6c346125ddc1b
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - prefabManager: {fileID: 7890430174403027939, guid: e37e71410b71b0f4fb182316b7116bdb,
+      type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

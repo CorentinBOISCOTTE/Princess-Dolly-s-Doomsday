@@ -12,8 +12,10 @@ namespace Global
     {
         None,
         MainMenu,
+        HUD,
         Pause,
         Settings,
+        Lose,
         Credits
     }
 }

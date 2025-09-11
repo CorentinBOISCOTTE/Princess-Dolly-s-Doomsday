@@ -49,7 +49,7 @@ public class PlayerController : MonoBehaviour
         get
         {
             if (!mGameManager)
-                mGameManager = GameManager.Get;
+                mGameManager = GameManager.Instance;
             return mGameManager;
         }
     }
@@ -69,7 +69,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (!m_gameManager.isPlaying)
+        if (!m_gameManager.IsPlaying)
             return;
         
         Rotate();
