@@ -110,7 +110,6 @@ public class EnemyDistance : EnemyBase
             }
             else
             {
-                RaycastHit hit;
                 Ray ray = new Ray(transform.position, (m_player.transform.position - transform.position).normalized);
                 Debug.DrawRay(ray.origin, ray.direction * (m_player.transform.position - transform.position).magnitude, Color.red, 1.0f);
                 
