@@ -142,6 +142,7 @@ public class EnemyDistance : EnemyBase
         {
             m_state = State.Hitting;
             m_animator.SetBool(m_hittingParameter, true);
+            m_animator.SetBool(m_runningParameter, false);
         }
     }
     
