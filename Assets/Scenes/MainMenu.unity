@@ -527,6 +527,36 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4679170290194649380, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4679170290194649380, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4679170290194649380, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4679170290194649380, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4679170290194649380, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 800
+      objectReference: {fileID: 0}
+    - target: {fileID: 4679170290194649380, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 294
+      objectReference: {fileID: 0}
     - target: {fileID: 7313500429523605056, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -582,8 +612,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameManager
       objectReference: {fileID: 0}
+    - target: {fileID: 9145806690079911372, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: m_VertexColorAlwaysGammaSpace
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7782048488033803933, guid: e37e71410b71b0f4fb182316b7116bdb, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e37e71410b71b0f4fb182316b7116bdb, type: 3}
