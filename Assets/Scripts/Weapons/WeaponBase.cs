@@ -28,6 +28,8 @@ public class WeaponBase : MonoBehaviour
     [Tooltip("The default ammo count (when starting the game)")] [SerializeField]
     protected int defaultAmmoCount = 100;
     
+    [SerializeField] protected Animator m_animator; 
+    
     private LayerMask m_hitLayers;
     private string[] m_layerNames = new string[3];
     private Camera m_camera;
@@ -76,6 +78,7 @@ public class WeaponBase : MonoBehaviour
         if (Time.time - m_lastShootTime < fireRate)
             return;
 
+        m_animator.SetBool("IsShooting", true);
         m_lastShootTime = Time.time;
 
         Ray ray = m_camera.ScreenPointToRay(Input.mousePosition);
@@ -88,6 +91,7 @@ public class WeaponBase : MonoBehaviour
         --CurrentAmmoCountInMagazine;
 
         m_canShoot = true;
+        m_animator.SetBool("IsShooting", false);
     }
 
     
@@ -101,9 +105,11 @@ public class WeaponBase : MonoBehaviour
             StopCoroutine(m_currentReloadCoroutine);
             m_isReloading = false;
             m_canReload = true;
+            m_animator.SetBool("IsReloading", false);
         }
-
+        m_animator.SetBool("IsReloading", true);
         m_currentReloadCoroutine = StartCoroutine(ReloadProcess());
+        m_animator.SetBool("IsReloading", false);
     }
 
 
@@ -129,6 +135,8 @@ public class WeaponBase : MonoBehaviour
     private IEnumerator ReloadProcess()
     {
         m_isReloading = true;
+        m_animator.SetBool("Reload", true);
+        
         m_canReload = false;
         m_canShoot = false;
         
