@@ -1,6 +1,4 @@
-using System.Collections.Generic;
 using FMOD.Studio;
-using FMODUnity;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using STOP_MODE = FMOD.Studio.STOP_MODE;
@@ -68,7 +66,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (!m_gameManager.IsPlaying)
+        if (m_gameManager.State == Gamestate.Menus)
             return;
         
         Rotate();

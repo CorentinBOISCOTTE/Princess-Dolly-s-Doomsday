@@ -22,57 +22,41 @@ public class GameManager : MonoBehaviour
     private Gamestate state;
     private Gamescene scene;
     
-    
-    
-    
-    
-    
-    
-    
-    
-    
     [SerializeField] private float m_XSensitivity = 1.0f;
     [HideInInspector] public float xSensitivity => m_XSensitivity;
     
     [SerializeField] private float m_YSensitivity = 1.0f;
     [HideInInspector] public float ySensitivity => m_YSensitivity;
     
-    
-    
     private bool m_isPlaying = false;
     [HideInInspector] public bool IsPlaying => m_isPlaying;
 
     public void Pause()
     {
+        state = Gamestate.Menus;
+        SwitchTimescale();
         m_isPlaying = false;
     }
 
     public void Resume()
     {
+        state = Gamestate.Playing;
+        SwitchTimescale();
         m_isPlaying = true;
     }
-    
-    
-    
-    
-    
-    
-    
-    
-    
     #endregion
 
+    
     #region Getters/Setters
     public static GameManager Instance
     {
         get
         {
-            if (instance == null)
+            if (!instance)
             {
                 Debug.LogError("There is no existing instance of GameManager!");
                 instance = FindObjectOfType<GameManager>();
             }
-
             return instance;
         }
     }
@@ -115,7 +99,7 @@ public class GameManager : MonoBehaviour
     #region Unity Methods
     private void Awake()
     {
-        if (instance != null && instance != this)
+        if (instance && instance != this)
         {
             Destroy(gameObject);
             return;
