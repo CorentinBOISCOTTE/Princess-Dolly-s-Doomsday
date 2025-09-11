@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -59,16 +58,23 @@ public class PlayerController : MonoBehaviour
     {
         if (!m_gameManager.isPlaying)
             return;
+        
+        Rotate();
+        Move();
+        
+        if (m_isShooting)
+            m_player.GetEquippedWeapon.Shoot();
+    }
 
+
+    private void FixedUpdate()
+    {
         CheckGrounded();
         Gravity();
         Jump();
-        Move();
-        Rotate();
-        
-        if (m_isShooting)
-            m_player.GetEquipedWeapon.Shoot();
+        ApplyDrag();
     }
+    
 
     private void CheckGrounded()
     {
@@ -86,12 +92,12 @@ public class PlayerController : MonoBehaviour
     {
         if (m_groundedPlayer && m_playerVelocity.y < 0f)
         {
-            m_playerVelocity = new Vector3(0f, -1f, 0f);
+            m_playerVelocity.y = -1f;
             return;
         }
         
         // Apply gravity
-        m_playerVelocity.y += m_gravityValue * gravityScale * Time.deltaTime;
+        m_playerVelocity.y += m_gravityValue * gravityScale * Time.fixedDeltaTime;
         
     }
 
@@ -103,6 +109,13 @@ public class PlayerController : MonoBehaviour
         // Jump
         m_playerVelocity.y = Mathf.Sqrt(m_jumpForce * -2.0f * m_gravityValue);
         m_canJump = false;
+    }
+    
+    private void ApplyDrag()
+    {
+        float drag = 5f;
+        m_playerVelocity.x /= (1 + drag * Time.fixedDeltaTime);
+        m_playerVelocity.z /= (1 + drag * Time.fixedDeltaTime);
     }
 
     private void Move()
@@ -231,7 +244,7 @@ public class PlayerController : MonoBehaviour
         m_isShooting = true;
         
         if (m_isShooting) 
-            m_player.GetEquipedWeapon.Shoot();
+            m_player.GetEquippedWeapon.Shoot();
     }
 
     private void OnStopShooting(InputAction.CallbackContext context)
@@ -241,7 +254,7 @@ public class PlayerController : MonoBehaviour
 
     private void OnReload(InputAction.CallbackContext context)
     {
-        m_player.GetEquipedWeapon.Reload();
+        m_player.GetEquippedWeapon.Reload();
     }
 
     private void OnMelee(InputAction.CallbackContext context)

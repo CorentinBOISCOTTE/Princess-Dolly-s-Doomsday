@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4301613540513936138}
   - component: {fileID: 7249762461043593621}
   - component: {fileID: 889526949990056238}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: ShootingBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -160,7 +160,7 @@ GameObject:
   - component: {fileID: 2301394609645959854}
   - component: {fileID: 6483343178454769088}
   - component: {fileID: 6503311047342231645}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: LooseDetectionBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -226,7 +226,7 @@ GameObject:
   - component: {fileID: 533661639643201948}
   - component: {fileID: 8186125862805562928}
   - component: {fileID: 1433707847244832049}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: DetectionBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -292,7 +292,7 @@ GameObject:
   - component: {fileID: 2804948303954457959}
   - component: {fileID: 993060209762639395}
   - component: {fileID: 2032337319813611498}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: FledBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -504,6 +504,7 @@ MonoBehaviour:
   m_hitTimer: 2.5
   m_precisionRadius: 1
   m_staticHitChance: 80
+  m_fleeDistance: 3
   m_fledBox: {fileID: 993060209762639395}
   m_shootingBox: {fileID: 7249762461043593621}
   m_detectionBox: {fileID: 8186125862805562928}

@@ -1,47 +1,36 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class WeaponRocketLauncher : WeaponBase
 {
     [SerializeField] private GameObject m_rocketPrefab;
     
+    
     public override void Shoot()
     {
-        Debug.Log("RRRRRRRROCKET");
-        Ray ray = Camera.main!.ScreenPointToRay(Input.mousePosition);
+        if (CurrentTotalAmmoCount <= 0 || CurrentAmmoCountInMagazine <= 0)
+            CanShoot = false;
         
-        Instantiate(m_rocketPrefab, ray.origin, Quaternion.LookRotation(ray.direction));
+        if (!CanShoot)
+            return;
+
+        if (Time.time - m_lastShootTime < fireRate)
+            return;
+
+        m_lastShootTime = Time.time;
+
+        Ray ray = Cam.ScreenPointToRay(Input.mousePosition);
         
-        m_rocketPrefab.GetComponent<Rocket>().SetDamage(defaultDamage);
+        GameObject rocket = Instantiate(m_rocketPrefab, ray.origin, Quaternion.LookRotation(ray.direction));
+        Debug.Log("ROCKET MAN");
         
-        Reload();
+        rocket.GetComponent<Rocket>().SetDamage(defaultDamage);
+        
+        --CurrentAmmoCountInMagazine;
     }
 
 
     protected override void HandleHit(RaycastHit hitTarget, int damage)
     {
         
-    }
-
-
-    public override void Reload()
-    {
-        base.Reload();
-    }
-    
-    public override WeaponBase Clone(GameObject target)
-    {
-        WeaponRocketLauncher copy = target.AddComponent<WeaponRocketLauncher>();
-        copy.fireRate = fireRate;
-        copy.maxReloadTime = maxReloadTime;
-        copy.defaultDamage = defaultDamage;
-        copy.damageMultiplier = damageMultiplier;
-        copy.maxWeaponRange = maxWeaponRange;
-        copy.magazineSize = magazineSize;
-        copy.maxAmmoCount = maxAmmoCount;
-        copy.defaultAmmoCount = defaultAmmoCount;
-        copy.m_rocketPrefab = m_rocketPrefab;
-        return copy;
     }
 }

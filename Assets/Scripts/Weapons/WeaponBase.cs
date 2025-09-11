@@ -30,9 +30,14 @@ public abstract class WeaponBase : MonoBehaviour
     
     [SerializeField] protected GameObject lineRendererPrefab;
     
+    protected bool IsReloading = false;
+    protected bool CanShoot = true;
+    protected bool CanReload = true;
+    protected Coroutine CurrentReloadCoroutine = null;
+    protected Camera Cam;
+    
     private LayerMask m_hitLayers;
     private string[] m_layerNames = new string[3];
-    private Camera m_camera;
     
     protected WeaponBase() { }
     protected WeaponBase(WeaponBase other) { }
@@ -51,14 +56,7 @@ public abstract class WeaponBase : MonoBehaviour
     
     private int m_currentTotalAmmoCount = 0; // The total amount count available (does not include the currentAmmoCountInMagazine)
     private int m_currentAmmoCountInMagazine = 0;
-
-    private bool m_isReloading = false;
-    private bool m_canShoot = true;
-    private bool m_canReload = true;
-
-    private float m_lastShootTime = 0.0f;
-    
-    private Coroutine m_currentReloadCoroutine = null;
+    protected float m_lastShootTime = 0.0f;
 
 
     private void Awake()
@@ -66,24 +64,31 @@ public abstract class WeaponBase : MonoBehaviour
         CurrentTotalAmmoCount = defaultAmmoCount;
         CurrentAmmoCountInMagazine = magazineSize;
         m_hitLayers = LayerMask.GetMask("HeadCollider", "BodyCollider", "Object");
-        m_camera = Camera.main;
+        Cam = Camera.main;
     }
     
 
     public virtual void Shoot()
     {
         if (CurrentTotalAmmoCount <= 0 || CurrentAmmoCountInMagazine <= 0)
-            m_canShoot = false;
+            CanShoot = false;
         
-        if (!m_canShoot || m_isReloading)
+        if (!CanShoot)
             return;
 
         if (Time.time - m_lastShootTime < fireRate)
             return;
 
+        if (IsReloading && CurrentReloadCoroutine != null)
+        {
+            StopCoroutine(CurrentReloadCoroutine);
+            IsReloading = false;
+            CanReload = true;
+        }
+
         m_lastShootTime = Time.time;
 
-        Ray ray = m_camera.ScreenPointToRay(Input.mousePosition);
+        Ray ray = Cam.ScreenPointToRay(Input.mousePosition);
         Vector3 startPoint = ray.origin;
         Vector3 endPoint = startPoint + ray.direction * maxWeaponRange;
         
@@ -108,26 +113,25 @@ public abstract class WeaponBase : MonoBehaviour
         Destroy(lineRdr, 0.2f);
         
         --CurrentAmmoCountInMagazine;
-        m_canShoot = true;
+        CanShoot = true;
     }
 
     
     public virtual void Reload()
     {
-        if (!m_canReload || CurrentAmmoCountInMagazine >= magazineSize || CurrentTotalAmmoCount <= 0)
+        if (!CanReload || CurrentAmmoCountInMagazine >= magazineSize || CurrentTotalAmmoCount <= 0)
             return;
 
-        if (m_isReloading && m_currentReloadCoroutine != null)
+        if (IsReloading && CurrentReloadCoroutine != null)
         {
-            StopCoroutine(m_currentReloadCoroutine);
-            m_isReloading = false;
-            m_canReload = true;
+            StopCoroutine(CurrentReloadCoroutine);
+            IsReloading = false;
+            CanReload = true;
         }
 
-        m_currentReloadCoroutine = StartCoroutine(ReloadProcess());
+        CurrentReloadCoroutine = StartCoroutine(ReloadProcess());
     }
-
-    public abstract WeaponBase Clone(GameObject target);
+    
 
     protected virtual void HandleHit(RaycastHit hitTarget, int damage)
     {
@@ -150,9 +154,9 @@ public abstract class WeaponBase : MonoBehaviour
 
     private IEnumerator ReloadProcess()
     {
-        m_isReloading = true;
-        m_canReload = false;
-        m_canShoot = false;
+        IsReloading = true;
+        CanReload = false;
+        CanShoot = false;
         
         int bulletsToLoad = magazineSize - CurrentAmmoCountInMagazine;
         yield return new WaitForSeconds(maxReloadTime);
@@ -160,8 +164,8 @@ public abstract class WeaponBase : MonoBehaviour
         CurrentAmmoCountInMagazine += bulletsToLoad;
         m_currentTotalAmmoCount -= bulletsToLoad;
         
-        m_isReloading = false;
-        m_canReload = true;
-        m_canShoot = true;
+        IsReloading = false;
+        CanReload = true;
+        CanShoot = true;
     }
 }

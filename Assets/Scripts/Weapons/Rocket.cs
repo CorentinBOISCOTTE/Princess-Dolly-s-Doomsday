@@ -16,7 +16,6 @@ public class Rocket : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
     }
 
     // Update is called once per frame
@@ -50,6 +49,7 @@ public class Rocket : MonoBehaviour
         foreach (Collider collider in colliders)
         {
             GameObject root = collider.transform.root.gameObject;
+            Debug.Log(root.name);
 
             if (!processed.Add(root))
                 return;
@@ -60,6 +60,11 @@ public class Rocket : MonoBehaviour
                 Vector3 direction = (playerController.gameObject.transform.position - transform.position).normalized;
                 Vector3 force = new Vector3(direction.x * m_ejectingForce * 0.25f, direction.y * m_ejectingForce, direction.z * m_ejectingForce * 0.25f);
                 playerController.AddVelocity(force);
+                Debug.Log(force);
+            }
+            else
+            {
+                Debug.Log(root.tag);
             }
         }
     }

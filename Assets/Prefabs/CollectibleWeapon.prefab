@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 8540904667421849808}
   - component: {fileID: 4936380193878387446}
   - component: {fileID: 5183366967244748889}
-  - component: {fileID: 1373754829299641242}
   m_Layer: 0
   m_Name: CollectibleWeapon
   m_TagString: Untagged
@@ -119,25 +118,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cba11e091f5c6b4418693031cd3f1dcf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_weaponToGive: {fileID: 1373754829299641242}
---- !u!114 &1373754829299641242
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 882048107846261190}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef3b8fc47311a5848b58ea0cd4e2b5ce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fireRate: 0.1
-  maxReloadTime: 3
-  defaultDamage: 100
-  damageMultiplier: 2
-  maxWeaponRange: 500
-  magazineSize: 5
-  maxAmmoCount: 130
-  defaultAmmoCount: 100
-  lineRenderer: {fileID: 0}
+  m_weaponToGive: {fileID: 0}
