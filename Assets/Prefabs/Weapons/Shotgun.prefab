@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fireRate: 0.5
-  maxReloadTime: 3
+  maxReloadTime: 1.6
   defaultDamage: 100
   damageMultiplier: 2
   maxWeaponRange: 500

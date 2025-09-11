@@ -6,6 +6,8 @@ public class PlayerCharacter : MonoBehaviour
     [SerializeField] private int m_maxLife = 100;
     [SerializeField] private List<WeaponBase> m_availableWeapons = new(4);
     [SerializeField] private WeaponBase EquippedWeapon;
+    [SerializeField] private BoxCollider m_meleeDetectionBox;
+    [SerializeField] private int m_meleeDamage = 10;
 
     private int m_life = 0;
 
@@ -27,6 +29,30 @@ public class PlayerCharacter : MonoBehaviour
     public void DealDamage(int damage)
     {
         
+    }
+
+    public void Melee()
+    {
+        HashSet<GameObject> processed = new HashSet<GameObject>();
+        Bounds bounds = m_meleeDetectionBox.bounds;
+        Vector3 center = bounds.center;
+        Vector3 halfExtents = bounds.extents;
+
+        Collider[] colliders = Physics.OverlapBox(center, halfExtents);
+
+        foreach (Collider collider in colliders)
+        {
+            GameObject root = collider.transform.root.gameObject;
+
+            if (!processed.Add(root))
+                return;
+            
+            else if (root.CompareTag("Enemy"))
+            {
+                root.GetComponent<EnemyBase>().ReceiveDamages(m_meleeDamage);
+                Debug.Log("Found object: " + root.name);
+            }
+        }
     }
 
     public void SwitchWeapon(int weapon)
