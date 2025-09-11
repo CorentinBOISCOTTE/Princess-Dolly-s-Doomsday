@@ -1,5 +1,7 @@
 using System.Collections;
+using UnityEditor.Animations;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 
 public abstract class WeaponBase : MonoBehaviour
@@ -35,7 +37,6 @@ public abstract class WeaponBase : MonoBehaviour
     protected bool CanReload = true;
     protected Coroutine CurrentReloadCoroutine = null;
     protected Camera Cam;
-    [SerializeField] protected Animator m_animator; 
     
     private LayerMask m_hitLayers;
     private string[] m_layerNames = new string[3];
@@ -86,10 +87,9 @@ public abstract class WeaponBase : MonoBehaviour
             IsReloading = false;
             CanReload = true;
         }
-
-        m_animator.SetBool("IsShooting", true);
+        
         m_lastShootTime = Time.time;
-
+        
         Ray ray = Cam.ScreenPointToRay(Input.mousePosition);
         Vector3 startPoint = ray.origin;
         Vector3 endPoint = startPoint + ray.direction * maxWeaponRange;
@@ -115,9 +115,7 @@ public abstract class WeaponBase : MonoBehaviour
         Destroy(lineRdr, 0.2f);
         
         --CurrentAmmoCountInMagazine;
-
-        m_canShoot = true;
-        m_animator.SetBool("IsShooting", false);
+        CanShoot = true;
     }
 
     
@@ -134,14 +132,6 @@ public abstract class WeaponBase : MonoBehaviour
         }
 
         CurrentReloadCoroutine = StartCoroutine(ReloadProcess());
-            StopCoroutine(m_currentReloadCoroutine);
-            m_isReloading = false;
-            m_canReload = true;
-            m_animator.SetBool("IsReloading", false);
-        }
-        m_animator.SetBool("IsReloading", true);
-        m_currentReloadCoroutine = StartCoroutine(ReloadProcess());
-        m_animator.SetBool("IsReloading", false);
     }
     
 
@@ -169,11 +159,6 @@ public abstract class WeaponBase : MonoBehaviour
         IsReloading = true;
         CanReload = false;
         CanShoot = false;
-        m_isReloading = true;
-        m_animator.SetBool("Reload", true);
-        
-        m_canReload = false;
-        m_canShoot = false;
         
         int bulletsToLoad = magazineSize - CurrentAmmoCountInMagazine;
         yield return new WaitForSeconds(maxReloadTime);

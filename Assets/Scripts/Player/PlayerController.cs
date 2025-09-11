@@ -25,7 +25,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float gravityScale = 1.0f;
     
     [SerializeField] private CharacterController m_controller;
+    [SerializeField] private Animator m_animator;
 
+    private string m_shootingParameter = "IsShooting";
+    private string m_reloadingParameter = "IsReloading";
+    
     private readonly float m_gravityValue = -9.81f;
 
     private bool m_groundedPlayer;
@@ -51,6 +55,7 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         m_player = GetComponent<PlayerCharacter>();
+        m_animator = FindObjectOfType<Animator>();
     }
 
 
@@ -61,9 +66,10 @@ public class PlayerController : MonoBehaviour
         
         Rotate();
         Move();
-        
+
         if (m_isShooting)
             m_player.GetEquippedWeapon.Shoot();
+
     }
 
 
@@ -170,6 +176,7 @@ public class PlayerController : MonoBehaviour
         m_shootAction.action.canceled += OnStopShooting;
         
         m_reloadAction.action.performed += OnReload;
+        m_reloadAction.action.canceled += OnStopReload;
         
         m_meleeAction.action.performed += OnMelee;
         
@@ -210,6 +217,7 @@ public class PlayerController : MonoBehaviour
         m_shootAction.action.canceled -= OnStopShooting;
         
         m_reloadAction.action.performed -= OnReload;
+        m_reloadAction.action.canceled -= OnStopReload;
         
         m_meleeAction.action.performed -= OnMelee;
         
@@ -242,19 +250,26 @@ public class PlayerController : MonoBehaviour
     private void OnShoot(InputAction.CallbackContext context)
     {
         m_isShooting = true;
+        m_animator.SetBool(m_shootingParameter, true);
         
-        if (m_isShooting) 
-            m_player.GetEquippedWeapon.Shoot();
+        m_player.GetEquippedWeapon.Shoot();
     }
 
     private void OnStopShooting(InputAction.CallbackContext context)
     {
         m_isShooting = false;
+        m_animator.SetBool(m_shootingParameter, false);
     }
 
     private void OnReload(InputAction.CallbackContext context)
     {
         m_player.GetEquippedWeapon.Reload();
+        m_animator.SetBool(m_reloadingParameter, true);
+    }
+
+    private void OnStopReload(InputAction.CallbackContext context)
+    {
+        m_animator.SetBool(m_reloadingParameter, false);
     }
 
     private void OnMelee(InputAction.CallbackContext context)
