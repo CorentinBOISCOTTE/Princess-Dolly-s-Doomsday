@@ -286,6 +286,7 @@ public class PlayerController : MonoBehaviour
     private void OnMelee(InputAction.CallbackContext context)
     {
         Debug.Log("Melee");
+        m_player.Melee();
     }
 
     private void OnPause(InputAction.CallbackContext context)
