@@ -81,12 +81,14 @@ public class PlayerCharacter : MonoBehaviour
         GameObject weaponChild = Instantiate(weapon, transform);
         WeaponBase weaponChildComponent = weaponChild.GetComponent<WeaponBase>();
         m_availableWeapons.Add(weaponChildComponent);
+        
         if (!EquippedWeapon)
         {
             EquippedWeapon = weaponChildComponent;
             m_playerController.EquipWeaponAnimation();
             return;
         }
+        
         if (!m_playerController.GetIsShooting && !EquippedWeapon.GetIsReloading)
         {
             EquippedWeapon = weaponChildComponent;

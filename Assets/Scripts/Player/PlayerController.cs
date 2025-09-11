@@ -396,6 +396,9 @@ public class PlayerController : MonoBehaviour
     {
         WeaponBase weapon = m_player.GetEquippedWeapon;
 
+        if (!weapon)
+            return;
+
         if (weapon is WeaponRifle)
         {
             m_animator.SetInteger(m_weaponParameter, 0);
