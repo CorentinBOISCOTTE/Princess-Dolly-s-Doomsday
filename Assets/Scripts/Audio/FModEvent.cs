@@ -22,7 +22,9 @@ public class FMODEvents : MonoBehaviour
     [field: SerializeField] public EventReference playerFootsteps { get; private set; }
     
 
-
+    [field: Header("Enemy SFX")]
+    [field: SerializeField] public EventReference enemyAttack { get; private set; }
+    //[field: SerializeField] public EventReference ambGame { get; private set; }
     
     private void Awake()
     {
