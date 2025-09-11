@@ -34,7 +34,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -43,12 +43,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 65
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -95,7 +95,847 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_0"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed9c4e6d20b14ec48bdf19e34a481c76
+      internalID: 997059320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_1"
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e130f79af8e5a3418c4f272a89b5d3b
+      internalID: -1090549493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_2"
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d5eea3b8dde53f4693bdd5edd285ca9
+      internalID: -1373983451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_3"
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e05be2e8b1fdf0945aabc7c2cb1541ca
+      internalID: -42267328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_4"
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3325777365392f34aae486cf2027316c
+      internalID: -722504263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_5"
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86423ab5989f2364f8b4fe78cc7c905c
+      internalID: -1320808682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_6"
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ec386391cd68ca4fbf8d32b545660ed
+      internalID: 1885007928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_7"
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1496ad36839518b4b979a5f961dd7bee
+      internalID: -2069176972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_8"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aaff5d4019c72ec4485c03c9a83d2858
+      internalID: -400062339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_9"
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66c7f139c9fef734ab838238750ccbfd
+      internalID: 936401319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_10"
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5c50cadc69120947898668d602da8c3
+      internalID: -2122701205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_11"
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f44fd5722a319c42994c0b9e0458b46
+      internalID: -1223360453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_12"
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 975261589874d364bbc1eb9c5469a016
+      internalID: 1243566622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_13"
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29e68b1e53266294bae1514199b8997a
+      internalID: -370461695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_14"
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ec2c8cc25c40144f923598cb7803af4
+      internalID: -1021884336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_15"
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c461091ace34f514a8b9d4194d40e826
+      internalID: 2071614566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_16"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 539ce69216fb8de4a99041f5d780101c
+      internalID: -650410113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_17"
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eaa85a2728620e640802c115fea861df
+      internalID: 314372123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_18"
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a4ba51a49d47e04b9ce7bbc7ef8632f
+      internalID: 416199169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_19"
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b659ae1e6cb4072448cd1d6757ec9aa4
+      internalID: 492585000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_20"
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc531929b5fc2484abdd6a4ab63d541d
+      internalID: -323769423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_21"
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56ee381f29271de46b95b7bccc646c5e
+      internalID: -1550053023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_22"
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ebcee377e162824d890ddfa3f08e605
+      internalID: 1682739120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_23"
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 963bd9e1add69074391de5303b0fb300
+      internalID: 2025239587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_24"
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 926f7b401e20e5543b407badc49bbce4
+      internalID: -1630029401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_25"
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddced812731c9274db678542739f7ab2
+      internalID: 1715618232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_26"
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 647b1d5c2e83c1744ba152804d104aa7
+      internalID: -49649668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_27"
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57afb8dd241091b40a8649985e1fd37f
+      internalID: 1954045230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_28"
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e87b4f364ef491a4aa6244906d101663
+      internalID: -934957354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_29"
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 102f3bbb158232941b656bc51ac67575
+      internalID: -1687119400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_30"
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74a70822349443d46984b7e4df0b8649
+      internalID: 253833963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_31"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: faa071a8c39f9ae4389f09464214af4b
+      internalID: -101794380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_32"
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 938e92efc95daac44adcd02bca0628eb
+      internalID: -1421209951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_33"
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 841fc1085006ebc4287fdaaad5528116
+      internalID: -1075025774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_34"
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b06c93ec15de3c343a9936c8c223d69d
+      internalID: -1287994227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_35"
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d896e903656e3a4caecd1a01122507d
+      internalID: -770020609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_36"
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cd2eea0d66673d4b802f8a94077e6de
+      internalID: -1292283642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_37"
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ffe10084927f244daa0b678281d9cfe
+      internalID: 1509277179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_38"
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c43affac9be2d1140a8b8599649dbf7f
+      internalID: 1153629899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_39"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8a4912d63168b14fa882399520bbaba
+      internalID: -136566553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -106,7 +946,47 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_0": 997059320
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_1": -1090549493
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_10": -2122701205
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_11": -1223360453
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_12": 1243566622
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_13": -370461695
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_14": -1021884336
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_15": 2071614566
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_16": -650410113
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_17": 314372123
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_18": 416199169
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_19": 492585000
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_2": -1373983451
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_20": -323769423
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_21": -1550053023
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_22": 1682739120
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_23": 2025239587
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_24": -1630029401
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_25": 1715618232
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_26": -49649668
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_27": 1954045230
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_28": -934957354
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_29": -1687119400
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_3": -42267328
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_30": 253833963
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_31": -101794380
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_32": -1421209951
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_33": -1075025774
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_34": -1287994227
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_35": -770020609
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_36": -1292283642
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_37": 1509277179
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_38": 1153629899
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_39": -136566553
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_4": -722504263
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_5": -1320808682
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_6": 1885007928
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_7": -2069176972
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_8": -400062339
+      "OUAALI_Tasn\xEEm_Enemy_Sprite_Sheet_9": 936401319
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
