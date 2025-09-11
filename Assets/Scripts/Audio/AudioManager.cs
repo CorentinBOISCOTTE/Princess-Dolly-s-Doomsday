@@ -83,7 +83,7 @@ public class AudioManager : MonoBehaviour
     }
     
     
-    private void Cleanup()
+    public void Cleanup()
     {
         foreach (EventInstance eventInstance in m_eventInstances)
         {

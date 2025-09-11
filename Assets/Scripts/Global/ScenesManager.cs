@@ -19,18 +19,16 @@ public class ScenesManager : MonoBehaviour
     #region Custom Methods
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        AudioManager.instance.Cleanup();
         UIManager.Instance.cam = Camera.main;
         SwitchScene(scene);
-        PlaySceneAmbientSound();
+        PlaySceneMusic();
 
-        if (scene.buildIndex == 0)
-            GameManager.Instance.State = Gamestate.Menus;
-        else
-            GameManager.Instance.State = Gamestate.Playing;
+        GameManager.Instance.State = scene.buildIndex == 0 ? Gamestate.Menus : Gamestate.Playing;
         GameManager.Instance.SwitchTimescale();
     }
 
-    private void PlaySceneAmbientSound()
+    private void PlaySceneMusic()
     {
         switch (GameManager.Instance.Scene)
         {

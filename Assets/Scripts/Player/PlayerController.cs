@@ -76,9 +76,8 @@ public class PlayerController : MonoBehaviour
         Move();
         UpdateSound();
         
-        
         if (m_isShooting)
-            m_player.GetEquippedWeapon.Shoot();
+            m_player.GetEquippedWeapon?.Shoot();
     }
 
 
@@ -256,7 +255,7 @@ public class PlayerController : MonoBehaviour
     private void OnShoot(InputAction.CallbackContext context)
     {
         m_isShooting = true;
-        m_player.GetEquippedWeapon.Shoot();
+        m_player.GetEquippedWeapon?.Shoot();
     }
 
     private void OnStopShooting(InputAction.CallbackContext context)
@@ -266,7 +265,7 @@ public class PlayerController : MonoBehaviour
 
     private void OnReload(InputAction.CallbackContext context)
     {
-        m_player.GetEquippedWeapon.Reload();
+        m_player.GetEquippedWeapon?.Reload();
     }
 
     private void OnMelee(InputAction.CallbackContext context)
