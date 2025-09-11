@@ -363,7 +363,7 @@ GameObject:
   - component: {fileID: 2777087759287497414}
   m_Layer: 0
   m_Name: EnemyDistance
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -416,7 +416,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -876546973899608171, guid: 3739e562a03fc0b4982d8aa66cc50865, type: 3}
+  - {fileID: 2100000, guid: c08871650fc80bd44891083664caa3c0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -497,7 +497,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_agent: {fileID: 7601961009382969445}
   m_health: 40
-  m_damage: 1
+  m_damage: 15
   m_speed: 2
   m_player: {fileID: 0}
   m_playerDetectionTag: Player
