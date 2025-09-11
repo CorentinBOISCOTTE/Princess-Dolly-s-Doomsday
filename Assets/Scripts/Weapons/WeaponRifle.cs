@@ -1,22 +1,9 @@
-using UnityEngine;
-
 public class WeaponRifle : WeaponBase
 {
+    public WeaponRifle() { }
 
-    public override void Shoot()
+    protected WeaponRifle(WeaponRifle other) : base(other)
     {
-        base.Shoot();
-    }
-
-
-    protected override void HandleHit(RaycastHit hitTarget, float damage)
-    {
-        base.HandleHit(hitTarget, damage);
-    }
-
-
-    public override void Reload()
-    {
-        base.Reload();
+        
     }
 }

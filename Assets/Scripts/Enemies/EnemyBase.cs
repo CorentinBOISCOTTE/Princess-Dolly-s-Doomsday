@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -10,8 +11,9 @@ public class EnemyBase : MonoBehaviour
     {
         Idle = 0,
         Running = 1,
-        Hitting = 2,
-        Dead = 3
+        Fled = 2,
+        Hitting = 3,
+        Dead = 4
     }
     
     [Header("NavMesh Settings")]
@@ -22,19 +24,17 @@ public class EnemyBase : MonoBehaviour
     [SerializeField] protected int m_damage = 10;
     [SerializeField] protected float m_speed = 3.5f;
     
-    [Header("State machine Settings")]
-    [SerializeField] protected State m_state = State.Idle;
-    
     [Header("Player Settings")]
     [SerializeField] protected PlayerCharacter m_player; // Player
-    [SerializeField] protected string m_playerDetectionTag = "Player";
+    [SerializeField] protected const string m_playerDetectionTag = "Player";
+    
+    [NonSerialized] protected State m_state = State.Idle;
+    
     /* Direction :
      - 0 : Front
-     - 1 : Front Left
-     - 2 : Back Right
-     - 3 : Back
-     - 4 : Back Left
-     - 5 : Right
+     - 1 : Right
+     - 2 : Back
+     - 2 : Left
      */
     protected int m_direction = 0;
 
@@ -56,23 +56,33 @@ public class EnemyBase : MonoBehaviour
         }
         
         m_agent.speed = m_speed;
+        
+        if (!m_player)
+        {
+            GameObject playerObj = GameObject.FindWithTag("Player");
+            if (playerObj)
+            {
+                m_player = playerObj.GetComponent<PlayerCharacter>();
+            }
+        }
     }
     
     protected virtual void Update()
     {
         ComputeDirection();
-        Debug.Log(m_direction);
     }
     
-    protected virtual void ReceiveDamages(int damage)
+    public void ReceiveDamages(int damage)
     {
         if (m_health - damage <= 0)
         {
             m_state = State.Dead;
+            return;
         }
+        m_health -= damage;
     }
 
-    protected virtual void ComputeDirection()
+    private void ComputeDirection()
     {
         float angle = 0f;
         angle = Vector3.Angle(transform.forward, m_player.transform.position - transform.position);
@@ -102,8 +112,32 @@ public class EnemyBase : MonoBehaviour
             m_direction = 5;
         }
     }
-    protected virtual int GetDirection()
+    
+    
+    public int GetDirection()
     {
         return m_direction;
+    }
+    
+    public State GetState()
+    {
+        return m_state;
+    }
+    
+    public void SetTarget(PlayerCharacter target)
+    {
+        m_player = target;
+    }
+    
+    protected void SetAgentMovingState(bool canMove)
+    {
+        if (canMove && m_agent.isStopped)
+        {
+            m_agent.isStopped = false;
+        }
+        else if (!canMove && !m_agent.isStopped)
+        {
+            m_agent.isStopped = true;
+        }
     }
 }

@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 
-public class WeaponBase : MonoBehaviour
+public abstract class WeaponBase : MonoBehaviour
 {
     [Tooltip("The number of bullets shots (per minute)")] [SerializeField] 
     protected float fireRate = 0.1f;
@@ -28,6 +28,20 @@ public class WeaponBase : MonoBehaviour
     [Tooltip("The default ammo count (when starting the game)")] [SerializeField]
     protected int defaultAmmoCount = 100;
     
+    [SerializeField] protected GameObject lineRendererPrefab;
+    
+    protected bool IsReloading = false;
+    protected bool CanShoot = true;
+    protected bool CanReload = true;
+    protected Coroutine CurrentReloadCoroutine = null;
+    protected Camera Cam;
+    
+    private LayerMask m_hitLayers;
+    private string[] m_layerNames = new string[3];
+    
+    protected WeaponBase() { }
+    protected WeaponBase(WeaponBase other) { }
+    
     public int CurrentTotalAmmoCount
     {
         get => m_currentTotalAmmoCount;
@@ -42,98 +56,116 @@ public class WeaponBase : MonoBehaviour
     
     private int m_currentTotalAmmoCount = 0; // The total amount count available (does not include the currentAmmoCountInMagazine)
     private int m_currentAmmoCountInMagazine = 0;
-
-    private bool m_isReloading = false;
-    private bool m_canShoot = true;
-    private bool m_canReload = true;
-
-    private float m_lastShootTime = 0.0f;
-    
-    private Coroutine m_currentReloadCoroutine = null;
+    protected float m_lastShootTime = 0.0f;
 
 
     private void Awake()
     {
         CurrentTotalAmmoCount = defaultAmmoCount;
         CurrentAmmoCountInMagazine = magazineSize;
+        m_hitLayers = LayerMask.GetMask("HeadCollider", "BodyCollider", "Object");
+        Cam = Camera.main;
     }
     
 
     public virtual void Shoot()
     {
         if (CurrentTotalAmmoCount <= 0 || CurrentAmmoCountInMagazine <= 0)
-            m_canShoot = false;
+            CanShoot = false;
         
-        if (!m_canShoot || m_isReloading)
+        if (!CanShoot)
             return;
 
         if (Time.time - m_lastShootTime < fireRate)
             return;
-        
+
+        if (IsReloading && CurrentReloadCoroutine != null)
+        {
+            StopCoroutine(CurrentReloadCoroutine);
+            IsReloading = false;
+            CanReload = true;
+        }
+
         m_lastShootTime = Time.time;
-        m_canShoot = false;
 
-        Ray ray = Camera.main!.ScreenPointToRay(Input.mousePosition);
-        // TODO: Remove debug lines & cleanup
-        Debug.DrawRay(ray.origin, ray.direction * maxWeaponRange, Color.red, 5.0f);
-
-        if (Physics.Raycast(ray, out RaycastHit hit, maxWeaponRange))
+        Ray ray = Cam.ScreenPointToRay(Input.mousePosition);
+        Vector3 startPoint = ray.origin;
+        Vector3 endPoint = startPoint + ray.direction * maxWeaponRange;
+        
+        if (Physics.Raycast(ray, out RaycastHit hit, maxWeaponRange, m_hitLayers))
+        {
+            endPoint = hit.point;
             HandleHit(hit, defaultDamage);
+        }
+        
+        GameObject lineRdr = Instantiate(lineRendererPrefab);
+        LineRenderer line = lineRdr.GetComponent<LineRenderer>();
+
+        if (lineRdr)
+        {
+            line.positionCount = 2;
+            line.SetPosition(0, startPoint);
+            line.SetPosition(1, endPoint);
+            line.startWidth = 0.1f;
+            line.endWidth = 0.1f;
+        }
+        
+        Destroy(lineRdr, 0.2f);
         
         --CurrentAmmoCountInMagazine;
-
-        m_canShoot = true;
+        CanShoot = true;
     }
 
     
     public virtual void Reload()
     {
-        if (!m_canReload || CurrentAmmoCountInMagazine >= magazineSize ||CurrentTotalAmmoCount <= 0)
+        if (!CanReload || CurrentAmmoCountInMagazine >= magazineSize || CurrentTotalAmmoCount <= 0)
             return;
 
-        if (m_isReloading && m_currentReloadCoroutine != null)
+        if (IsReloading && CurrentReloadCoroutine != null)
         {
-            StopCoroutine(m_currentReloadCoroutine);
-            m_isReloading = false;
-            m_canReload = true;
+            StopCoroutine(CurrentReloadCoroutine);
+            IsReloading = false;
+            CanReload = true;
         }
 
-        m_currentReloadCoroutine = StartCoroutine(ReloadProcess());
+        CurrentReloadCoroutine = StartCoroutine(ReloadProcess());
     }
+    
 
-
-    protected virtual void HandleHit(RaycastHit hitTarget, float damage)
+    protected virtual void HandleHit(RaycastHit hitTarget, int damage)
     {
-        /*
-         * if (hitTarget == enemy)
-         * then deal damage to enemy
-         */
+        if (hitTarget.transform.gameObject.layer == LayerMask.NameToLayer("HeadCollider"))
+        {
+            hitTarget.collider.gameObject.transform.parent.GetComponent<EnemyBase>().ReceiveDamages(damage);
+            Debug.Log("Headshot!");
+        }
+        else if (hitTarget.transform.gameObject.layer == LayerMask.NameToLayer("BodyCollider"))
+        {
+            hitTarget.collider.gameObject.transform.parent.GetComponent<EnemyBase>().ReceiveDamages(damage);
+            Debug.Log("Bodyshot!");
+        }
+        else
+        {
+            Debug.Log("Hit an object : " + hitTarget.transform.gameObject.name);
+        }
     }
 
 
     private IEnumerator ReloadProcess()
     {
-        m_isReloading = true;
-        m_canReload = false;
-        m_canShoot = false;
+        IsReloading = true;
+        CanReload = false;
+        CanShoot = false;
         
-        float bulletsToLoad = magazineSize - CurrentAmmoCountInMagazine;
-        if (bulletsToLoad <= 0)
-            yield break;
+        int bulletsToLoad = magazineSize - CurrentAmmoCountInMagazine;
+        yield return new WaitForSeconds(maxReloadTime);
         
-        float timePerBullet = maxReloadTime / magazineSize;
-
-        for (int bulletAdded = 0; bulletAdded < bulletsToLoad; ++bulletAdded)
-        {
-            yield return new WaitForSeconds(timePerBullet);
-            ++CurrentAmmoCountInMagazine;
-            --CurrentTotalAmmoCount;
-
-            if (bulletAdded == 0)
-                m_canShoot = true;
-        }
+        CurrentAmmoCountInMagazine += bulletsToLoad;
+        m_currentTotalAmmoCount -= bulletsToLoad;
         
-        m_isReloading = false;
-        m_canReload = true;
+        IsReloading = false;
+        CanReload = true;
+        CanShoot = true;
     }
 }
