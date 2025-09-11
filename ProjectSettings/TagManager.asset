@@ -8,13 +8,13 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Rocket
   - Water
   - UI
   - HeadCollider
   - BodyCollider
-  - 
-  - 
+  - Object
+  - Detection
   - 
   - 
   - 

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7108827782799834659}
   - component: {fileID: 5858151264853717142}
   - component: {fileID: 4750677895638168920}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: LooseDetectionBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -82,7 +82,7 @@ GameObject:
   - component: {fileID: 8382147243725259443}
   m_Layer: 0
   m_Name: EnemySmallFighter
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -316,7 +316,7 @@ GameObject:
   - component: {fileID: 4535716916760968722}
   - component: {fileID: 2081904698970144966}
   - component: {fileID: 4061462496339520360}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: DetectionBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}

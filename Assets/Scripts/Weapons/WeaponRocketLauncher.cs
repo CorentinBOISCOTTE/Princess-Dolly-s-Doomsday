@@ -1,29 +1,35 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class WeaponRocketLauncher : WeaponBase
 {
     [SerializeField] private GameObject m_rocketPrefab;
     
+    
     public override void Shoot()
     {
-        Debug.Log("RRRRRRRROCKET");
-        Ray ray = Camera.main!.ScreenPointToRay(Input.mousePosition);
+        if (CurrentTotalAmmoCount <= 0 || CurrentAmmoCountInMagazine <= 0)
+            CanShoot = false;
         
-        Instantiate(m_rocketPrefab, ray.origin, Quaternion.LookRotation(ray.direction));
+        if (!CanShoot)
+            return;
+
+        if (Time.time - m_lastShootTime < fireRate)
+            return;
+
+        m_lastShootTime = Time.time;
+
+        Ray ray = Cam.ScreenPointToRay(Input.mousePosition);
         
-        m_rocketPrefab.GetComponent<Rocket>().SetDamage(defaultDamage);
+        GameObject rocket = Instantiate(m_rocketPrefab, ray.origin, Quaternion.LookRotation(ray.direction));
+        Debug.Log("ROCKET MAN");
+        
+        rocket.GetComponent<Rocket>().SetDamage(defaultDamage);
+        
+        --CurrentAmmoCountInMagazine;
     }
 
 
     protected override void HandleHit(RaycastHit hitTarget, int damage)
-    {
-        base.HandleHit(hitTarget, damage);
-    }
-
-
-    public override void Reload()
     {
         
     }

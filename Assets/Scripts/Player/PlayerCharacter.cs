@@ -5,11 +5,11 @@ public class PlayerCharacter : MonoBehaviour
 {
     [SerializeField] private int m_maxLife = 100;
     [SerializeField] private List<WeaponBase> m_availableWeapons = new(4);
-    [SerializeField] private WeaponBase m_equipedWeapon;
+    [SerializeField] private WeaponBase EquippedWeapon;
 
     private int m_life = 0;
 
-    public WeaponBase GetEquipedWeapon => m_equipedWeapon;
+    public WeaponBase GetEquippedWeapon => EquippedWeapon;
 
 
     private void Start()
@@ -31,7 +31,28 @@ public class PlayerCharacter : MonoBehaviour
 
     public void SwitchWeapon(int weapon)
     {
-        m_equipedWeapon = m_availableWeapons[weapon - 1];
+        EquippedWeapon = m_availableWeapons[weapon - 1];
+    }
+
+    public void AddWeapon(GameObject weapon)
+    {
+        WeaponBase weaponComponent = weapon.GetComponent<WeaponBase>();
+        if (!weaponComponent)
+            return;
+        
+        foreach (var w in m_availableWeapons)
+        {
+            if (w.GetType() == weaponComponent.GetType())
+            {
+                Debug.Log("Already have weapon");
+                return;
+            }
+        }
+
+        GameObject weaponChild = Instantiate(weapon, transform);
+        WeaponBase weaponChildComponent = weaponChild.GetComponent<WeaponBase>();
+        m_availableWeapons.Add(weaponChildComponent);
+        EquippedWeapon = weaponChildComponent;
     }
 
     private void Die()

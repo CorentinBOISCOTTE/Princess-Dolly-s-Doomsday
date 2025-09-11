@@ -4,33 +4,26 @@ using UnityEngine;
 
 public class WeaponShotgun : WeaponBase
 {
-    private bool m_shotgun_isReloading = false;
-    private bool m_shotgun_canShoot = true;
-    private bool m_shotgun_canReload = true;
-    
-    private Coroutine m_shotgun_currentReloadCoroutine = null;
-
-
     public override void Reload()
     {
-        if (!m_shotgun_canReload || CurrentAmmoCountInMagazine >= magazineSize || CurrentTotalAmmoCount <= 0)
+        if (!CanReload || CurrentAmmoCountInMagazine >= magazineSize || CurrentTotalAmmoCount <= 0)
             return;
 
-        if (m_shotgun_isReloading && m_shotgun_currentReloadCoroutine != null)
+        if (IsReloading && CurrentReloadCoroutine != null)
         {
-            StopCoroutine(m_shotgun_currentReloadCoroutine);
-            m_shotgun_isReloading = false;
-            m_shotgun_canReload = true;
+            StopCoroutine(CurrentReloadCoroutine);
+            IsReloading = false;
+            CanReload = true;
         }
 
-        m_shotgun_currentReloadCoroutine = StartCoroutine(ReloadProcess());
+        CurrentReloadCoroutine = StartCoroutine(ReloadProcess());
     }
 
     private IEnumerator ReloadProcess()
     {
-        m_shotgun_isReloading = true;
-        m_shotgun_canReload = false;
-        m_shotgun_canShoot = false;
+        IsReloading = true;
+        CanReload = false;
+        CanShoot = false;
         
         float bulletsToLoad = magazineSize - CurrentAmmoCountInMagazine;
         if (bulletsToLoad <= 0)
@@ -45,11 +38,10 @@ public class WeaponShotgun : WeaponBase
             --CurrentTotalAmmoCount;
 
             if (bulletAdded == 0)
-                m_shotgun_canShoot = true;
+                CanShoot = true;
         }
         
-        m_shotgun_isReloading = false;
-        m_shotgun_canReload = true;
+        IsReloading = false;
+        CanReload = true;
     }
-    
 }

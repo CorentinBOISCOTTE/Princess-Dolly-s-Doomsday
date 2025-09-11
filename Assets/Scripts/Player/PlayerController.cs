@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -23,6 +22,7 @@ public class PlayerController : MonoBehaviour
     [Header("Movement")]
     [SerializeField] private float m_jumpForce = 1.5f;
     [SerializeField] private float m_movementSpeed = 5.0f;
+    [SerializeField] private float gravityScale = 1.0f;
     
     [SerializeField] private CharacterController m_controller;
 
@@ -51,7 +51,6 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         m_player = GetComponent<PlayerCharacter>();
-        Debug.Log(m_player);
     }
 
 
@@ -60,26 +59,45 @@ public class PlayerController : MonoBehaviour
         if (!m_gameManager.isPlaying)
             return;
         
-        Gravity();
-        Jump();
-        Move();
         Rotate();
+        Move();
         
         if (m_isShooting)
-            m_player.GetEquipedWeapon.Shoot();
+            m_player.GetEquippedWeapon.Shoot();
+    }
+
+
+    private void FixedUpdate()
+    {
+        CheckGrounded();
+        Gravity();
+        Jump();
+        ApplyDrag();
+    }
+    
+
+    private void CheckGrounded()
+    {
+        float radius = m_controller.radius;
+        float height = m_controller.height;
+        Vector3 origin = transform.position - new Vector3(0f, (height * 0.5f) - radius, 0f);
+        Vector3 direction = Vector3.down;
+        float distance = 0.1f;
+
+        RaycastHit hit;
+        m_groundedPlayer = Physics.SphereCast(origin, radius, direction, out hit, distance);
     }
 
     private void Gravity()
     {
-        m_groundedPlayer = m_controller.isGrounded;
         if (m_groundedPlayer && m_playerVelocity.y < 0f)
         {
-            m_playerVelocity = new Vector3(0f, -1f, 0f);
+            m_playerVelocity.y = -1f;
             return;
         }
         
         // Apply gravity
-        m_playerVelocity.y += m_gravityValue * Time.deltaTime;
+        m_playerVelocity.y += m_gravityValue * gravityScale * Time.fixedDeltaTime;
         
     }
 
@@ -91,6 +109,13 @@ public class PlayerController : MonoBehaviour
         // Jump
         m_playerVelocity.y = Mathf.Sqrt(m_jumpForce * -2.0f * m_gravityValue);
         m_canJump = false;
+    }
+    
+    private void ApplyDrag()
+    {
+        float drag = 5f;
+        m_playerVelocity.x /= (1 + drag * Time.fixedDeltaTime);
+        m_playerVelocity.z /= (1 + drag * Time.fixedDeltaTime);
     }
 
     private void Move()
@@ -219,7 +244,7 @@ public class PlayerController : MonoBehaviour
         m_isShooting = true;
         
         if (m_isShooting) 
-            m_player.GetEquipedWeapon.Shoot();
+            m_player.GetEquippedWeapon.Shoot();
     }
 
     private void OnStopShooting(InputAction.CallbackContext context)
@@ -229,7 +254,7 @@ public class PlayerController : MonoBehaviour
 
     private void OnReload(InputAction.CallbackContext context)
     {
-        m_player.GetEquipedWeapon.Reload();
+        m_player.GetEquippedWeapon.Reload();
     }
 
     private void OnMelee(InputAction.CallbackContext context)
