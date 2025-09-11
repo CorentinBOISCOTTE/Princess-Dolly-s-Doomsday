@@ -32,6 +32,7 @@ public class EnemyBase : MonoBehaviour
     
     protected const string m_runningParameter = "IsRunning";
     protected const string m_hittingParameter = "IsHitting";
+    protected const string m_fleeingParameter = "IsFleeing";
     
     [NonSerialized] protected State m_state = State.Idle;
     

@@ -92,7 +92,8 @@ public class EnemyDistance : EnemyBase
                 m_currentHitTimer = 0f;
             }
         }
-        
+
+        UpdateAnimation();
         UpdateSound();
     }
 
@@ -148,8 +149,6 @@ public class EnemyDistance : EnemyBase
         if (other.CompareTag(m_playerDetectionTag))
         {
             m_state = State.Hitting;
-            m_animator.SetBool(m_hittingParameter, true);
-            m_animator.SetBool(m_runningParameter, false);
         }
     }
     
@@ -158,7 +157,6 @@ public class EnemyDistance : EnemyBase
         if (other.CompareTag(m_playerDetectionTag))
         {
             m_state = State.Running;
-            m_animator.SetBool(m_hittingParameter, false);
         }
     }
 
@@ -167,7 +165,6 @@ public class EnemyDistance : EnemyBase
         if (other.CompareTag(m_playerDetectionTag))
         {
             m_state = State.Running;
-            m_animator.SetBool(m_runningParameter, true);
         }
     }
     
@@ -176,7 +173,6 @@ public class EnemyDistance : EnemyBase
         if (other.CompareTag(m_playerDetectionTag))
         {
             m_state = State.Idle;
-            m_animator.SetBool(m_runningParameter, false);
         }
     }
 
@@ -185,7 +181,6 @@ public class EnemyDistance : EnemyBase
         if (other.CompareTag(m_playerDetectionTag))
         {
             m_state = State.Fled;
-            m_animator.SetBool(m_runningParameter, true);
         }
 
     }
@@ -195,7 +190,6 @@ public class EnemyDistance : EnemyBase
         if (other.CompareTag(m_playerDetectionTag))
         {
             m_state = State.Hitting;
-            m_animator.SetBool(m_runningParameter, false);
         }
     }
     
@@ -217,5 +211,28 @@ public class EnemyDistance : EnemyBase
             m_enemyAttackSound.stop(STOP_MODE.ALLOWFADEOUT);
         }
     }
+    private void UpdateAnimation()
+    {
+        m_animator.SetBool(m_runningParameter, false);
+        m_animator.SetBool(m_hittingParameter, false);
+        m_animator.SetBool(m_fleeingParameter, false);
+
+        switch (m_state)
+        {
+            case State.Running:
+                m_animator.SetBool(m_runningParameter, true);
+                break;
+            case State.Hitting:
+                m_animator.SetBool(m_hittingParameter, true);
+                break;
+            case State.Fled:
+                m_animator.SetBool(m_fleeingParameter, true);
+                break;
+            case State.Idle:
+            default:
+                break;
+        }
+    }
+    
     
 }

@@ -100,7 +100,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_agent: {fileID: 6821883987207676865}
   m_health: 40
-  m_damage: 15
+  m_damage: 1
   m_speed: 2
   m_player: {fileID: 0}
   m_animator: {fileID: 8334408817247836156}

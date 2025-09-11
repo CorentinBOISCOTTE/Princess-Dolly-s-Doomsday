@@ -106,8 +106,8 @@ public class EnemyFighter : EnemyBase
         if (other.CompareTag(m_playerDetectionTag))
         {
             m_state = State.Running;
-            m_animator.SetBool(m_runningParameter, true);
             m_animator.SetBool(m_hittingParameter, false);
+            m_animator.SetBool(m_runningParameter, true);
         }
     }
 
