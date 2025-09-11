@@ -75,6 +75,7 @@ public class EnemyBase : MonoBehaviour
     protected virtual void Update()
     {
         ComputeDirection();
+        ComputeDirection2();
     }
     
     public void ReceiveDamages(int damage)
@@ -117,7 +118,18 @@ public class EnemyBase : MonoBehaviour
             m_direction = 5;
         }
     }
-    
+
+    private void ComputeDirection2()
+    {
+        Vector3 playerForward = m_player.transform.forward;
+        playerForward.y = 0f;
+        
+        if (playerForward.sqrMagnitude < 0.001f) 
+            return;
+        
+        Quaternion target = Quaternion.LookRotation(-playerForward);
+        transform.rotation = target;
+    }
     
     public int GetDirection()
     {
