@@ -141,6 +141,7 @@ public class EnemyDistance : EnemyBase
         if (other.CompareTag(m_playerDetectionTag))
         {
             m_state = State.Hitting;
+            m_animator.SetBool(m_hittingParameter, true);
         }
     }
     
@@ -149,6 +150,7 @@ public class EnemyDistance : EnemyBase
         if (other.CompareTag(m_playerDetectionTag))
         {
             m_state = State.Running;
+            m_animator.SetBool(m_hittingParameter, false);
         }
     }
 
@@ -157,6 +159,7 @@ public class EnemyDistance : EnemyBase
         if (other.CompareTag(m_playerDetectionTag))
         {
             m_state = State.Running;
+            m_animator.SetBool(m_runningParameter, true);
         }
     }
     
@@ -165,6 +168,7 @@ public class EnemyDistance : EnemyBase
         if (other.CompareTag(m_playerDetectionTag))
         {
             m_state = State.Idle;
+            m_animator.SetBool(m_runningParameter, false);
         }
     }
 
@@ -173,14 +177,17 @@ public class EnemyDistance : EnemyBase
         if (other.CompareTag(m_playerDetectionTag))
         {
             m_state = State.Fled;
+            m_animator.SetBool(m_runningParameter, true);
         }
 
     }
 
     private void OnFledBoxExit(Collider other)
     {
+        if (other.CompareTag(m_playerDetectionTag))
         {
             m_state = State.Hitting;
+            m_animator.SetBool(m_runningParameter, false);
         }
     }
     

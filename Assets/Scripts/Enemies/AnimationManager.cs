@@ -5,8 +5,6 @@ using UnityEngine;
 public class AnimationManager : MonoBehaviour
 {
     [SerializeField] private EnemyBase m_enemy;
-    [SerializeField] private Animator m_animator;
-    
     void Start()
     {
         

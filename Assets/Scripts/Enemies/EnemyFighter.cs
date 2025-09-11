@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
-using Debug = FMOD.Debug;
 
 public class EnemyFighter : EnemyBase
 {
@@ -61,6 +60,7 @@ public class EnemyFighter : EnemyBase
                 m_currentHitTimer = 0f;
             }
         }
+
     }
 
     // Detection box 
@@ -71,6 +71,7 @@ public class EnemyFighter : EnemyBase
             SetAgentMovingState(true);
 
             m_state = State.Running;
+            m_animator.SetBool(m_runningParameter, true);
         }
     }
 
@@ -79,6 +80,7 @@ public class EnemyFighter : EnemyBase
         if (other.CompareTag(m_playerDetectionTag))
         {
             m_state = State.Idle;
+            m_animator.SetBool(m_runningParameter, false);
         }
     }
 
@@ -88,6 +90,8 @@ public class EnemyFighter : EnemyBase
         if (other.CompareTag(m_playerDetectionTag))
         {
             m_state = State.Hitting;
+            m_animator.SetBool(m_runningParameter, false);
+            m_animator.SetBool(m_hittingParameter, true);
         }
     }
 
@@ -96,6 +100,8 @@ public class EnemyFighter : EnemyBase
         if (other.CompareTag(m_playerDetectionTag))
         {
             m_state = State.Running;
+            m_animator.SetBool(m_runningParameter, true);
+            m_animator.SetBool(m_hittingParameter, false);
         }
     }
 }
