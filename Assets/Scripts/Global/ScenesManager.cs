@@ -33,10 +33,12 @@ public class ScenesManager : MonoBehaviour
         switch (GameManager.Instance.Scene)
         {
             case Gamescene.Mainmenu:
+                AudioManager.instance.InitAmbient(FMODEvents.instance.ambMenu);
                 AudioManager.instance.InitMusic(FMODEvents.instance.musicMenu);
                 break;
 
             case Gamescene.Level1:
+                AudioManager.instance.InitAmbient(FMODEvents.instance.ambGame);
                 AudioManager.instance.InitMusic(FMODEvents.instance.musicGame);
                 break;
         }

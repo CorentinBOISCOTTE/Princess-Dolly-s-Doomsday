@@ -274,12 +274,16 @@ public class PlayerController : MonoBehaviour
     {
         if (Cursor.lockState == CursorLockMode.Locked)
         {
+            UIManager.Instance.SwitchPanel(UIState.Pause);
+            
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             m_gameManager.Pause();
         }
         else
         {
+            UIManager.Instance.SwitchPanel(UIState.HUD);
+            
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
             m_gameManager.Resume();

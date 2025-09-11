@@ -33,19 +33,19 @@ public class DebugLoadManager : MonoBehaviour
     #region Implementation
     private void LoadScene()
     {
-        if (GameManager.Instance == null)
+        if (!GameManager.Instance)
             SceneManager.LoadScene((int)scene);
     }
 
     private void InstantiateManager()
     {
-        if (prefabManager == null)
+        if (!prefabManager)
         {
             Debug.LogError("No manager prefab set");
             return;
         }
 
-        if (GameManager.Instance == null)
+        if (!GameManager.Instance)
             Instantiate(prefabManager);
 
         UIManager.Instance.SwitchPanel(UIState.HUD);

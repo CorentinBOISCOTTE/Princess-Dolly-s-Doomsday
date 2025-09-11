@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 343587161544835599}
   - component: {fileID: 6646424667567111868}
   - component: {fileID: 8722230213129236670}
-  - component: {fileID: 4489765724870100182}
   m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
@@ -103,20 +102,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &4489765724870100182
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 306666379932312118}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57563f1702fee0949a78d12266fe6602, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  State: 0
-  firstButton: {fileID: 0}
 --- !u!1 &562163119012067118
 GameObject:
   m_ObjectHideFlags: 0
@@ -127,7 +112,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3054386883083153340}
   - component: {fileID: 1930051311386790977}
-  - component: {fileID: 3299499591448056367}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -162,20 +146,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 562163119012067118}
   m_CullTransparentMesh: 1
---- !u!114 &3299499591448056367
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 562163119012067118}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57563f1702fee0949a78d12266fe6602, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  State: 0
-  firstButton: {fileID: 0}
 --- !u!1 &583076506824968464
 GameObject:
   m_ObjectHideFlags: 0
@@ -306,7 +276,6 @@ GameObject:
   - component: {fileID: 8153274943057557002}
   - component: {fileID: 7657601193328691542}
   - component: {fileID: 7823131146635860586}
-  - component: {fileID: 188862558709169155}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -371,20 +340,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &188862558709169155
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 896487850000529753}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57563f1702fee0949a78d12266fe6602, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  State: 0
-  firstButton: {fileID: 0}
 --- !u!1 &928755811942062297
 GameObject:
   m_ObjectHideFlags: 0
@@ -1208,6 +1163,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   background: {fileID: 306666379932312118}
   cam: {fileID: 0}
+  m_state: 0
   panelList:
   - {fileID: 65650098969960046}
   - {fileID: 6569634418565955689}
@@ -1562,7 +1518,6 @@ GameObject:
   - component: {fileID: 7669381154756415243}
   - component: {fileID: 7543813349027519345}
   - component: {fileID: 4229760544913595396}
-  - component: {fileID: 5497224965122913041}
   - component: {fileID: 7749163792819495862}
   - component: {fileID: 7026859506045828719}
   m_Layer: 5
@@ -1629,20 +1584,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &5497224965122913041
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4254905636957749237}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57563f1702fee0949a78d12266fe6602, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  State: 0
-  firstButton: {fileID: 0}
 --- !u!223 &7749163792819495862
 Canvas:
   m_ObjectHideFlags: 0
@@ -1863,7 +1804,6 @@ GameObject:
   - component: {fileID: 2428069627498059954}
   - component: {fileID: 8567687175458870247}
   - component: {fileID: 2235082707185236731}
-  - component: {fileID: 1697985094950545164}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -1928,20 +1868,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &1697985094950545164
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6012911502056686881}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57563f1702fee0949a78d12266fe6602, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  State: 0
-  firstButton: {fileID: 0}
 --- !u!1 &6023996189636056917
 GameObject:
   m_ObjectHideFlags: 0

@@ -19,29 +19,31 @@ public class GameManager : MonoBehaviour
 
     private static GameManager instance;
 
-    private Gamestate state;
-    private Gamescene scene;
+    private Gamestate m_state;
+    private Gamescene m_scene;
     
     [SerializeField] private float m_XSensitivity = 1.0f;
-    [HideInInspector] public float xSensitivity => m_XSensitivity;
+    public float xSensitivity => m_XSensitivity;
     
-    [SerializeField] private float m_YSensitivity = 1.0f;
-    [HideInInspector] public float ySensitivity => m_YSensitivity;
+    [SerializeField] private float m_YSensitivity = 1.0f; 
+    public float ySensitivity => m_YSensitivity;
     
     private bool m_isPlaying = false;
-    [HideInInspector] public bool IsPlaying => m_isPlaying;
+    public bool IsPlaying => m_isPlaying;
 
     public void Pause()
     {
-        state = Gamestate.Menus;
+        m_state = Gamestate.Menus;
         SwitchTimescale();
+        
         m_isPlaying = false;
     }
 
     public void Resume()
     {
-        state = Gamestate.Playing;
+        m_state = Gamestate.Playing;
         SwitchTimescale();
+        
         m_isPlaying = true;
     }
     #endregion
@@ -64,29 +66,29 @@ public class GameManager : MonoBehaviour
 
     public Gamestate State
     {
-        get => state;
+        get => m_state;
 
         set
         {
-            if (state == value)
+            if (m_state == value)
                 return;
             
-            state = value;
-            onGamestateUpdate.Invoke(state);
+            m_state = value;
+            onGamestateUpdate.Invoke(m_state);
         }
     }
 
     public Gamescene Scene
     {
-        get => scene;
+        get => m_scene;
 
         set
         {
-            if (scene == value)
+            if (m_scene == value)
                 return;
             
-            scene = value;
-            onGamesceneUpdate.Invoke(scene);
+            m_scene = value;
+            onGamesceneUpdate.Invoke(m_scene);
         }
     }
     #endregion
@@ -127,9 +129,9 @@ public class GameManager : MonoBehaviour
 
     public void SwitchTimescale()
     {
-        if (state.Equals(Gamestate.Menus) && Time.timeScale != 0f)
+        if (m_state.Equals(Gamestate.Menus) && Time.timeScale != 0f)
             Time.timeScale = 0f;
-        else if (state.Equals(Gamestate.Playing) && Time.timeScale != 1f)
+        else if (m_state.Equals(Gamestate.Playing) && Time.timeScale != 1f)
             Time.timeScale = 1f;
     }
     #endregion

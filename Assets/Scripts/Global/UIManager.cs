@@ -6,7 +6,6 @@ using UnityEngine.Events;
 [System.Serializable]
 public enum UIState
 {
-    None = -1,
     MainMenu = 0,
     HUD,
     Pause,
@@ -20,7 +19,7 @@ public class UIManager : MonoBehaviour
 
     private static UIManager instance;
     [HideInInspector] public Camera cam;
-    private UIState state;
+    private UIState m_state;
 
     /*
      * All UI GameObjects
@@ -33,7 +32,7 @@ public class UIManager : MonoBehaviour
     {
         get
         {
-            if (instance == null)
+            if (!instance)
                 Debug.LogError("There is no existing instance of UIManager!");
 
             return instance;
@@ -42,18 +41,15 @@ public class UIManager : MonoBehaviour
 
     public UIState State
     {
-        get
-        {
-            return state;
-        }
+        get => m_state;
 
         set
         {
-            if (state != value)
-            {
-                state = value;
-                onUIStateUpdate.Invoke(state);
-            }
+            if (m_state == value)
+                return;
+            
+            m_state = value;
+            onUIStateUpdate.Invoke(m_state);
         }
     }
     #endregion
@@ -65,7 +61,7 @@ public class UIManager : MonoBehaviour
     #region Unity Callbacks
     private void Awake()
     {
-        if (instance != null)
+        if (instance)
         {
             Destroy(this);
             return;
