@@ -47,9 +47,9 @@ MonoBehaviour:
   fireRate: 0.25
   maxReloadTime: 1.2
   defaultDamage: 15
-  damageMultiplier: 2
+  damageMultiplier: 2.2
   maxWeaponRange: 500
-  magazineSize: 25
+  magazineSize: 30
   maxAmmoCount: 130
   defaultAmmoCount: 100
   lineRendererPrefab: {fileID: 0}

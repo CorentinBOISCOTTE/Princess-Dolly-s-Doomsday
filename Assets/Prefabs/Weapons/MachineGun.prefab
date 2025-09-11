@@ -49,7 +49,7 @@ MonoBehaviour:
   defaultDamage: 7
   damageMultiplier: 2
   maxWeaponRange: 500
-  magazineSize: 60
+  magazineSize: 55
   maxAmmoCount: 500
   defaultAmmoCount: 100
   lineRendererPrefab: {fileID: 0}
