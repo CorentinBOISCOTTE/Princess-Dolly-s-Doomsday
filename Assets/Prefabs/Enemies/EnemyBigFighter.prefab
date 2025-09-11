@@ -64,7 +64,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 10
+  m_Radius: 26.3
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &3048145939867821682
 GameObject:
@@ -280,7 +280,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 5
+  m_Radius: 20.81
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8570283899928681191
 GameObject:
@@ -404,7 +404,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 3.5
+  m_Speed: 2
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -433,7 +433,6 @@ MonoBehaviour:
   m_damage: 15
   m_speed: 2
   m_player: {fileID: 0}
-  m_playerDetectionTag: Player
   m_hitTimer: 1.5
   m_hitBox: {fileID: 3148005552363664495}
   m_detectionBox: {fileID: 5263236621083403626}

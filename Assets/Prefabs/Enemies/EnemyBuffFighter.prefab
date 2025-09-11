@@ -147,73 +147,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 17.5
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &4126752859224793950
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6227137010188220451}
-  - component: {fileID: 2557814011244107880}
-  - component: {fileID: 1890541030808046473}
-  m_Layer: 9
-  m_Name: ShootingBox
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6227137010188220451
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4126752859224793950}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2416418059701704518}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2557814011244107880
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4126752859224793950}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e46727449259405499d8bacb82d7184b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!135 &1890541030808046473
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4126752859224793950}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 10
+  m_Radius: 67.1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &6109758989222989831
 GameObject:
@@ -279,7 +213,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 12.5
+  m_Radius: 29.92
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &7351934051857371036
 GameObject:
@@ -348,72 +282,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e46727449259405499d8bacb82d7184b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &7744418490633121667
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5743503993405124521}
-  - component: {fileID: 4193065354646714635}
-  - component: {fileID: 60777775205455044}
-  m_Layer: 9
-  m_Name: FledBox
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5743503993405124521
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7744418490633121667}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2416418059701704518}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4193065354646714635
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7744418490633121667}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e46727449259405499d8bacb82d7184b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!135 &60777775205455044
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7744418490633121667}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 5
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8911293321599289055
 GameObject:
   m_ObjectHideFlags: 0
@@ -427,9 +295,9 @@ GameObject:
   - component: {fileID: 6052978912207740001}
   - component: {fileID: 2326760980418829610}
   - component: {fileID: 7190007292610895877}
-  - component: {fileID: 2464778294497676397}
+  - component: {fileID: 9112175004018877413}
   m_Layer: 0
-  m_Name: EnemyBuffDistance
+  m_Name: EnemyBuffFighter
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -449,8 +317,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7064818744744832255}
-  - {fileID: 5743503993405124521}
-  - {fileID: 6227137010188220451}
   - {fileID: 8775370610813283488}
   - {fileID: 9207711009839715348}
   m_Father: {fileID: 0}
@@ -550,7 +416,7 @@ NavMeshAgent:
   m_BaseOffset: 1
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &2464778294497676397
+--- !u!114 &9112175004018877413
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -559,20 +425,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 8911293321599289055}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0f8af43fb02ab246bb117b9daa37033, type: 3}
+  m_Script: {fileID: 11500000, guid: ab0549ff64e719444b312b85c8dbe30f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_agent: {fileID: 7190007292610895877}
-  m_health: 40
-  m_damage: 30
-  m_speed: 2
+  m_agent: {fileID: 0}
+  m_health: 100
+  m_damage: 10
+  m_speed: 3.5
   m_player: {fileID: 0}
-  m_playerDetectionTag: Player
-  m_hitTimer: 2.5
-  m_precisionRadius: 1
-  m_staticHitChance: 80
-  m_fleeDistance: 3
-  m_fledBox: {fileID: 4193065354646714635}
-  m_shootingBox: {fileID: 2557814011244107880}
+  m_hitTimer: 5
+  m_hitBox: {fileID: 6211585670376656108}
   m_detectionBox: {fileID: 1795237757272616648}
   m_looseDetectionBox: {fileID: 1394074735958709388}

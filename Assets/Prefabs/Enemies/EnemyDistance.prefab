@@ -64,7 +64,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 10
+  m_Radius: 16.03
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &3690553605177405945
 GameObject:
@@ -213,7 +213,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 17.5
+  m_Radius: 54.8
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &6265993206032375661
 GameObject:
@@ -279,7 +279,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 12.5
+  m_Radius: 38.35
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &7682062048569634184
 GameObject:
@@ -345,7 +345,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 5
+  m_Radius: 7.4
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &7719670921573659960
 GameObject:
@@ -500,7 +500,6 @@ MonoBehaviour:
   m_damage: 15
   m_speed: 2
   m_player: {fileID: 0}
-  m_playerDetectionTag: Player
   m_hitTimer: 2.5
   m_precisionRadius: 1
   m_staticHitChance: 80
