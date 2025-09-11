@@ -43,6 +43,8 @@ public class PlayerController : MonoBehaviour
 
     public bool GetIsShooting => m_isShooting;
     
+    public Animator GetAnimator => m_animator;
+    
     private GameManager mGameManager;
 
     private GameManager m_gameManager
