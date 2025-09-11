@@ -577,6 +577,31 @@ PrefabInstance:
       propertyPath: State
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <enemyAttack>k__BackingField.Path
+      value: event:/SD/ENEMIES/Enemy_Attack
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <enemyAttack>k__BackingField.Guid.Data1
+      value: -1188287355
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <enemyAttack>k__BackingField.Guid.Data2
+      value: 1263636244
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <enemyAttack>k__BackingField.Guid.Data3
+      value: -1112573300
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <enemyAttack>k__BackingField.Guid.Data4
+      value: -1369951758
+      objectReference: {fileID: 0}
     - target: {fileID: 5515329980494726926, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
       propertyPath: m_IsActive

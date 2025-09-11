@@ -31,8 +31,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private CharacterController m_controller;
     [SerializeField] private Animator m_animator;
 
-    private string m_shootingParameter = "IsShooting";
-    private string m_reloadingParameter = "IsReloading";
+    private readonly string m_shootingParameter = "IsShooting";
+    private readonly string m_reloadingParameter = "IsReloading";
     
     [Header("Sound Settings")]
     private EventInstance m_playerFootstepsInstance;
@@ -261,8 +261,10 @@ public class PlayerController : MonoBehaviour
     {
         m_isShooting = true;
         m_animator.SetBool(m_shootingParameter, true);
+        
         StartCoroutine(ShootRoutine());
-        m_player.GetEquippedWeapon.Shoot();
+        
+        m_player.GetEquippedWeapon?.Shoot();
     }
 
     private void OnStopShooting(InputAction.CallbackContext context)
@@ -272,6 +274,9 @@ public class PlayerController : MonoBehaviour
 
     private IEnumerator ShootRoutine()
     {
+        if (!m_player.GetEquippedWeapon)
+            yield break;
+        
         while (m_isShooting && m_player.GetEquippedWeapon.GetCanShoot)
             yield return new WaitForSeconds(m_player.GetEquippedWeapon.GetFireRate);
         
@@ -280,17 +285,23 @@ public class PlayerController : MonoBehaviour
 
     private void OnReload(InputAction.CallbackContext context)
     {
-        m_player.GetEquippedWeapon.Reload();
-        if (!m_player.GetEquippedWeapon.canReloadAnimation)
+        m_player.GetEquippedWeapon?.Reload();
+        
+        if (m_player.GetEquippedWeapon && !m_player.GetEquippedWeapon.canReloadAnimation)
             return;
+        
         StartCoroutine(ReloadRoutine());
     }
 
     private IEnumerator ReloadRoutine()
     {
+        if (!m_player.GetEquippedWeapon)
+            yield break;
+        
         m_player.GetEquippedWeapon.canReloadAnimation = false;
         m_animator.SetBool(m_reloadingParameter, true);
-        yield return new WaitForSeconds(m_player.GetEquippedWeapon.GetReloadTime);
+        
+        yield return new WaitForSeconds(m_player.GetEquippedWeapon!.GetReloadTime);
         m_animator.SetBool(m_reloadingParameter, false);
     }
 
