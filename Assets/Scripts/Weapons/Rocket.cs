@@ -49,7 +49,6 @@ public class Rocket : MonoBehaviour
         foreach (Collider collider in colliders)
         {
             GameObject root = collider.transform.root.gameObject;
-            Debug.Log(root.name);
 
             if (!processed.Add(root))
                 return;
@@ -62,9 +61,9 @@ public class Rocket : MonoBehaviour
                 playerController.AddVelocity(force);
                 Debug.Log(force);
             }
-            else
+            else if (root.CompareTag("Enemy"))
             {
-                Debug.Log(root.tag);
+                root.GetComponent<EnemyBase>().ReceiveDamages(m_damage);
             }
         }
     }
