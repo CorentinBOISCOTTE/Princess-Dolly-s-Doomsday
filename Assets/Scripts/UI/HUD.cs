@@ -13,6 +13,7 @@ public class HUD : GamePanel
     {
         GameManager.Instance.State = Gamestate.Playing;
 
+        gameObject.SetActive(true);
         UIManager.Instance.background.SetActive(false);
     }
 

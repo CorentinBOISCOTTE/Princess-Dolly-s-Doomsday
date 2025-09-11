@@ -7,9 +7,9 @@ using UnityEngine.Events;
 public enum UIState
 {
     MainMenu = 0,
-    HUD,
-    Pause,
-    Lose
+    HUD = 1,
+    Pause = 2,
+    Lose = 3
 }
 
 public class UIManager : MonoBehaviour
@@ -36,20 +36,6 @@ public class UIManager : MonoBehaviour
                 Debug.LogError("There is no existing instance of UIManager!");
 
             return instance;
-        }
-    }
-
-    public UIState State
-    {
-        get => m_state;
-
-        set
-        {
-            if (m_state == value)
-                return;
-            
-            m_state = value;
-            onUIStateUpdate.Invoke(m_state);
         }
     }
     #endregion
@@ -82,6 +68,7 @@ public class UIManager : MonoBehaviour
             else
                 panel.Disable();
         }
+        m_state = state;
     }
     #endregion
 }

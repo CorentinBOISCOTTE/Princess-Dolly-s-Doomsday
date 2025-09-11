@@ -1144,9 +1144,9 @@ Transform:
   m_Children:
   - {fileID: 893181663217053264}
   - {fileID: 4404332286850030218}
+  - {fileID: 5395173187876285496}
   - {fileID: 7304163614858363801}
   - {fileID: 9146551916376651775}
-  - {fileID: 5395173187876285496}
   m_Father: {fileID: 7313500429523605056}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6951740766868245370
@@ -1163,7 +1163,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   background: {fileID: 306666379932312118}
   cam: {fileID: 0}
-  m_state: 0
   panelList:
   - {fileID: 65650098969960046}
   - {fileID: 6569634418565955689}
@@ -1792,7 +1791,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   State: 1
-  firstButton: {fileID: 0}
+  firstButton: {fileID: 1674808886982394381}
 --- !u!1 &6012911502056686881
 GameObject:
   m_ObjectHideFlags: 0
