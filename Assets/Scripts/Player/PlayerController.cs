@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -176,7 +177,6 @@ public class PlayerController : MonoBehaviour
         m_shootAction.action.canceled += OnStopShooting;
         
         m_reloadAction.action.performed += OnReload;
-        m_reloadAction.action.canceled += OnStopReload;
         
         m_meleeAction.action.performed += OnMelee;
         
@@ -217,7 +217,6 @@ public class PlayerController : MonoBehaviour
         m_shootAction.action.canceled -= OnStopShooting;
         
         m_reloadAction.action.performed -= OnReload;
-        m_reloadAction.action.canceled -= OnStopReload;
         
         m_meleeAction.action.performed -= OnMelee;
         
@@ -251,24 +250,36 @@ public class PlayerController : MonoBehaviour
     {
         m_isShooting = true;
         m_animator.SetBool(m_shootingParameter, true);
-        
+        StartCoroutine(ShootRoutine());
         m_player.GetEquippedWeapon.Shoot();
     }
 
     private void OnStopShooting(InputAction.CallbackContext context)
     {
         m_isShooting = false;
+    }
+
+    private IEnumerator ShootRoutine()
+    {
+        while (m_isShooting && m_player.GetEquippedWeapon.GetCanShoot)
+            yield return new WaitForSeconds(m_player.GetEquippedWeapon.GetFireRate);
+        
         m_animator.SetBool(m_shootingParameter, false);
     }
 
     private void OnReload(InputAction.CallbackContext context)
     {
         m_player.GetEquippedWeapon.Reload();
-        m_animator.SetBool(m_reloadingParameter, true);
+        if (!m_player.GetEquippedWeapon.canReloadAnimation)
+            return;
+        StartCoroutine(ReloadRoutine());
     }
 
-    private void OnStopReload(InputAction.CallbackContext context)
+    private IEnumerator ReloadRoutine()
     {
+        m_player.GetEquippedWeapon.canReloadAnimation = false;
+        m_animator.SetBool(m_reloadingParameter, true);
+        yield return new WaitForSeconds(m_player.GetEquippedWeapon.GetReloadTime);
         m_animator.SetBool(m_reloadingParameter, false);
     }
 

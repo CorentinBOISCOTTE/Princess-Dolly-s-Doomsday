@@ -37,6 +37,8 @@ public abstract class WeaponBase : MonoBehaviour
     protected bool CanReload = true;
     protected Coroutine CurrentReloadCoroutine = null;
     protected Camera Cam;
+
+    public bool canReloadAnimation = false;
     
     private LayerMask m_hitLayers;
     private string[] m_layerNames = new string[3];
@@ -55,7 +57,13 @@ public abstract class WeaponBase : MonoBehaviour
         get => m_currentAmmoCountInMagazine;
         protected set => m_currentAmmoCountInMagazine = Mathf.Clamp(value, 0, magazineSize);
     }
+
+    public bool GetCanReload => CanReload;
+
+    public bool GetCanShoot => CanShoot;
     
+    public float GetFireRate => fireRate;
+
     private int m_currentTotalAmmoCount = 0; // The total amount count available (does not include the currentAmmoCountInMagazine)
     private int m_currentAmmoCountInMagazine = 0;
     protected float m_lastShootTime = 0.0f;
@@ -67,6 +75,15 @@ public abstract class WeaponBase : MonoBehaviour
         CurrentAmmoCountInMagazine = magazineSize;
         m_hitLayers = LayerMask.GetMask("HeadCollider", "BodyCollider", "Object");
         Cam = Camera.main;
+    }
+
+    private void Update()
+    {
+        if (CurrentAmmoCountInMagazine < magazineSize)
+        {
+            CanReload = true;
+            canReloadAnimation = true;
+        }
     }
     
 
@@ -121,19 +138,25 @@ public abstract class WeaponBase : MonoBehaviour
     
     public virtual void Reload()
     {
-        if (!CanReload || CurrentAmmoCountInMagazine >= magazineSize || CurrentTotalAmmoCount <= 0)
+        if (CurrentAmmoCountInMagazine >= magazineSize || CurrentTotalAmmoCount <= 0)
+        {
+            CanReload = false;
+            canReloadAnimation = false;
             return;
+        }
 
         if (IsReloading && CurrentReloadCoroutine != null)
         {
             StopCoroutine(CurrentReloadCoroutine);
             IsReloading = false;
             CanReload = true;
+            canReloadAnimation = true;
         }
 
         CurrentReloadCoroutine = StartCoroutine(ReloadProcess());
     }
-    
+
+    public float GetReloadTime => maxReloadTime;
 
     protected virtual void HandleHit(RaycastHit hitTarget, int damage)
     {

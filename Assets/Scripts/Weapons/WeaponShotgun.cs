@@ -6,14 +6,19 @@ public class WeaponShotgun : WeaponBase
 {
     public override void Reload()
     {
-        if (!CanReload || CurrentAmmoCountInMagazine >= magazineSize || CurrentTotalAmmoCount <= 0)
+        if (CurrentAmmoCountInMagazine >= magazineSize || CurrentTotalAmmoCount <= 0)
+        {
+            CanReload = false;
+            canReloadAnimation = false;
             return;
+        }
 
         if (IsReloading && CurrentReloadCoroutine != null)
         {
             StopCoroutine(CurrentReloadCoroutine);
             IsReloading = false;
             CanReload = true;
+            canReloadAnimation = true;
         }
 
         CurrentReloadCoroutine = StartCoroutine(ReloadProcess());
