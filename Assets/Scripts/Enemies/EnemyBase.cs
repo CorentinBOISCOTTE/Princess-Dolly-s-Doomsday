@@ -26,7 +26,7 @@ public class EnemyBase : MonoBehaviour
     
     [Header("Player Settings")]
     [SerializeField] protected PlayerCharacter m_player; // Player
-    [SerializeField] protected string m_playerDetectionTag = "Player";
+    [SerializeField] protected const string m_playerDetectionTag = "Player";
     
     [NonSerialized] protected State m_state = State.Idle;
     
