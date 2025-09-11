@@ -63,6 +63,8 @@ public abstract class WeaponBase : MonoBehaviour
     public bool GetCanShoot => CanShoot;
     
     public float GetFireRate => fireRate;
+    
+    public bool GetIsReloading => IsReloading;
 
     private int m_currentTotalAmmoCount = 0; // The total amount count available (does not include the currentAmmoCountInMagazine)
     private int m_currentAmmoCountInMagazine = 0;

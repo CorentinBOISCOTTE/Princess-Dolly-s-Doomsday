@@ -30,6 +30,7 @@ public class PlayerController : MonoBehaviour
 
     private string m_shootingParameter = "IsShooting";
     private string m_reloadingParameter = "IsReloading";
+    private string m_weaponParameter = "Weapon";
     
     private readonly float m_gravityValue = -9.81f;
 
@@ -39,6 +40,8 @@ public class PlayerController : MonoBehaviour
     private bool m_canJump = false;
     private float m_yRotation = 0f;
     private bool m_isShooting = false;
+
+    public bool GetIsShooting => m_isShooting;
     
     private GameManager mGameManager;
 
@@ -76,6 +79,7 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        Debug.Log("weapon: " + m_animator.GetInteger(m_weaponParameter));
         CheckGrounded();
         Gravity();
         Jump();
@@ -248,6 +252,8 @@ public class PlayerController : MonoBehaviour
     
     private void OnShoot(InputAction.CallbackContext context)
     {
+        if (!m_player.GetEquippedWeapon)
+            return;
         m_isShooting = true;
         m_animator.SetBool(m_shootingParameter, true);
         StartCoroutine(ShootRoutine());
@@ -269,6 +275,8 @@ public class PlayerController : MonoBehaviour
 
     private void OnReload(InputAction.CallbackContext context)
     {
+        if (!m_player.GetEquippedWeapon)
+            return;
         m_player.GetEquippedWeapon.Reload();
         if (!m_player.GetEquippedWeapon.canReloadAnimation)
             return;
@@ -307,30 +315,75 @@ public class PlayerController : MonoBehaviour
 
     private void OnWeapon1(InputAction.CallbackContext context)
     {
+        if (!m_player.GetEquippedWeapon)
+            return;
+        if (m_isShooting || m_player.GetEquippedWeapon.GetIsReloading)
+            return;
         m_player.SwitchWeapon(1);
+        EquipWeaponAnimation();
         Debug.Log("Weapon1");
     }
 
     private void OnWeapon2(InputAction.CallbackContext context)
     {
+        if (!m_player.GetEquippedWeapon)
+            return;
+        if (m_isShooting || m_player.GetEquippedWeapon.GetIsReloading)
+            return;
         m_player.SwitchWeapon(2);
+        EquipWeaponAnimation();
         Debug.Log("Weapon2");
     }
 
     private void OnWeapon3(InputAction.CallbackContext context)
     {
+        if (!m_player.GetEquippedWeapon)
+            return;
+        if (m_isShooting || m_player.GetEquippedWeapon.GetIsReloading)
+            return;
         m_player.SwitchWeapon(3);
+        EquipWeaponAnimation();
         Debug.Log("Weapon3");
     }
 
     private void OnWeapon4(InputAction.CallbackContext context)
     {
+        if (!m_player.GetEquippedWeapon)
+            return;
+        if (m_isShooting || m_player.GetEquippedWeapon.GetIsReloading)
+            return;
         m_player.SwitchWeapon(4);
+        EquipWeaponAnimation();
         Debug.Log("Weapon4");
     }
 
     private void OnThrowable(InputAction.CallbackContext context)
     {
         Debug.Log("Throwable");
+    }
+
+    public void EquipWeaponAnimation()
+    {
+        WeaponBase weapon = m_player.GetEquippedWeapon;
+
+        if (weapon is WeaponRifle)
+        {
+            m_animator.SetInteger(m_weaponParameter, 0);
+            return;
+        }
+        if (weapon is WeaponShotgun)
+        {
+            m_animator.SetInteger(m_weaponParameter, 1);
+            return;
+        }
+        if (weapon is WeaponMachinegun)
+        {
+            m_animator.SetInteger(m_weaponParameter, 2);
+            return;
+        }
+        if (weapon is WeaponRocketLauncher)
+        {
+            m_animator.SetInteger(m_weaponParameter, 3);
+        }
     }
 }

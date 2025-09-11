@@ -8,6 +8,7 @@ public class PlayerCharacter : MonoBehaviour
     [SerializeField] private WeaponBase EquippedWeapon;
     [SerializeField] private BoxCollider m_meleeDetectionBox;
     [SerializeField] private int m_meleeDamage = 10;
+    [SerializeField] private PlayerController m_playerController;
 
     private int m_life = 0;
 
@@ -57,6 +58,8 @@ public class PlayerCharacter : MonoBehaviour
 
     public void SwitchWeapon(int weapon)
     {
+        if (weapon > m_availableWeapons.Count)
+            return;
         EquippedWeapon = m_availableWeapons[weapon - 1];
     }
 
@@ -78,7 +81,17 @@ public class PlayerCharacter : MonoBehaviour
         GameObject weaponChild = Instantiate(weapon, transform);
         WeaponBase weaponChildComponent = weaponChild.GetComponent<WeaponBase>();
         m_availableWeapons.Add(weaponChildComponent);
-        EquippedWeapon = weaponChildComponent;
+        if (!EquippedWeapon)
+        {
+            EquippedWeapon = weaponChildComponent;
+            m_playerController.EquipWeaponAnimation();
+            return;
+        }
+        if (!m_playerController.GetIsShooting && !EquippedWeapon.GetIsReloading)
+        {
+            EquippedWeapon = weaponChildComponent;
+            m_playerController.EquipWeaponAnimation();
+        }
     }
 
     private void Die()

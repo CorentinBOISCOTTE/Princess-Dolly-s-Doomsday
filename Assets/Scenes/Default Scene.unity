@@ -861,10 +861,20 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3037086818024528733, guid: d58f4daa8a6d85e419fb809add204f27,
+        type: 3}
+      propertyPath: m_playerController
+      value: 
+      objectReference: {fileID: 1888775281}
     - target: {fileID: 3184461055762227410, guid: d58f4daa8a6d85e419fb809add204f27,
         type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 6410908903124147395, guid: d58f4daa8a6d85e419fb809add204f27,
+        type: 3}
+      propertyPath: m_animator
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6410908903124147395, guid: d58f4daa8a6d85e419fb809add204f27,
         type: 3}
@@ -1480,6 +1490,18 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 649511540}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1888775281 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6410908903124147395, guid: d58f4daa8a6d85e419fb809add204f27,
+    type: 3}
+  m_PrefabInstance: {fileID: 649511540}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d2a6fb6f25e8344c84c32d0869305ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1992126551
 PrefabInstance:
   m_ObjectHideFlags: 0
