@@ -68,7 +68,9 @@ public class EnemyBase : MonoBehaviour
         if (m_health - damage <= 0)
         {
             m_state = State.Dead;
+            return;
         }
+        m_health -= damage;
     }
 
     private void ComputeDirection()

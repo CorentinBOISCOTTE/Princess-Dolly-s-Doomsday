@@ -49,25 +49,26 @@ public class AiManager : MonoBehaviour
     [SerializeField] private Zone m_zone2;
     [SerializeField] private Zone m_zone3;
     [SerializeField] private Zone m_nonSpawnableZone;
+    [SerializeField] private WaveIntensity[] m_waveIntensityOrder = new WaveIntensity[7];
+    
     
     // Wave & enemies managment
-    private int m_currentWave = 1;
+    private int m_currentWave = 0;
+    private WaveIntensity m_currentWaveIntensity;
     private List<EnemyBase> m_currentEnemies;
+
+    private List<Dictionary<GameObject, int>> m_beforeThirdLevelEnemies;
+    private List<Dictionary<GameObject, int>> m_afterThirdLevelEnemies;
     
     // Zone managment
     private Zone m_currentPlayerZone;
     private List<Zone> m_activeSpawnZones;
     private List<Zone> m_allZones;
-    
+
+    private int m_secondLevel = 15;
+    private int m_thirdLevel = 30;
     
     private const string m_playerDetectionTag = "Player";
-    
-    private WaveIntensity[] m_waveIntensityOrder = new WaveIntensity[6] { WaveIntensity.Medium, 
-                                                                          WaveIntensity.Medium, 
-                                                                          WaveIntensity.Low, 
-                                                                          WaveIntensity.Medium, 
-                                                                          WaveIntensity.Low, 
-                                                                          WaveIntensity.Hard };
     
     private static AiManager m_instance;
     public static AiManager Get => m_instance;
@@ -107,6 +108,57 @@ public class AiManager : MonoBehaviour
         m_zone3TriggerDispatcher.OnExit += OnZoneTriggerExit;
         
         m_nonSpawnableZoneTriggerDispatcher.OnEnter += OnNonSpawnableZoneTriggerEnter;
+
+        m_beforeThirdLevelEnemies = new List<Dictionary<GameObject, int>>()
+        {
+            new Dictionary<GameObject, int>()
+            {
+                { m_enemyBigFighterPrefab, 30 },
+                {m_enemyFighterPrefab, 60},
+                {m_enemySmallFighterPrefab, 10}
+            },
+            new Dictionary<GameObject, int>()
+            {
+                { m_enemyBigFighterPrefab, 20 },
+                {m_enemyDistancePrefab, 10},
+                {m_enemyFighterPrefab, 50},
+                {m_enemySmallFighterPrefab, 20}
+            },
+            new Dictionary<GameObject, int>()
+            {
+                { m_enemyBigFighterPrefab, 25 },
+                {m_enemyDistancePrefab, 15},
+                {m_enemySmallFighterPrefab, 20},
+                {m_enemyFighterPrefab, 20},
+                {m_enemyBuffDistancePrefab, 20}
+            }
+        };
+        
+        m_afterThirdLevelEnemies = new List<Dictionary<GameObject, int>>()
+        {
+            new Dictionary<GameObject, int>()
+            {
+                { m_enemyBigFighterPrefab, 30 },
+                {m_enemyFighterPrefab, 60},
+                {m_enemySmallFighterPrefab, 10}
+            },
+            new Dictionary<GameObject, int>()
+            {
+                { m_enemyBigFighterPrefab, 20 },
+                {m_enemyDistancePrefab, 10},
+                {m_enemyFighterPrefab, 40},
+                {m_enemySmallFighterPrefab, 20},
+                {m_enemyBuffDistancePrefab, 10}
+            },
+            new Dictionary<GameObject, int>()
+            {
+                { m_enemyBigFighterPrefab, 20 },
+                {m_enemyDistancePrefab, 20},
+                {m_enemyFighterPrefab, 15},
+                {m_enemySmallFighterPrefab, 20},
+                {m_enemyBuffDistancePrefab, 25}
+            }
+        };
     }
 
     private void OnDestroy()
@@ -128,28 +180,43 @@ public class AiManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.T) && m_currentPlayerZone != m_nonSpawnableZone)
         {
-            m_currentWave++;
-            if (m_currentWave <= 15)
-            {
-                m_activeSpawnZones.Clear();
-                m_activeSpawnZones.Add(m_currentPlayerZone);
-            }
-            else if (m_currentWave > 15 && m_currentWave <= 30)
-            {
-                m_activeSpawnZones.Clear();
-                m_activeSpawnZones.Add(m_currentPlayerZone);
+            LaunchNewWave();
+        }
+    }
 
-                List<Zone> availableZones = new List<Zone>(m_allZones);
-                availableZones.Remove(m_currentPlayerZone);
+    private void LaunchNewWave()
+    {
+        m_currentWave++;
+        
+        SetActiveSpawnZone();
+        
+        m_currentWaveIntensity = m_waveIntensityOrder[(m_currentWave - 1) % m_waveIntensityOrder.Length];
+        
+        
+    }
 
-                Zone randomZone = availableZones[Random.Range(0, availableZones.Count)];
-                m_activeSpawnZones.Add(randomZone);
-            }
-            else if (m_currentWave > 30)
-            {
-                m_activeSpawnZones.Clear();
-                m_activeSpawnZones.AddRange(m_allZones);
-            }
+    private void SetActiveSpawnZone()
+    {
+        if (m_currentWave <= m_secondLevel)
+        {
+            m_activeSpawnZones.Clear();
+            m_activeSpawnZones.Add(m_currentPlayerZone);
+        }
+        else if (m_currentWave > m_secondLevel && m_currentWave <= m_thirdLevel)
+        {
+            m_activeSpawnZones.Clear();
+            m_activeSpawnZones.Add(m_currentPlayerZone);
+
+            List<Zone> availableZones = new List<Zone>(m_allZones);
+            availableZones.Remove(m_currentPlayerZone);
+
+            Zone randomZone = availableZones[Random.Range(0, availableZones.Count)];
+            m_activeSpawnZones.Add(randomZone);
+        }
+        else if (m_currentWave > m_thirdLevel)
+        {
+            m_activeSpawnZones.Clear();
+            m_activeSpawnZones.AddRange(m_allZones);
         }
     }
     
