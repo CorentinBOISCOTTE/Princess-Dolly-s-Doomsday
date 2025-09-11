@@ -8,7 +8,6 @@ public class AudioManager : MonoBehaviour
     [Header("Audio Settings")]
     [Range(0f, 1f)] public float MasterVolume = 0.5f;
     
-    
     private Bus m_masterBus;
     
     private List<EventInstance> m_eventInstances = new List<EventInstance>();

@@ -7,12 +7,12 @@ public class FMODEvents : MonoBehaviour
     public static FMODEvents instance { get; private set; }
     
     
-    [field: Header("Ambient")]
+    [field: Header("Musics")]
     [field: SerializeField] public EventReference musicMenu { get; private set; }
     [field: SerializeField] public EventReference musicGame { get; private set; }
     
 
-    [field: Header("Music")]
+    [field: Header("Ambient Sounds")]
     [field: SerializeField] public EventReference ambMenu { get; private set; }
     [field: SerializeField] public EventReference ambGame { get; private set; }
     

@@ -29,8 +29,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float gravityScale = 1.0f;
     
     [SerializeField] private CharacterController m_controller;
-
-    [Header("Sound Settings")]
+    
     private EventInstance m_playerFootstepsInstance;
 
     private readonly float m_gravityValue = -9.81f;
