@@ -1696,7 +1696,7 @@ PrefabInstance:
     - target: {fileID: 1499786037362994917, guid: 45fafdc6fd57b9b4099607a873aa08fe,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4023963609907080346, guid: 45fafdc6fd57b9b4099607a873aa08fe,
         type: 3}
@@ -2077,12 +2077,7 @@ PrefabInstance:
     - target: {fileID: 8911293321599289055, guid: 48dd5113bbab0264d89babd48ea4cddf,
         type: 3}
       propertyPath: m_Name
-      value: EnemyBuffDistance
-      objectReference: {fileID: 0}
-    - target: {fileID: 8911293321599289055, guid: 48dd5113bbab0264d89babd48ea4cddf,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
+      value: EnemyFastFighter
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
