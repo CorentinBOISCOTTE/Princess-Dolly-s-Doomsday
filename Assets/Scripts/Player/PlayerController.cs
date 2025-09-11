@@ -31,7 +31,6 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private CharacterController m_controller;
 
     [Header("Sound Settings")]
-    [SerializeField] private EventReference m_playerFootstepsRef;
     private EventInstance m_playerFootstepsInstance;
 
     private readonly float m_gravityValue = -9.81f;
@@ -64,7 +63,7 @@ public class PlayerController : MonoBehaviour
 
     private void Start()
     {
-        m_playerFootstepsInstance = AudioManager.instance.CreateEventInstance(m_playerFootstepsRef);
+        m_playerFootstepsInstance = AudioManager.instance.CreateEventInstance(FMODEvents.instance.playerFootsteps);
     }
 
 
@@ -75,6 +74,8 @@ public class PlayerController : MonoBehaviour
         
         Rotate();
         Move();
+        UpdateSound();
+        
         
         if (m_isShooting)
             m_player.GetEquippedWeapon.Shoot();
@@ -87,7 +88,6 @@ public class PlayerController : MonoBehaviour
         Gravity();
         Jump();
         ApplyDrag();
-        UpdateSound();
     }
     
 
@@ -324,16 +324,19 @@ public class PlayerController : MonoBehaviour
 
     private void UpdateSound()
     {
-        if (m_playerVelocity.x >= 0.1f)
+        if (m_controller.velocity.magnitude >= 0.1f && m_groundedPlayer)
         {
             PLAYBACK_STATE playbackState;
             m_playerFootstepsInstance.getPlaybackState(out playbackState);
 
-            if (playbackState == PLAYBACK_STATE.STOPPED)
+            if (playbackState.Equals(PLAYBACK_STATE.STOPPED))
+            {
                 m_playerFootstepsInstance.start();
-            else
-                m_playerFootstepsInstance.stop(STOP_MODE.ALLOWFADEOUT);
+            }
         }
-            
+        else
+        {
+            m_playerFootstepsInstance.stop(STOP_MODE.ALLOWFADEOUT);
+        }
     }
 }

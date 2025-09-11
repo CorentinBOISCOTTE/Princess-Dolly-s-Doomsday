@@ -7,15 +7,9 @@ public class AudioManager : MonoBehaviour
 {
     [Header("Audio Settings")]
     [Range(0f, 1f)] public float MasterVolume = 0.5f;
-    [Range(0f, 1f)] public float MusicVolume = 0.5f;
-    [Range(0f, 1f)] public float AmbientVolume = 0.5f;
-    [Range(0f, 1f)] public float SFXVolume = 0.5f;
     
     
     private Bus m_masterBus;
-    private Bus m_musicBus;
-    private Bus m_ambientBus;
-    private Bus m_sfxBus;
     
     private List<EventInstance> m_eventInstances = new List<EventInstance>();
     private List<StudioEventEmitter> m_eventEmitters = new List<StudioEventEmitter>();
@@ -34,9 +28,6 @@ public class AudioManager : MonoBehaviour
         instance = this;
         
         m_masterBus = RuntimeManager.GetBus("bus:/");
-        m_musicBus = RuntimeManager.GetBus("bus:/Music/");
-        m_ambientBus = RuntimeManager.GetBus("bus:/Ambient/");
-        m_sfxBus = RuntimeManager.GetBus("bus:/SFX/");
     }
 
 
