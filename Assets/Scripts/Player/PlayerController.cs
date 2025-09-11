@@ -1,5 +1,9 @@
+using System.Collections.Generic;
+using FMOD.Studio;
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using STOP_MODE = FMOD.Studio.STOP_MODE;
 
 public class PlayerController : MonoBehaviour
 {
@@ -25,6 +29,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float gravityScale = 1.0f;
     
     [SerializeField] private CharacterController m_controller;
+
+    [Header("Sound Settings")]
+    private EventInstance m_playerFootstepsInstance;
 
     private readonly float m_gravityValue = -9.81f;
 
@@ -54,6 +61,12 @@ public class PlayerController : MonoBehaviour
     }
 
 
+    private void Start()
+    {
+        m_playerFootstepsInstance = AudioManager.instance.CreateEventInstance(FMODEvents.instance.playerFootsteps);
+    }
+
+
     private void Update()
     {
         if (!m_gameManager.isPlaying)
@@ -61,6 +74,8 @@ public class PlayerController : MonoBehaviour
         
         Rotate();
         Move();
+        UpdateSound();
+        
         
         if (m_isShooting)
             m_player.GetEquippedWeapon.Shoot();
@@ -83,9 +98,8 @@ public class PlayerController : MonoBehaviour
         Vector3 origin = transform.position - new Vector3(0f, (height * 0.5f) - radius, 0f);
         Vector3 direction = Vector3.down;
         float distance = 0.1f;
-
-        RaycastHit hit;
-        m_groundedPlayer = Physics.SphereCast(origin, radius, direction, out hit, distance);
+        
+        m_groundedPlayer = Physics.SphereCast(origin, radius, direction, out RaycastHit hit, distance);
     }
 
     private void Gravity()
@@ -242,9 +256,7 @@ public class PlayerController : MonoBehaviour
     private void OnShoot(InputAction.CallbackContext context)
     {
         m_isShooting = true;
-        
-        if (m_isShooting) 
-            m_player.GetEquippedWeapon.Shoot();
+        m_player.GetEquippedWeapon.Shoot();
     }
 
     private void OnStopShooting(InputAction.CallbackContext context)
@@ -305,5 +317,24 @@ public class PlayerController : MonoBehaviour
     private void OnThrowable(InputAction.CallbackContext context)
     {
         Debug.Log("Throwable");
+    }
+
+
+    private void UpdateSound()
+    {
+        if (m_controller.velocity.magnitude >= 0.1f && m_groundedPlayer)
+        {
+            PLAYBACK_STATE playbackState;
+            m_playerFootstepsInstance.getPlaybackState(out playbackState);
+
+            if (playbackState.Equals(PLAYBACK_STATE.STOPPED))
+            {
+                m_playerFootstepsInstance.start();
+            }
+        }
+        else
+        {
+            m_playerFootstepsInstance.stop(STOP_MODE.ALLOWFADEOUT);
+        }
     }
 }

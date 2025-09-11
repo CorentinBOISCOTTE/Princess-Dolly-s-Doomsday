@@ -56,6 +56,15 @@ public class EnemyBase : MonoBehaviour
         }
         
         m_agent.speed = m_speed;
+        
+        if (!m_player)
+        {
+            GameObject playerObj = GameObject.FindWithTag("Player");
+            if (playerObj)
+            {
+                m_player = playerObj.GetComponent<PlayerCharacter>();
+            }
+        }
     }
     
     protected virtual void Update()
