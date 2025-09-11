@@ -46,11 +46,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fireRate: 0.1
   maxReloadTime: 2.25
-  defaultDamage: 10
+  defaultDamage: 7
   damageMultiplier: 2
   maxWeaponRange: 500
   magazineSize: 60
-  maxAmmoCount: 130
+  maxAmmoCount: 500
   defaultAmmoCount: 100
   lineRendererPrefab: {fileID: 0}
   m_recoilForce: 0.07
