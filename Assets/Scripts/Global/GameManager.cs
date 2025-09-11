@@ -1,4 +1,3 @@
-using Global;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -10,8 +9,8 @@ public enum Gamestate
 
     public enum Gamescene
     {
-        Mainmenu,
-        Level1
+        Mainmenu = 0,
+        Level1 = 1
     }
 
 public class GameManager : MonoBehaviour

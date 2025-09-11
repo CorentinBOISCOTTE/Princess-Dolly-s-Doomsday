@@ -1,129 +1,91 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using Global;
+
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace Global
+[System.Serializable]
+public enum UIState
 {
-    [Serializable]
-    public enum UIState
-    {
-        None,
-        MainMenu,
-        HUD,
-        Pause,
-        Settings,
-        Lose,
-        Credits
-    }
+    None = -1,
+    MainMenu = 0,
+    HUD,
+    Pause,
+    Lose
 }
 
 public class UIManager : MonoBehaviour
 {
-    #region Event List
-
-    [HideInInspector] public UnityEvent<UIState> onUIStateUpdate;
-
-    #endregion
-
-
-    #region Unity Callbacks
-
-    private void Awake()
-    {
-        if (_instance != null)
-        {
-            Destroy(this);
-            return;
-        }
-
-        _instance = this;
-        cam = Camera.main;
-    }
-
-    #endregion
-
     #region Parameters
-
     public GameObject background;
 
+    private static UIManager instance;
     [HideInInspector] public Camera cam;
-    private static UIManager _instance;
-    private UIState m_state;
+    private UIState state;
 
     /*
      * All UI GameObjects
      */
-    public List<UIPanel> panelList;
-    public List<UIPanel> enabledPanels;
-
+    public List<GamePanel> panelList;
     #endregion
 
-
     #region Getters/Setters
-
     public static UIManager Instance
     {
         get
         {
-            if (!_instance)
+            if (instance == null)
                 Debug.LogError("There is no existing instance of UIManager!");
 
-            return _instance;
+            return instance;
         }
     }
 
     public UIState State
     {
-        get => m_state;
+        get
+        {
+            return state;
+        }
 
         set
         {
-            if (m_state == value) return;
-
-            m_state = value;
-            onUIStateUpdate.Invoke(m_state);
+            if (state != value)
+            {
+                state = value;
+                onUIStateUpdate.Invoke(state);
+            }
         }
     }
-
     #endregion
 
+    #region Event List
+    [HideInInspector] public UnityEvent<UIState> onUIStateUpdate;
+    #endregion
+
+    #region Unity Callbacks
+    private void Awake()
+    {
+        if (instance != null)
+        {
+            Destroy(this);
+            return;
+        }
+
+        instance = this;
+        cam = Camera.main;
+    }
+    #endregion
 
     #region Custom Methods
-
-    public void SwitchPanel(UIState newState)
+    public void SwitchPanel(UIState state)
     {
-        foreach (UIPanel panel in panelList)
-            if (panel.State == newState)
+        foreach (var panel in panelList)
+        {
+            if (panel.State == state)
                 panel.Enable();
             else
                 panel.Disable();
-    }
-
-    public void EnablePanel(UIState panelState)
-    {
-        foreach (UIPanel panel in panelList)
-        {
-            if (panel.State != panelState) continue;
-            if (enabledPanels.Contains(panel)) continue;
-
-            panel.Enable();
-            enabledPanels.Add(panel);
         }
     }
-
-    public void DisablePanel(UIState panelState)
-    {
-        foreach (UIPanel panel in enabledPanels.ToList())
-        {
-            if (panel.State != panelState) continue;
-
-            panel.Disable();
-            enabledPanels.Remove(panel);
-        }
-    }
-
     #endregion
 }

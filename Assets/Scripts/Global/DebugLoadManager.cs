@@ -1,4 +1,3 @@
-using Global;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 

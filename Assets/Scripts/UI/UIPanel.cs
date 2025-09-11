@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using Global;
 using UnityEngine;
 
 public class UIPanel : MonoBehaviour

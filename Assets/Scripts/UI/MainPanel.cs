@@ -1,5 +1,3 @@
-using Global;
-
 public class MainPanel : UIPanel
 {
     /*[SerializeField] private UnityEngine.UI.Button CreatePlanetButton;
