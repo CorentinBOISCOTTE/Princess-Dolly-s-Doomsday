@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using FMOD.Studio;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -11,6 +12,8 @@ public class EnemyFighter : EnemyBase
     [SerializeField] private TriggerDispatcher m_hitBox;
     [SerializeField] private TriggerDispatcher m_detectionBox;
     [SerializeField] private TriggerDispatcher m_looseDetectionBox;
+    
+    private EventInstance m_enemyAttackSound;
 
     private float m_currentHitTimer = 0f;
 
@@ -23,6 +26,8 @@ public class EnemyFighter : EnemyBase
 
         m_detectionBox.OnEnter += OnDetectionBoxEnter;
         m_looseDetectionBox.OnExit += OnDetectionBoxExit;
+        
+        m_enemyAttackSound = AudioManager.instance.CreateEventInstance(FMODEvents.instance.enemyAttack);
     }
     
     protected void OnDestroy()
@@ -61,6 +66,7 @@ public class EnemyFighter : EnemyBase
             }
         }
 
+        UpdateSound();
     }
 
     // Detection box 
@@ -102,6 +108,25 @@ public class EnemyFighter : EnemyBase
             m_state = State.Running;
             m_animator.SetBool(m_runningParameter, true);
             m_animator.SetBool(m_hittingParameter, false);
+        }
+    }
+
+    private void UpdateSound()
+    {
+        if (m_state == State.Hitting)
+        {
+
+            PLAYBACK_STATE playbackState;
+            m_enemyAttackSound.getPlaybackState(out playbackState);
+
+            if (playbackState.Equals(PLAYBACK_STATE.STOPPED))
+            {
+                m_enemyAttackSound.start();
+            }
+        }
+        else
+        {
+            m_enemyAttackSound.stop(STOP_MODE.ALLOWFADEOUT);
         }
     }
 }

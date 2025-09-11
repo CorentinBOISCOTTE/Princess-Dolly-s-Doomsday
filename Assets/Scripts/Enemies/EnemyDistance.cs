@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using FMOD.Studio;
 using UnityEngine;
 
 public class EnemyDistance : EnemyBase
@@ -14,7 +15,9 @@ public class EnemyDistance : EnemyBase
     [SerializeField] private TriggerDispatcher m_shootingBox;
     [SerializeField] private TriggerDispatcher m_detectionBox;
     [SerializeField] private TriggerDispatcher m_looseDetectionBox;
-
+    
+    private EventInstance m_enemyAttackSound;
+    
     private float m_currentHitTimer = 0f;
     private float m_maxRange = 0;
     protected override void Start()
@@ -35,6 +38,8 @@ public class EnemyDistance : EnemyBase
 
         m_detectionBox.OnEnter += OnDetectionBoxEnter;
         m_looseDetectionBox.OnExit += OnLooseDetectionExit;
+        
+        m_enemyAttackSound = AudioManager.instance.CreateEventInstance(FMODEvents.instance.enemyAttack);
     }
     
     protected void OnDestroy()
@@ -87,6 +92,8 @@ public class EnemyDistance : EnemyBase
                 m_currentHitTimer = 0f;
             }
         }
+        
+        UpdateSound();
     }
 
     // true : Hit the player | false : Miss the player
@@ -189,6 +196,25 @@ public class EnemyDistance : EnemyBase
         {
             m_state = State.Hitting;
             m_animator.SetBool(m_runningParameter, false);
+        }
+    }
+    
+    private void UpdateSound()
+    {
+        if (m_state == State.Hitting)
+        {
+
+            PLAYBACK_STATE playbackState;
+            m_enemyAttackSound.getPlaybackState(out playbackState);
+
+            if (playbackState.Equals(PLAYBACK_STATE.STOPPED))
+            {
+                m_enemyAttackSound.start();
+            }
+        }
+        else
+        {
+            m_enemyAttackSound.stop(STOP_MODE.ALLOWFADEOUT);
         }
     }
     
