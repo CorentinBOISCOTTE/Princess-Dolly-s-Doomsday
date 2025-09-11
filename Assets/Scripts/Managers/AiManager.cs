@@ -44,6 +44,8 @@ public class AiManager : MonoBehaviour
     [SerializeField] private TriggerDispatcher m_zone2TriggerDispatcher;
     [SerializeField] private TriggerDispatcher m_zone3TriggerDispatcher;
     [SerializeField] private TriggerDispatcher m_nonSpawnableZoneTriggerDispatcher;
+    [SerializeField] private int m_enemiesPerZone = 10;
+    [SerializeField] private float m_timeBetweenWaves = 2.5f;
     
     [SerializeField] private Zone m_zone1;
     [SerializeField] private Zone m_zone2;
@@ -59,6 +61,8 @@ public class AiManager : MonoBehaviour
 
     private List<Dictionary<GameObject, int>> m_beforeThirdLevelEnemies;
     private List<Dictionary<GameObject, int>> m_afterThirdLevelEnemies;
+
+    private bool m_canLaunchNewWave = true;
     
     // Zone managment
     private Zone m_currentPlayerZone;
@@ -93,6 +97,16 @@ public class AiManager : MonoBehaviour
         {
             m_player = FindObjectOfType<PlayerController>();
         }
+        
+        Collider playerCollider = m_player.GetComponent<Collider>();
+        if (m_zone1.GetComponent<Collider>().bounds.Contains(m_player.transform.position))
+            OnZone1TriggerEnter(playerCollider);
+        else if (m_zone2.GetComponent<Collider>().bounds.Contains(m_player.transform.position))
+            OnZone2TriggerEnter(playerCollider);
+        else if (m_zone3.GetComponent<Collider>().bounds.Contains(m_player.transform.position))
+            OnZone3TriggerEnter(playerCollider);
+        else
+            m_currentPlayerZone = m_nonSpawnableZone;
 
         m_currentEnemies = new List<EnemyBase>(); 
         m_activeSpawnZones = new List<Zone>();
@@ -178,10 +192,14 @@ public class AiManager : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.T) && m_currentPlayerZone != m_nonSpawnableZone)
+        if (m_canLaunchNewWave && m_currentPlayerZone != m_nonSpawnableZone)
         {
             LaunchNewWave();
+            m_canLaunchNewWave = false;
         }
+        
+        if (!m_canLaunchNewWave)
+            CheckZones();
     }
 
     private void LaunchNewWave()
@@ -192,7 +210,35 @@ public class AiManager : MonoBehaviour
         
         m_currentWaveIntensity = m_waveIntensityOrder[(m_currentWave - 1) % m_waveIntensityOrder.Length];
         
-        
+        List<Dictionary<GameObject, int>> enemyPools = m_currentWave > m_thirdLevel 
+            ? m_afterThirdLevelEnemies 
+            : m_beforeThirdLevelEnemies;
+
+        Dictionary<GameObject, int> enemyPool = enemyPools[(int)m_currentWaveIntensity];
+
+        foreach (Zone zone in m_activeSpawnZones)
+        {
+            zone.SpawnWave(enemyPool, m_enemiesPerZone);
+        }
+    }
+
+    private void CheckZones()
+    {
+        int finishedZones = 0;
+        foreach (Zone zone in m_activeSpawnZones)
+        {
+            if (zone.GetAllEnemiesDead && zone.GetHasFinishedSpawning)
+                finishedZones++;
+        }
+
+        if (finishedZones == m_activeSpawnZones.Count)
+            StartCoroutine(LaunchWaveRoutine());
+    }
+    
+    private IEnumerator LaunchWaveRoutine()
+    {
+        yield return new WaitForSeconds(m_timeBetweenWaves);
+        m_canLaunchNewWave = true;
     }
 
     private void SetActiveSpawnZone()
