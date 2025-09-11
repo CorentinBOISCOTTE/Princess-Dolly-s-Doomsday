@@ -3426,11 +3426,41 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemyFighter
       objectReference: {fileID: 0}
+    - target: {fileID: 3943309089603037025, guid: 45fafdc6fd57b9b4099607a873aa08fe,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5.3099837
+      objectReference: {fileID: 0}
+    - target: {fileID: 3943309089603037025, guid: 45fafdc6fd57b9b4099607a873aa08fe,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5.3099837
+      objectReference: {fileID: 0}
+    - target: {fileID: 3943309089603037025, guid: 45fafdc6fd57b9b4099607a873aa08fe,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5.3099837
+      objectReference: {fileID: 0}
     - target: {fileID: 4023963609907080346, guid: 45fafdc6fd57b9b4099607a873aa08fe,
         type: 3}
       propertyPath: m_player
       value: 
       objectReference: {fileID: 2116876939}
+    - target: {fileID: 4788208203634173768, guid: 45fafdc6fd57b9b4099607a873aa08fe,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3.97574
+      objectReference: {fileID: 0}
+    - target: {fileID: 4788208203634173768, guid: 45fafdc6fd57b9b4099607a873aa08fe,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 3.97574
+      objectReference: {fileID: 0}
+    - target: {fileID: 4788208203634173768, guid: 45fafdc6fd57b9b4099607a873aa08fe,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 3.97574
+      objectReference: {fileID: 0}
     - target: {fileID: 6796098632175512506, guid: 45fafdc6fd57b9b4099607a873aa08fe,
         type: 3}
       propertyPath: m_LocalPosition.x
