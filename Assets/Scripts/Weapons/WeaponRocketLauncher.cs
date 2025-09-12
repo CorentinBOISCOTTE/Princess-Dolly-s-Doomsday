@@ -19,6 +19,7 @@ public class WeaponRocketLauncher : WeaponBase
         m_lastShootTime = Time.time;
 
         Ray ray = Cam.ScreenPointToRay(Input.mousePosition);
+        AudioManager.instance.PlaySingleTime(FMODEvents.instance.rocketShoot, transform.position);
         
         GameObject rocket = Instantiate(m_rocketPrefab, ray.origin, Quaternion.LookRotation(ray.direction));
         Debug.Log("ROCKET MAN");
@@ -28,6 +29,26 @@ public class WeaponRocketLauncher : WeaponBase
         --CurrentAmmoCountInMagazine;
     }
 
+    public override void Reload()
+    {
+        if (CurrentAmmoCountInMagazine >= magazineSize || CurrentTotalAmmoCount <= 0)
+        {
+            CanReload = false;
+            canReloadAnimation = false;
+            return;
+        }
+
+        if (IsReloading && CurrentReloadCoroutine != null)
+        {
+            StopCoroutine(CurrentReloadCoroutine);
+            IsReloading = false;
+            CanReload = true;
+            canReloadAnimation = true;
+        }
+
+        CurrentReloadCoroutine = StartCoroutine(ReloadProcess());
+        AudioManager.instance.PlaySingleTime(FMODEvents.instance.rocketShoot, transform.position);
+    }
 
     protected override void HandleHit(RaycastHit hitTarget, int damage)
     {

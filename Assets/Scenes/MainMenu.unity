@@ -584,6 +584,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
+      propertyPath: <rocketShoot>k__BackingField.Path
+      value: event:/SD/WEAPONS/Rifle_Shot
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketReload>k__BackingField.Path
+      value: event:/SD/WEAPONS/Rocket_Load
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <shotgunShoot>k__BackingField.Path
+      value: event:/SD/WEAPONS/Shotgun_Shot
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketExplode>k__BackingField.Path
+      value: event:/SD/WEAPONS/Rocket_Explo
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <shotgunReload>k__BackingField.Path
+      value: event:/SD/WEAPONS/Shotgun_Reload
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
       propertyPath: <enemyAttack>k__BackingField.Guid.Data1
       value: -1188287355
       objectReference: {fileID: 0}
@@ -601,6 +626,106 @@ PrefabInstance:
         type: 3}
       propertyPath: <enemyAttack>k__BackingField.Guid.Data4
       value: -1369951758
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketShoot>k__BackingField.Guid.Data1
+      value: -297258224
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketShoot>k__BackingField.Guid.Data2
+      value: 1267176176
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketShoot>k__BackingField.Guid.Data3
+      value: -1239951472
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketShoot>k__BackingField.Guid.Data4
+      value: 715364422
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketReload>k__BackingField.Guid.Data1
+      value: 1690381063
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketReload>k__BackingField.Guid.Data2
+      value: 1269193191
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketReload>k__BackingField.Guid.Data3
+      value: 594552764
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketReload>k__BackingField.Guid.Data4
+      value: 1377207604
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <shotgunShoot>k__BackingField.Guid.Data1
+      value: -1428521383
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <shotgunShoot>k__BackingField.Guid.Data2
+      value: 1260296858
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <shotgunShoot>k__BackingField.Guid.Data3
+      value: -107066193
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <shotgunShoot>k__BackingField.Guid.Data4
+      value: -63259355
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketExplode>k__BackingField.Guid.Data1
+      value: 958306634
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketExplode>k__BackingField.Guid.Data2
+      value: 1198793571
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketExplode>k__BackingField.Guid.Data3
+      value: 772770950
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketExplode>k__BackingField.Guid.Data4
+      value: -2054203685
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <shotgunReload>k__BackingField.Guid.Data1
+      value: -939803135
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <shotgunReload>k__BackingField.Guid.Data2
+      value: 1178047681
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <shotgunReload>k__BackingField.Guid.Data3
+      value: 2036614789
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <shotgunReload>k__BackingField.Guid.Data4
+      value: -1893172722
       objectReference: {fileID: 0}
     - target: {fileID: 5515329980494726926, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
