@@ -42,6 +42,7 @@ public class MainMenu : GamePanel
         AudioManager.instance.PlaySingleTime(FMODEvents.instance.uiClick, transform.position);
         //AudioManager.instance.PlayInList(AudioManager.Instance.soundList[0], "click", false);
         SceneManager.LoadSceneAsync(2);
+        GameManager.Instance.IsPlaying = true;
         Debug.Log("Click");
         
         UIManager.Instance.SwitchPanel(UIState.HUD);

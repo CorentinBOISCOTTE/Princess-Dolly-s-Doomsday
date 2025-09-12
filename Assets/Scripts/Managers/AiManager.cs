@@ -173,8 +173,7 @@ public class AiManager : MonoBehaviour
                 {m_enemyBuffDistancePrefab, 25}
             }
         };
-        m_currentPlayerZone = m_zone1;
-        m_canLaunchNewWave = false;
+        m_canLaunchNewWave = true;
     }
 
     private void OnDestroy()
@@ -215,9 +214,11 @@ public class AiManager : MonoBehaviour
         List<Dictionary<GameObject, int>> enemyPools = m_currentWave > m_thirdLevel 
             ? m_afterThirdLevelEnemies 
             : m_beforeThirdLevelEnemies;
-
+        
         Dictionary<GameObject, int> enemyPool = enemyPools[(int)m_currentWaveIntensity];
-
+        // Seem good till here
+        
+        
         foreach (Zone zone in m_activeSpawnZones)
         {
             zone.SpawnWave(enemyPool, m_enemiesPerZone);
