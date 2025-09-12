@@ -53,6 +53,8 @@ public class AiManager : MonoBehaviour
     [SerializeField] private Zone m_nonSpawnableZone;
     [SerializeField] private WaveIntensity[] m_waveIntensityOrder = new WaveIntensity[7];
     
+    private int finishedZones = 0;
+    
     
     // Wave & enemies managment
     private int m_currentWave = 0;
@@ -193,14 +195,18 @@ public class AiManager : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
+        if (!m_canLaunchNewWave)
+        {
+            CheckZones();
+            Debug.Log("Enemies Remaining");
+        }
+
         if (m_canLaunchNewWave && m_currentPlayerZone != m_nonSpawnableZone)
         {
             LaunchNewWave();
             m_canLaunchNewWave = false;
+            finishedZones = 0;
         }
-        
-        if (!m_canLaunchNewWave)
-            CheckZones();
     }
 
     private void LaunchNewWave()
@@ -227,7 +233,6 @@ public class AiManager : MonoBehaviour
 
     private void CheckZones()
     {
-        int finishedZones = 0;
         foreach (Zone zone in m_activeSpawnZones)
         {
             if (zone.GetAllEnemiesDead && zone.GetHasFinishedSpawning)
@@ -242,6 +247,7 @@ public class AiManager : MonoBehaviour
     {
         yield return new WaitForSeconds(m_timeBetweenWaves);
         m_canLaunchNewWave = true;
+        
     }
 
     private void SetActiveSpawnZone()

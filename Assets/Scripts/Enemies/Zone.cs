@@ -18,9 +18,8 @@ public class Zone : MonoBehaviour
     public bool GetHasFinishedSpawning => m_hasFinishedSpawning;
     public bool GetAllEnemiesDead => m_allEnemiesDead;
 
-    void Update()
+    private void Update()
     {
-        
         if (!GameManager.Instance.IsPlaying || !m_hasWaveStarted || !m_allEnemiesDead)
             return;
 
@@ -77,6 +76,8 @@ public class Zone : MonoBehaviour
 
         m_hasFinishedSpawning = true;
     }
+    
+    
     private List<GameObject> BuildEnemyList(Dictionary<GameObject, int> pool, int totalCount)
     {
         List<GameObject> result = new List<GameObject>();
