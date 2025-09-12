@@ -43,9 +43,12 @@ public class PlayerController : MonoBehaviour
     private Vector2 m_moveInput;
     private bool m_canJump;
     private float m_yRotation;
+	private bool m_isShooting = false;
 
-    public bool GetIsShooting { get; private set; }
-
+    public bool GetIsShooting => m_isShooting;
+    
+    public Animator GetAnimator => m_animator;
+    
     private GameManager mGameManager;
 
     private GameManager m_gameManager
@@ -62,7 +65,6 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         m_player = GetComponent<PlayerCharacter>();
-        m_animator = FindObjectOfType<Animator>();
     }
 
 
@@ -74,6 +76,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        Debug.Log(m_animator.GetInteger("Weapon").ToString());
         if (m_gameManager.State == Gamestate.Menus)
             return;
 
@@ -81,7 +84,7 @@ public class PlayerController : MonoBehaviour
         Move();
         UpdateSound();
 
-        if (GetIsShooting)
+        if (m_isShooting)
             m_player.GetEquippedWeapon?.Shoot();
     }
 
@@ -261,7 +264,7 @@ public class PlayerController : MonoBehaviour
         if (!m_player.GetEquippedWeapon)
             return;
         
-        GetIsShooting = true;
+        m_isShooting = true;
         m_animator.SetBool(m_shootingParameter, true);
 
         StartCoroutine(ShootRoutine());
@@ -271,7 +274,7 @@ public class PlayerController : MonoBehaviour
 
     private void OnStopShooting(InputAction.CallbackContext context)
     {
-        GetIsShooting = false;
+        m_isShooting = false;
     }
 
     private IEnumerator ShootRoutine()
@@ -279,7 +282,7 @@ public class PlayerController : MonoBehaviour
         if (!m_player.GetEquippedWeapon)
             yield break;
 
-        while (GetIsShooting && m_player.GetEquippedWeapon.GetCanShoot)
+        while (m_isShooting && m_player.GetEquippedWeapon.GetCanShoot)
             yield return new WaitForSeconds(m_player.GetEquippedWeapon.GetFireRate);
 
         m_animator.SetBool(m_shootingParameter, false);
@@ -340,7 +343,7 @@ public class PlayerController : MonoBehaviour
         if (!m_player.GetEquippedWeapon)
             return;
         
-        if (GetIsShooting || m_player.GetEquippedWeapon.GetIsReloading)
+        if (m_isShooting || m_player.GetEquippedWeapon.GetIsReloading)
             return;
         
         m_player.SwitchWeapon(1);
@@ -353,7 +356,7 @@ public class PlayerController : MonoBehaviour
         if (!m_player.GetEquippedWeapon)
             return;
         
-        if (GetIsShooting || m_player.GetEquippedWeapon.GetIsReloading)
+        if (m_isShooting || m_player.GetEquippedWeapon.GetIsReloading)
             return;
         
         m_player.SwitchWeapon(2);
@@ -366,7 +369,7 @@ public class PlayerController : MonoBehaviour
         if (!m_player.GetEquippedWeapon)
             return;
 
-        if (GetIsShooting || m_player.GetEquippedWeapon.GetIsReloading)
+        if (m_isShooting || m_player.GetEquippedWeapon.GetIsReloading)
             return;
 
         m_player.SwitchWeapon(3);
@@ -379,7 +382,7 @@ public class PlayerController : MonoBehaviour
         if (!m_player.GetEquippedWeapon)
             return;
         
-        if (GetIsShooting || m_player.GetEquippedWeapon.GetIsReloading)
+        if (m_isShooting || m_player.GetEquippedWeapon.GetIsReloading)
             return;
         
         m_player.SwitchWeapon(4);

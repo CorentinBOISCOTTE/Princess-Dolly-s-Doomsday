@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -34,6 +35,7 @@ public class PlayerCharacter : MonoBehaviour
 
     public void Melee()
     {
+        StartCoroutine(MeleeRoutine());
         HashSet<GameObject> processed = new HashSet<GameObject>();
         Bounds bounds = m_meleeDetectionBox.bounds;
         Vector3 center = bounds.center;
@@ -53,6 +55,23 @@ public class PlayerCharacter : MonoBehaviour
                 root.GetComponent<EnemyBase>().ReceiveDamages(m_meleeDamage);
                 Debug.Log("Found object: " + root.name);
             }
+        }
+    }
+
+    private IEnumerator MeleeRoutine()
+    {
+        WeaponBase equippedWeapon = EquippedWeapon;
+        EquippedWeapon = null;
+        m_playerController.GetAnimator.SetInteger("Weapon", 4);
+        yield return new WaitForSeconds(0.517f);
+        if (!equippedWeapon)
+        {
+            m_playerController.GetAnimator.SetInteger("Weapon", 5);
+        }
+        else
+        {
+            EquippedWeapon = equippedWeapon;
+            m_playerController.EquipWeaponAnimation();
         }
     }
 
