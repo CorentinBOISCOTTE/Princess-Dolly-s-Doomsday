@@ -75,7 +75,7 @@ public class EnemyBase : MonoBehaviour
     
     protected virtual void Update()
     {
-        ComputeDirection();
+        //ComputeDirection();
         ComputeDirection2();
     }
     
