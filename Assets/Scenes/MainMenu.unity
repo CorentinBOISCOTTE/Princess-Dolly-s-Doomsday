@@ -1717,6 +1717,16 @@ PrefabInstance:
       propertyPath: State
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <meleeHit>k__BackingField.Path
+      value: event:/SD/WEAPONS/Wand_Hit
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <meleeSlash>k__BackingField.Path
+      value: event:/SD/WEAPONS/Wand_Slash
+      objectReference: {fileID: 0}
     - target: {fileID: 4414811156255251568, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -1744,6 +1754,91 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
+      propertyPath: <riffleShoot>k__BackingField.Path
+      value: event:/SD/WEAPONS/Rifle_Shot
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketShoot>k__BackingField.Path
+      value: event:/SD/WEAPONS/Rocket_Shot
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <riffleReload>k__BackingField.Path
+      value: event:/SD/WEAPONS/Rifle_Load
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketReload>k__BackingField.Path
+      value: event:/SD/WEAPONS/Rocket_Load
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <shotgunShoot>k__BackingField.Path
+      value: event:/SD/WEAPONS/Shotgun_Shot
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketExplode>k__BackingField.Path
+      value: event:/SD/WEAPONS/Rocket_Explo
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <shotgunReload>k__BackingField.Path
+      value: event:/SD/WEAPONS/Shotgun_Reload
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <meleeHit>k__BackingField.Guid.Data1
+      value: 390881580
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <meleeHit>k__BackingField.Guid.Data2
+      value: 1253276173
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <meleeHit>k__BackingField.Guid.Data3
+      value: 1731275174
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <meleeHit>k__BackingField.Guid.Data4
+      value: 2079292524
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <machineGunShoot>k__BackingField.Path
+      value: event:/SD/WEAPONS/Gatling_Shot
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <machineGunReload>k__BackingField.Path
+      value: event:/SD/WEAPONS/Gatling_Reload
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <meleeSlash>k__BackingField.Guid.Data1
+      value: 677295873
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <meleeSlash>k__BackingField.Guid.Data2
+      value: 1299039972
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <meleeSlash>k__BackingField.Guid.Data3
+      value: -736671045
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <meleeSlash>k__BackingField.Guid.Data4
+      value: -325357887
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
       propertyPath: <enemyAttack>k__BackingField.Guid.Data1
       value: -1188287355
       objectReference: {fileID: 0}
@@ -1762,10 +1857,185 @@ PrefabInstance:
       propertyPath: <enemyAttack>k__BackingField.Guid.Data4
       value: -1369951758
       objectReference: {fileID: 0}
-    - target: {fileID: 5253607958090506475, guid: e37e71410b71b0f4fb182316b7116bdb,
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
-      propertyPath: m_Maskable
-      value: 1
+      propertyPath: <riffleShoot>k__BackingField.Guid.Data1
+      value: -297258224
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <riffleShoot>k__BackingField.Guid.Data2
+      value: 1267176176
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <riffleShoot>k__BackingField.Guid.Data3
+      value: -1239951472
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <riffleShoot>k__BackingField.Guid.Data4
+      value: 715364422
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketShoot>k__BackingField.Guid.Data1
+      value: -853000869
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketShoot>k__BackingField.Guid.Data2
+      value: 1102024782
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketShoot>k__BackingField.Guid.Data3
+      value: -1258442848
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketShoot>k__BackingField.Guid.Data4
+      value: 1149184455
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <riffleReload>k__BackingField.Guid.Data1
+      value: 926300578
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <riffleReload>k__BackingField.Guid.Data2
+      value: 1258975893
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <riffleReload>k__BackingField.Guid.Data3
+      value: -1179862382
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <riffleReload>k__BackingField.Guid.Data4
+      value: 510969281
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketReload>k__BackingField.Guid.Data1
+      value: 1690381063
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketReload>k__BackingField.Guid.Data2
+      value: 1269193191
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketReload>k__BackingField.Guid.Data3
+      value: 594552764
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketReload>k__BackingField.Guid.Data4
+      value: 1377207604
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <shotgunShoot>k__BackingField.Guid.Data1
+      value: -1428521383
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <shotgunShoot>k__BackingField.Guid.Data2
+      value: 1260296858
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <shotgunShoot>k__BackingField.Guid.Data3
+      value: -107066193
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <shotgunShoot>k__BackingField.Guid.Data4
+      value: -63259355
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketExplode>k__BackingField.Guid.Data1
+      value: 958306634
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketExplode>k__BackingField.Guid.Data2
+      value: 1198793571
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketExplode>k__BackingField.Guid.Data3
+      value: 772770950
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <rocketExplode>k__BackingField.Guid.Data4
+      value: -2054203685
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <shotgunReload>k__BackingField.Guid.Data1
+      value: -939803135
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <shotgunReload>k__BackingField.Guid.Data2
+      value: 1178047681
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <shotgunReload>k__BackingField.Guid.Data3
+      value: 2036614789
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <shotgunReload>k__BackingField.Guid.Data4
+      value: -1893172722
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <machineGunShoot>k__BackingField.Guid.Data1
+      value: 2107979223
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <machineGunShoot>k__BackingField.Guid.Data2
+      value: 1080770337
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <machineGunShoot>k__BackingField.Guid.Data3
+      value: 1284499082
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <machineGunShoot>k__BackingField.Guid.Data4
+      value: 397742555
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <machineGunReload>k__BackingField.Guid.Data1
+      value: 235721461
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <machineGunReload>k__BackingField.Guid.Data2
+      value: 1136896609
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <machineGunReload>k__BackingField.Guid.Data3
+      value: -535692637
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <machineGunReload>k__BackingField.Guid.Data4
+      value: -1402063289
       objectReference: {fileID: 0}
     - target: {fileID: 5515329980494726926, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}

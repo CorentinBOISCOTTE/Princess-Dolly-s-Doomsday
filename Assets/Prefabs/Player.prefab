@@ -189,6 +189,8 @@ MonoBehaviour:
   m_availableWeapons: []
   EquippedWeapon: {fileID: 0}
   m_meleeDetectionBox: {fileID: 1397866278707047678}
+  m_meleeDamage: 10
+  m_playerController: {fileID: 6410908903124147395}
 --- !u!1 &7786796718617416306
 GameObject:
   m_ObjectHideFlags: 0

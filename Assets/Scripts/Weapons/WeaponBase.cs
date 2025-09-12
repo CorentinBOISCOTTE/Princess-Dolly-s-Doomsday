@@ -40,7 +40,7 @@ public abstract class WeaponBase : MonoBehaviour
 
     public bool canReloadAnimation = false;
     
-    private LayerMask m_hitLayers;
+    protected LayerMask m_hitLayers;
     private string[] m_layerNames = new string[3];
     
     protected WeaponBase() { }
@@ -179,7 +179,7 @@ public abstract class WeaponBase : MonoBehaviour
     }
 
 
-    private IEnumerator ReloadProcess()
+    protected IEnumerator ReloadProcess()
     {
         IsReloading = true;
         CanReload = false;
