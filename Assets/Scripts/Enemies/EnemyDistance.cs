@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using FMOD.Studio;
 using UnityEngine;
 
 public class EnemyDistance : EnemyBase
@@ -14,7 +15,9 @@ public class EnemyDistance : EnemyBase
     [SerializeField] private TriggerDispatcher m_shootingBox;
     [SerializeField] private TriggerDispatcher m_detectionBox;
     [SerializeField] private TriggerDispatcher m_looseDetectionBox;
-
+    
+    private EventInstance m_enemyAttackSound;
+    
     private float m_currentHitTimer = 0f;
     private float m_maxRange = 0;
     protected override void Start()
@@ -35,6 +38,8 @@ public class EnemyDistance : EnemyBase
 
         m_detectionBox.OnEnter += OnDetectionBoxEnter;
         m_looseDetectionBox.OnExit += OnLooseDetectionExit;
+        
+        m_enemyAttackSound = AudioManager.instance.CreateEventInstance(FMODEvents.instance.enemyAttack);
     }
     
     protected void OnDestroy()
@@ -87,6 +92,9 @@ public class EnemyDistance : EnemyBase
                 m_currentHitTimer = 0f;
             }
         }
+
+        UpdateAnimation();
+        UpdateSound();
     }
 
     // true : Hit the player | false : Miss the player
@@ -110,7 +118,6 @@ public class EnemyDistance : EnemyBase
             }
             else
             {
-                RaycastHit hit;
                 Ray ray = new Ray(transform.position, (m_player.transform.position - transform.position).normalized);
                 Debug.DrawRay(ray.origin, ray.direction * (m_player.transform.position - transform.position).magnitude, Color.red, 1.0f);
                 
@@ -180,9 +187,52 @@ public class EnemyDistance : EnemyBase
 
     private void OnFledBoxExit(Collider other)
     {
+        if (other.CompareTag(m_playerDetectionTag))
         {
             m_state = State.Hitting;
         }
     }
+    
+    private void UpdateSound()
+    {
+        if (m_state == State.Hitting)
+        {
+
+            PLAYBACK_STATE playbackState;
+            m_enemyAttackSound.getPlaybackState(out playbackState);
+
+            if (playbackState.Equals(PLAYBACK_STATE.STOPPED))
+            {
+                m_enemyAttackSound.start();
+            }
+        }
+        else
+        {
+            m_enemyAttackSound.stop(STOP_MODE.ALLOWFADEOUT);
+        }
+    }
+    private void UpdateAnimation()
+    {
+        m_animator.SetBool(m_runningParameter, false);
+        m_animator.SetBool(m_hittingParameter, false);
+        m_animator.SetBool(m_fleeingParameter, false);
+
+        switch (m_state)
+        {
+            case State.Running:
+                m_animator.SetBool(m_runningParameter, true);
+                break;
+            case State.Hitting:
+                m_animator.SetBool(m_hittingParameter, true);
+                break;
+            case State.Fled:
+                m_animator.SetBool(m_fleeingParameter, true);
+                break;
+            case State.Idle:
+            default:
+                break;
+        }
+    }
+    
     
 }

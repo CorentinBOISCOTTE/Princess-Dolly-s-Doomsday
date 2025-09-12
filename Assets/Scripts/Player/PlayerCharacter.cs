@@ -88,13 +88,13 @@ public class PlayerCharacter : MonoBehaviour
         if (!weaponComponent)
             return;
         
-        foreach (var w in m_availableWeapons)
+        foreach (WeaponBase w in m_availableWeapons)
         {
-            if (w.GetType() == weaponComponent.GetType())
-            {
-                Debug.Log("Already have weapon");
-                return;
-            }
+            if (w.GetType() != weaponComponent.GetType())
+                continue;
+            
+            Debug.Log("Already have weapon");
+            return;
         }
 
         GameObject weaponChild = Instantiate(weapon, transform);
