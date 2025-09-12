@@ -24,7 +24,11 @@ public class ScenesManager : MonoBehaviour
         SwitchScene(scene);
         PlaySceneMusic();
 
-        GameManager.Instance.State = scene.buildIndex == 0 ? Gamestate.Menus : Gamestate.Playing;
+        if (scene.buildIndex == 1)
+            GameManager.Instance.State = Gamestate.Menus;
+        else if (scene.buildIndex == 2)
+            GameManager.Instance.State = Gamestate.Playing;
+        
         GameManager.Instance.SwitchTimescale();
     }
 
@@ -49,10 +53,12 @@ public class ScenesManager : MonoBehaviour
         switch (scene.buildIndex)
         {
             case 0:
+            
+            case 1:
                 GameManager.Instance.Scene = Gamescene.Mainmenu;
                 break;
 
-            case 1:
+            case 2:
                 GameManager.Instance.Scene = Gamescene.Level1;
                 break;
         }
