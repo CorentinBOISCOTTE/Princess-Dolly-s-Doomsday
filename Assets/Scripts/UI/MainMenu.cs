@@ -22,7 +22,7 @@ public class MainMenu : GamePanel
     public override void Enable()
     {
         GameManager.Instance.State = Gamestate.Menus;
-        SceneManager.LoadSceneAsync((int)Gamescene.Mainmenu);
+        SceneManager.LoadSceneAsync(1);
 
         gameObject.SetActive(true);
         UIManager.Instance.background.SetActive(true);
@@ -39,6 +39,7 @@ public class MainMenu : GamePanel
     public void PlayButton()
     {
         GameManager.Instance.State = Gamestate.Playing;
+        GameManager.Instance.
         AudioManager.instance.PlaySingleTime(FMODEvents.instance.uiClick, transform.position);
         //AudioManager.instance.PlayInList(AudioManager.Instance.soundList[0], "click", false);
         SceneManager.LoadSceneAsync(2);

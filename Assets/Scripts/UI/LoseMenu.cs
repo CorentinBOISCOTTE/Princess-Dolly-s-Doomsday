@@ -42,7 +42,7 @@ public class LoseMenu : GamePanel
         GameManager.Instance.State = Gamestate.Playing;
         AudioManager.instance.PlaySingleTime(FMODEvents.instance.uiClick, transform.position);
 
-        SceneManager.LoadSceneAsync(SceneManager.GetActiveScene().buildIndex);
+        SceneManager.LoadSceneAsync(2);
     }
 
     public void MainMenuButton()
