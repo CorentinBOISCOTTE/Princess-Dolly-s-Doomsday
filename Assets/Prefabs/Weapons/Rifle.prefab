@@ -44,13 +44,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef3b8fc47311a5848b58ea0cd4e2b5ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fireRate: 0.1
-  maxReloadTime: 3
-  defaultDamage: 100
-  damageMultiplier: 2
+  fireRate: 0.25
+  maxReloadTime: 1.2
+  defaultDamage: 15
+  damageMultiplier: 2.2
   maxWeaponRange: 500
   magazineSize: 30
   maxAmmoCount: 130
   defaultAmmoCount: 100
-  lineRendererPrefab: {fileID: 146466144291684433, guid: 8dd96de04824f5b4f8919f4fac682c86,
-    type: 3}
+  lineRendererPrefab: {fileID: 0}
