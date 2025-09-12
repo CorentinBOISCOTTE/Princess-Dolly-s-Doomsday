@@ -284,7 +284,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2214205611072637936
 Transform:
   m_ObjectHideFlags: 0
@@ -363,9 +363,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_agent: {fileID: 7601961009382969445}
-  m_health: 40
-  m_damage: 1
-  m_speed: 2
+  m_health: 30
+  m_damage: 15
+  m_speed: 3
   m_player: {fileID: 0}
   m_animator: {fileID: 6085461853530356756}
   m_hitTimer: 2.5
