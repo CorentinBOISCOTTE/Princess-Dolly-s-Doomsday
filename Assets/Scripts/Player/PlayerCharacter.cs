@@ -35,6 +35,7 @@ public class PlayerCharacter : MonoBehaviour
     public void TakeDamage(int damage)
     {
         m_life -= damage;
+        AudioManager.instance.PlaySingleTime(FMODEvents.instance.playerHit, transform.position);
 
         if (m_life <= 0)
             Die();

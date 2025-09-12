@@ -22,6 +22,7 @@ public class FMODEvents : MonoBehaviour
     [field: SerializeField] public EventReference playerFootsteps { get; private set; }
     [field: SerializeField] public EventReference playerJump { get; private set; }
     [field: SerializeField] public EventReference playerLand { get; private set; }
+    [field: SerializeField] public EventReference playerHit { get; private set; }
     [field: SerializeField] public EventReference shotgunShoot { get; private set; }
     [field: SerializeField] public EventReference shotgunReload { get; private set; }
     [field: SerializeField] public EventReference rocketReload { get; private set; }
