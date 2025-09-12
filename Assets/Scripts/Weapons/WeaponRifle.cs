@@ -53,27 +53,9 @@ public class WeaponRifle : WeaponBase
         
         Ray ray = Cam.ScreenPointToRay(Input.mousePosition);
         Vector3 startPoint = ray.origin;
-        Vector3 endPoint = startPoint + ray.direction * maxWeaponRange;
         
         if (Physics.Raycast(ray, out RaycastHit hit, maxWeaponRange, m_hitLayers))
-        {
-            endPoint = hit.point;
             HandleHit(hit, defaultDamage);
-        }
-        
-        GameObject lineRdr = Instantiate(lineRendererPrefab);
-        LineRenderer line = lineRdr.GetComponent<LineRenderer>();
-
-        if (lineRdr)
-        {
-            line.positionCount = 2;
-            line.SetPosition(0, startPoint);
-            line.SetPosition(1, endPoint);
-            line.startWidth = 0.1f;
-            line.endWidth = 0.1f;
-        }
-        
-        Destroy(lineRdr, 0.2f);
         
         --CurrentAmmoCountInMagazine;
         CanShoot = true;
