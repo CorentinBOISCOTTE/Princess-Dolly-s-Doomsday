@@ -1,54 +1,64 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Video;
+using FMODUnity;
 
-public class IntroPlayer : MonoBehaviour
+public class IntroPlayer_FMOD : MonoBehaviour
 {
+    private FMOD.Studio.EventInstance audioInstance;
+    [field: SerializeField] public EventReference IntroSound { get; private set; }
+
     void Start()
     {
-        // Will attach a VideoPlayer to the main camera.
         GameObject camera = GameObject.Find("Main Camera");
+        var videoPlayer = camera.AddComponent<VideoPlayer>();
+        
+        videoPlayer.url = "Assets/GA_Assets/IntroScene/IntroVideo.mp4";
+        
 
-        // VideoPlayer automatically targets the camera backplane when it is added
-        // to a camera object, no need to change videoPlayer.targetCamera.
-        var videoPlayer = camera.AddComponent<UnityEngine.Video.VideoPlayer>();
+        // Config VideoPlayer : pas d'audio intégré
+        videoPlayer.audioOutputMode = VideoAudioOutputMode.None;
 
-        // Play on awake defaults to true. Set it to false to avoid the url set
-        // below to auto-start playback since we're in Start().
+        // Pas de lecture auto pour pouvoir configurer
         videoPlayer.playOnAwake = false;
-
-        // By default, VideoPlayers added to a camera will use the far plane.
-        // Let's target the near plane instead.
-        videoPlayer.renderMode = UnityEngine.Video.VideoRenderMode.CameraNearPlane;
-
-        // This will cause our Scene to be visible through the video being played.
-        videoPlayer.targetCameraAlpha = 1.0F;
-
-        // Set the video to play. URL supports local absolute or relative paths.
-        // Here, using absolute.
-        videoPlayer.url = "Assets/GA_Assets/DollyDoomsdayIntroCutscene.mp4";
-
-        // Skip the first 100 frames.
-        videoPlayer.frame = 0;
-
-        // Restart from beginning when done.
         videoPlayer.isLooping = false;
+        videoPlayer.frame = 0;
+        videoPlayer.aspectRatio = VideoAspectRatio.Stretch;
+        videoPlayer.renderMode = VideoRenderMode.CameraNearPlane;
+        videoPlayer.targetCameraAlpha = 1.0f;
 
-        // Each time we reach the end, we slow down the playback by a factor of 10.
+        // Quand la vidéo se termine, on change de scène
         videoPlayer.loopPointReached += EndReached;
 
-        videoPlayer.aspectRatio = VideoAspectRatio.Stretch;
-
-        // Start playback. This means the VideoPlayer may have to prepare (reserve
-        // resources, pre-load a few frames, etc.). To better control the delays
-        // associated with this preparation one can use videoPlayer.Prepare() along with
-        // its prepareCompleted event.
+        // Lance directement la lecture vidéo
         videoPlayer.Play();
+
+        // Lance l'audio FMOD en même temps
+        audioInstance = RuntimeManager.CreateInstance(IntroSound);
+        audioInstance.start();
+
+        Debug.Log("Vidéo et audio FMOD démarrés sans préparation explicite.");
     }
 
-    private void EndReached(UnityEngine.Video.VideoPlayer vp)
+    private void EndReached(VideoPlayer vp)
     {
+        // Stoppe l'Event FMOD proprement
+        if (audioInstance.isValid())
+        {
+            audioInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            audioInstance.release();
+        }
+
+        // Change de scène
         SceneManager.LoadScene(1);
+    }
+
+    void OnDestroy()
+    {
+        if (audioInstance.isValid())
+        {
+            audioInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            audioInstance.release();
+        }
     }
 }
