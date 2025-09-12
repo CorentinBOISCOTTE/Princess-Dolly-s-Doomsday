@@ -11,8 +11,9 @@ public class EnemyBase : MonoBehaviour
     {
         Idle = 0,
         Running = 1,
-        Hitting = 2,
-        Dead = 3
+        Fled = 2,
+        Hitting = 3,
+        Dead = 4
     }
     
     [Header("NavMesh Settings")]
@@ -25,17 +26,21 @@ public class EnemyBase : MonoBehaviour
     
     [Header("Player Settings")]
     [SerializeField] protected PlayerCharacter m_player; // Player
-    [SerializeField] protected string m_playerDetectionTag = "Player";
+     protected const string m_playerDetectionTag = "Player";
+    
+    [SerializeField] protected Animator m_animator;
+    
+    protected const string m_runningParameter = "IsRunning";
+    protected const string m_hittingParameter = "IsHitting";
+    protected const string m_fleeingParameter = "IsFleeing";
     
     [NonSerialized] protected State m_state = State.Idle;
     
     /* Direction :
      - 0 : Front
-     - 1 : Front Left
-     - 2 : Back Right
-     - 3 : Back
-     - 4 : Back Left
-     - 5 : Right
+     - 1 : Right
+     - 2 : Back
+     - 2 : Left
      */
     protected int m_direction = 0;
 
@@ -57,11 +62,21 @@ public class EnemyBase : MonoBehaviour
         }
         
         m_agent.speed = m_speed;
+        
+        if (!m_player)
+        {
+            GameObject playerObj = GameObject.FindWithTag("Player");
+            if (playerObj)
+            {
+                m_player = playerObj.GetComponent<PlayerCharacter>();
+            }
+        }
     }
     
     protected virtual void Update()
     {
         ComputeDirection();
+        ComputeDirection2();
     }
     
     public void ReceiveDamages(int damage)
@@ -69,7 +84,9 @@ public class EnemyBase : MonoBehaviour
         if (m_health - damage <= 0)
         {
             m_state = State.Dead;
+            return;
         }
+        m_health -= damage;
     }
 
     private void ComputeDirection()
@@ -102,6 +119,19 @@ public class EnemyBase : MonoBehaviour
             m_direction = 5;
         }
     }
+
+    private void ComputeDirection2()
+    {
+        Vector3 playerForward = m_player.transform.forward;
+        playerForward.y = 0f;
+        
+        if (playerForward.sqrMagnitude < 0.001f) 
+            return;
+        
+        Quaternion target = Quaternion.LookRotation(-playerForward);
+        transform.rotation = target;
+    }
+    
     public int GetDirection()
     {
         return m_direction;
@@ -115,5 +145,17 @@ public class EnemyBase : MonoBehaviour
     public void SetTarget(PlayerCharacter target)
     {
         m_player = target;
+    }
+    
+    protected void SetAgentMovingState(bool canMove)
+    {
+        if (canMove && m_agent.isStopped)
+        {
+            m_agent.isStopped = false;
+        }
+        else if (!canMove && !m_agent.isStopped)
+        {
+            m_agent.isStopped = true;
+        }
     }
 }
