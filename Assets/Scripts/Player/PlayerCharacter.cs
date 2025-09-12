@@ -12,6 +12,18 @@ public class PlayerCharacter : MonoBehaviour
     [SerializeField] private PlayerController m_playerController;
 
     private int m_life = 0;
+    
+    private GameManager mGameManager;
+
+    private GameManager m_gameManager
+    {
+        get
+        {
+            if (!mGameManager)
+                mGameManager = GameManager.Instance;
+            return mGameManager;
+        }
+    }
 
     public WeaponBase GetEquippedWeapon => EquippedWeapon;
 
@@ -117,9 +129,13 @@ public class PlayerCharacter : MonoBehaviour
         }
     }
 
+    // ReSharper disable Unity.PerformanceAnalysis
     private void Die()
     {
         Debug.Log("Player Dead");
+        m_gameManager.HandlePlayerDeath();
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         gameObject.SetActive(false);
     }
 }
