@@ -38,8 +38,19 @@ public class Zone : MonoBehaviour
     {
         if (!m_gameManager.IsPlaying && !m_hasWaveStarted && !m_allEnemiesDead)
             return;
+
+        for (int i = m_aliveEnemies.Count - 1; i >= 0; i--)
+        {
+            EnemyBase e = m_aliveEnemies[i];
         
-        m_aliveEnemies.RemoveAll(e => !e || e.GetState() == EnemyBase.State.Dead);
+            if (!e || e.GetState() == EnemyBase.State.Dead)
+            {
+                if (e) 
+                    Destroy(e.gameObject);
+
+                m_aliveEnemies.RemoveAt(i);
+            }
+        }
 
         if (m_aliveEnemies.Count <= 0 && m_hasFinishedSpawning)
         {
