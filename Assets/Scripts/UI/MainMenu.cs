@@ -39,7 +39,7 @@ public class MainMenu : GamePanel
     public void PlayButton()
     {
         GameManager.Instance.State = Gamestate.Playing;
-
+        AudioManager.instance.PlaySingleTime(FMODEvents.instance.uiClick, transform.position);
         //AudioManager.instance.PlayInList(AudioManager.Instance.soundList[0], "click", false);
         SceneManager.LoadSceneAsync((int)Gamescene.Level1);
         Debug.Log("Click");
@@ -64,6 +64,7 @@ public class MainMenu : GamePanel
     public void QuitButton()
     {
         //AudioManager.Instance.PlayInList(AudioManager.Instance.soundList[0], "click", false);
+        AudioManager.instance.PlaySingleTime(FMODEvents.instance.uiClick, transform.position);
         Application.Quit();
     }
     #endregion

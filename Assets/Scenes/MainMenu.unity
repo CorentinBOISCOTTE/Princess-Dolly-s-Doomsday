@@ -1849,6 +1849,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
+      propertyPath: <uiClick>k__BackingField.Path
+      value: event:/UI/UI_Clic
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
       propertyPath: <meleeHit>k__BackingField.Path
       value: event:/SD/WEAPONS/Wand_Hit
       objectReference: {fileID: 0}
@@ -1911,6 +1916,26 @@ PrefabInstance:
         type: 3}
       propertyPath: <shotgunReload>k__BackingField.Path
       value: event:/SD/WEAPONS/Shotgun_Reload
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <uiClick>k__BackingField.Guid.Data1
+      value: 1144468782
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <uiClick>k__BackingField.Guid.Data2
+      value: 1275714308
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <uiClick>k__BackingField.Guid.Data3
+      value: -171620943
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <uiClick>k__BackingField.Guid.Data4
+      value: -661173438
       objectReference: {fileID: 0}
     - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}

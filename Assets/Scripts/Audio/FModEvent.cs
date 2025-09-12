@@ -16,7 +16,8 @@ public class FMODEvents : MonoBehaviour
     [field: SerializeField] public EventReference ambMenu { get; private set; }
     [field: SerializeField] public EventReference ambGame { get; private set; }
     
-    
+    [field: Header("UI")]
+    [field: SerializeField] public EventReference uiClick { get; private set; }
 
     [field: Header("Player SFX")]
     [field: SerializeField] public EventReference playerFootsteps { get; private set; }

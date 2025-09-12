@@ -33,13 +33,14 @@ public class PauseMenu : GamePanel
     public void ResumeButton()
     {
         UIManager.Instance.SwitchPanel(UIState.HUD);
-
+        AudioManager.instance.PlaySingleTime(FMODEvents.instance.uiClick, transform.position);
         GameManager.Instance.State = Gamestate.Playing;
         GameManager.Instance.SwitchTimescale();
     }
 
     public void MainMenuButton()
     {
+        AudioManager.instance.PlaySingleTime(FMODEvents.instance.uiClick, transform.position);
         UIManager.Instance.SwitchPanel(UIState.MainMenu);
         GameManager.Instance.State = Gamestate.Menus;
     }
