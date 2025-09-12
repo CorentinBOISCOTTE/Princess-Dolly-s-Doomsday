@@ -238,6 +238,7 @@ GameObject:
   - component: {fileID: 37380708}
   - component: {fileID: 37380707}
   - component: {fileID: 37380706}
+  - component: {fileID: 37380709}
   m_Layer: 0
   m_Name: Zone1
   m_TagString: Untagged
@@ -295,6 +296,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &37380709
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 37380705}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e46727449259405499d8bacb82d7184b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &42623915
 GameObject:
   m_ObjectHideFlags: 0
@@ -2087,6 +2100,69 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 413707248}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &428222291
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 428222293}
+  - component: {fileID: 428222292}
+  m_Layer: 0
+  m_Name: NavMesh Surface
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &428222292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 428222291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_AgentTypeID: 0
+  m_CollectObjects: 0
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_UseGeometry: 0
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.16666667
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: 195a6a50b26dd2d4897da3f5eb072b8c, type: 2}
+  m_BuildHeightMesh: 0
+--- !u!4 &428222293
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 428222291}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 21.067, y: 61.498, z: 113.50842}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &437370695
 GameObject:
   m_ObjectHideFlags: 0
@@ -3587,22 +3663,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_surface: {fileID: 0}
-  m_player: {fileID: 0}
-  m_enemySmallFighterPrefab: {fileID: 0}
-  m_enemyFighterPrefab: {fileID: 0}
-  m_enemyBigFighterPrefab: {fileID: 0}
-  m_enemyDistancePrefab: {fileID: 0}
-  m_enemyBuffDistancePrefab: {fileID: 0}
-  m_zone1TriggerDispatcher: {fileID: 0}
-  m_zone2TriggerDispatcher: {fileID: 0}
-  m_zone3TriggerDispatcher: {fileID: 0}
-  m_nonSpawnableZoneTriggerDispatcher: {fileID: 0}
+  m_player: {fileID: 1094976418}
+  m_enemySmallFighterPrefab: {fileID: 1321891462982881990, guid: d8344f62044be3141bff643bf1f5a09b,
+    type: 3}
+  m_enemyFighterPrefab: {fileID: 1499786037362994917, guid: 45fafdc6fd57b9b4099607a873aa08fe,
+    type: 3}
+  m_enemyBigFighterPrefab: {fileID: 8570283899928681191, guid: fee0593428cc7ea4b9b5d36ef3be24f9,
+    type: 3}
+  m_enemyDistancePrefab: {fileID: 7719670921573659960, guid: 6e5beaf01b60a654480c166bdba976ae,
+    type: 3}
+  m_enemyBuffDistancePrefab: {fileID: 8911293321599289055, guid: 48dd5113bbab0264d89babd48ea4cddf,
+    type: 3}
+  m_zone1TriggerDispatcher: {fileID: 37380709}
+  m_zone2TriggerDispatcher: {fileID: 1188609806}
+  m_zone3TriggerDispatcher: {fileID: 2071741064}
+  m_nonSpawnableZoneTriggerDispatcher: {fileID: 37380709}
   m_enemiesPerZone: 10
   m_timeBetweenWaves: 2.5
   m_zone1: {fileID: 37380706}
   m_zone2: {fileID: 1188609803}
   m_zone3: {fileID: 2071741061}
-  m_nonSpawnableZone: {fileID: 0}
+  m_nonSpawnableZone: {fileID: 37380706}
   m_waveIntensityOrder: 01000000010000000000000001000000000000000200000000000000
 --- !u!4 &720714108
 Transform:
@@ -5275,7 +5356,7 @@ PrefabInstance:
     - target: {fileID: 360326216880068315, guid: d58f4daa8a6d85e419fb809add204f27,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.18
+      value: 4.58
       objectReference: {fileID: 0}
     - target: {fileID: 360326216880068315, guid: d58f4daa8a6d85e419fb809add204f27,
         type: 3}
@@ -5423,6 +5504,18 @@ PrefabInstance:
       addedObject: {fileID: 1971259868}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d58f4daa8a6d85e419fb809add204f27, type: 3}
+--- !u!114 &1094976418 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6410908903124147395, guid: d58f4daa8a6d85e419fb809add204f27,
+    type: 3}
+  m_PrefabInstance: {fileID: 1094976417}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d2a6fb6f25e8344c84c32d0869305ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1115133876
 GameObject:
   m_ObjectHideFlags: 0
@@ -6074,6 +6167,7 @@ GameObject:
   - component: {fileID: 1188609805}
   - component: {fileID: 1188609804}
   - component: {fileID: 1188609803}
+  - component: {fileID: 1188609806}
   m_Layer: 0
   m_Name: Zone2
   m_TagString: Untagged
@@ -6131,6 +6225,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1188609806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1188609802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e46727449259405499d8bacb82d7184b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1199932147
 GameObject:
   m_ObjectHideFlags: 0
@@ -10751,6 +10857,7 @@ GameObject:
   - component: {fileID: 2071741063}
   - component: {fileID: 2071741062}
   - component: {fileID: 2071741061}
+  - component: {fileID: 2071741064}
   m_Layer: 0
   m_Name: Zone3
   m_TagString: Untagged
@@ -10808,6 +10915,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2071741064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2071741060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e46727449259405499d8bacb82d7184b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2086164103
 GameObject:
   m_ObjectHideFlags: 0
@@ -11468,3 +11587,4 @@ SceneRoots:
   - {fileID: 37380708}
   - {fileID: 1188609805}
   - {fileID: 2071741063}
+  - {fileID: 428222293}
