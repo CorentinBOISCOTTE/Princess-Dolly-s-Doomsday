@@ -95,18 +95,84 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: ui boutons Hoever_0
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 1517
+        width: 1380
+        height: 502
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f40e49bd18c4f5d4c83ec25e230f816c
+      internalID: 767799980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui boutons Hoever_1
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 940
+        width: 1818
+        height: 550
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73ed02bcdc7de6f44b7b9597be4c151e
+      internalID: 80014809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui boutons Hoever_2
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 317
+        width: 1336
+        height: 550
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1ccb61e61c771f4aa42534d7e5f5d17
+      internalID: -869933739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 53a6f41777a5c7845a18f99e3bf1e1af
     internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      ui boutons Hoever_0: 767799980
+      ui boutons Hoever_1: 80014809
+      ui boutons Hoever_2: -869933739
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
