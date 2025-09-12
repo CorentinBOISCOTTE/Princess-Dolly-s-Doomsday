@@ -65,7 +65,6 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         m_player = GetComponent<PlayerCharacter>();
-        m_animator = FindObjectOfType<Animator>();
     }
 
 
@@ -77,6 +76,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        Debug.Log(m_animator.GetInteger("Weapon").ToString());
         if (m_gameManager.State == Gamestate.Menus)
             return;
 

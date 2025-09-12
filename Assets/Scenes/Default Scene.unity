@@ -1394,7 +1394,7 @@ PrefabInstance:
         type: 3}
       propertyPath: m_animator
       value: 
-      objectReference: {fileID: 1259241534}
+      objectReference: {fileID: 123514286}
     - target: {fileID: 6410908903124147395, guid: d58f4daa8a6d85e419fb809add204f27,
         type: 3}
       propertyPath: m_weaponAction1
@@ -1433,12 +1433,6 @@ PrefabInstance:
 --- !u!4 &1259241533 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 360326216880068315, guid: d58f4daa8a6d85e419fb809add204f27,
-    type: 3}
-  m_PrefabInstance: {fileID: 1259241532}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &1259241534 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 6589252034078513669, guid: d58f4daa8a6d85e419fb809add204f27,
     type: 3}
   m_PrefabInstance: {fileID: 1259241532}
   m_PrefabAsset: {fileID: 0}
