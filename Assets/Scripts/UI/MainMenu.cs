@@ -39,33 +39,19 @@ public class MainMenu : GamePanel
     public void PlayButton()
     {
         GameManager.Instance.State = Gamestate.Playing;
-        GameManager.Instance.
+        GameManager.Instance.IsPlaying = true;
         AudioManager.instance.PlaySingleTime(FMODEvents.instance.uiClick, transform.position);
-        //AudioManager.instance.PlayInList(AudioManager.Instance.soundList[0], "click", false);
+        
         SceneManager.LoadSceneAsync(2);
         GameManager.Instance.IsPlaying = true;
         Debug.Log("Click");
         
         UIManager.Instance.SwitchPanel(UIState.HUD);
     }
-
-    /*public void SettingsButton()
-    {
-        UIManager.Instance.SwitchPanel(UIState.SETTINGS);
-        AudioManager.Instance.PlayInList(AudioManager.Instance.soundList[0], "click", false);
-        AudioManager.Instance.PlayInList(AudioManager.Instance.soundList[0], "ui_bookpage_01", false);
-    }
-
-    public void ControlsButton()
-    {
-        UIManager.Instance.SwitchPanel(UIState.CONTROLS);
-        AudioManager.Instance.PlayInList(AudioManager.Instance.soundList[0], "click", false);
-        AudioManager.Instance.PlayInList(AudioManager.Instance.soundList[0], "ui_bookpage_01", false);
-    }*/
+    
 
     public void QuitButton()
     {
-        //AudioManager.Instance.PlayInList(AudioManager.Instance.soundList[0], "click", false);
         AudioManager.instance.PlaySingleTime(FMODEvents.instance.uiClick, transform.position);
         Application.Quit();
     }
