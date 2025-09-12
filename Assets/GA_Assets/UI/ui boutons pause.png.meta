@@ -95,18 +95,84 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: ui boutons pause_0
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 709
+        width: 926
+        height: 255
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42541e0d07517af428896b123c4c2cc6
+      internalID: -954901987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui boutons pause_1
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 460
+        width: 1424
+        height: 246
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a70564b7ea141ec4390705c3bbfd90fe
+      internalID: -1953611192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui boutons pause_2
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 167
+        width: 840
+        height: 272
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0aaa4c200ca2b3241984558a3463c056
+      internalID: -728618242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 88020dc8772746441887661f08dcebd1
     internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      ui boutons pause_0: -954901987
+      ui boutons pause_1: -1953611192
+      ui boutons pause_2: -728618242
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
