@@ -5,9 +5,6 @@ public class CameraHolder : MonoBehaviour
     [Header("Player Following Settings")]
     [SerializeField] private Transform player;
     [SerializeField] private Vector3 offset;
-    [SerializeField] private float smoothTime = 0.1f;
-    
-    private Vector3 m_velocity = Vector3.zero;
     
     [Header("Idle Bobbing Settings")]
     [SerializeField] private float m_idleAmplitude = 0.075f;
@@ -39,7 +36,6 @@ public class CameraHolder : MonoBehaviour
             return;
         
         Vector3 targetPosition = player.position + offset;
-        //transform.position = Vector3.SmoothDamp(transform.position, targetPosition, ref m_velocity, smoothTime);
 
         float speed = m_characterController ? m_characterController.velocity.magnitude : 0.0f;
         float targetWeight = speed > m_bobbingThreshold ? 1f : 0f;

@@ -25,7 +25,7 @@ public class Zone : MonoBehaviour
         get
         {
             if (!mGameManager)
-                mGameManager = GameManager.Get;
+                mGameManager = GameManager.Instance;
             return mGameManager;
         }
     }
@@ -36,7 +36,7 @@ public class Zone : MonoBehaviour
 
     void Update()
     {
-        if (!m_gameManager.isPlaying && !m_hasWaveStarted && !m_allEnemiesDead)
+        if (!m_gameManager.IsPlaying && !m_hasWaveStarted && !m_allEnemiesDead)
             return;
         
         m_aliveEnemies.RemoveAll(e => !e || e.GetState() == EnemyBase.State.Dead);
@@ -50,7 +50,7 @@ public class Zone : MonoBehaviour
 
     public void SpawnWave(Dictionary<GameObject, int> enemies, int count)
     {
-        if (!m_gameManager.isPlaying && !m_hasWaveStarted && !m_allEnemiesDead)
+        if (!m_gameManager.IsPlaying && !m_hasWaveStarted && !m_allEnemiesDead)
             return;
         
         m_enemies = enemies;

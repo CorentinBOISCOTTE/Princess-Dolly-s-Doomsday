@@ -26,7 +26,13 @@ public class EnemyBase : MonoBehaviour
     
     [Header("Player Settings")]
     [SerializeField] protected PlayerCharacter m_player; // Player
-    [SerializeField] protected const string m_playerDetectionTag = "Player";
+     protected const string m_playerDetectionTag = "Player";
+    
+    [SerializeField] protected Animator m_animator;
+    
+    protected const string m_runningParameter = "IsRunning";
+    protected const string m_hittingParameter = "IsHitting";
+    protected const string m_fleeingParameter = "IsFleeing";
     
     [NonSerialized] protected State m_state = State.Idle;
     
@@ -70,6 +76,7 @@ public class EnemyBase : MonoBehaviour
     protected virtual void Update()
     {
         ComputeDirection();
+        ComputeDirection2();
     }
     
     public void ReceiveDamages(int damage)
@@ -112,7 +119,18 @@ public class EnemyBase : MonoBehaviour
             m_direction = 5;
         }
     }
-    
+
+    private void ComputeDirection2()
+    {
+        Vector3 playerForward = m_player.transform.forward;
+        playerForward.y = 0f;
+        
+        if (playerForward.sqrMagnitude < 0.001f) 
+            return;
+        
+        Quaternion target = Quaternion.LookRotation(-playerForward);
+        transform.rotation = target;
+    }
     
     public int GetDirection()
     {

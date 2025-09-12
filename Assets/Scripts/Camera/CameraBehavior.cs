@@ -25,7 +25,7 @@ public class CameraBehavior : MonoBehaviour
         get
         {
             if (!mGameManager)
-                mGameManager = GameManager.Get;
+                mGameManager = GameManager.Instance;
             return mGameManager;
         }
     }
@@ -41,7 +41,7 @@ public class CameraBehavior : MonoBehaviour
 
     private void Update()
     {
-        if (!m_gameManager.isPlaying)
+        if (!m_gameManager.IsPlaying)
             return;
         
         SmoothTimer();

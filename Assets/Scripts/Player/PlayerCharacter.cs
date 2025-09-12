@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,6 +7,9 @@ public class PlayerCharacter : MonoBehaviour
     [SerializeField] private int m_maxLife = 100;
     [SerializeField] private List<WeaponBase> m_availableWeapons = new(4);
     [SerializeField] private WeaponBase EquippedWeapon;
+    [SerializeField] private BoxCollider m_meleeDetectionBox;
+    [SerializeField] private int m_meleeDamage = 10;
+    [SerializeField] private PlayerController m_playerController;
 
     private int m_life = 0;
 
@@ -29,8 +33,54 @@ public class PlayerCharacter : MonoBehaviour
         
     }
 
+    public void Melee()
+    {
+        StartCoroutine(MeleeRoutine());
+        AudioManager.instance.PlaySingleTime(FMODEvents.instance.meleeSlash, transform.position);
+        HashSet<GameObject> processed = new HashSet<GameObject>();
+        Bounds bounds = m_meleeDetectionBox.bounds;
+        Vector3 center = bounds.center;
+        Vector3 halfExtents = bounds.extents;
+
+        Collider[] colliders = Physics.OverlapBox(center, halfExtents);
+
+        foreach (Collider collider in colliders)
+        {
+            GameObject root = collider.transform.root.gameObject;
+
+            if (!processed.Add(root))
+                return;
+            
+            else if (root.CompareTag("Enemy"))
+            {
+                root.GetComponent<EnemyBase>().ReceiveDamages(m_meleeDamage);
+                AudioManager.instance.PlaySingleTime(FMODEvents.instance.meleeHit, transform.position);
+                Debug.Log("Found object: " + root.name);
+            }
+        }
+    }
+
+    private IEnumerator MeleeRoutine()
+    {
+        WeaponBase equippedWeapon = EquippedWeapon;
+        EquippedWeapon = null;
+        m_playerController.GetAnimator.SetInteger("Weapon", 4);
+        yield return new WaitForSeconds(0.517f);
+        if (!equippedWeapon)
+        {
+            m_playerController.GetAnimator.SetInteger("Weapon", 5);
+        }
+        else
+        {
+            EquippedWeapon = equippedWeapon;
+            m_playerController.EquipWeaponAnimation();
+        }
+    }
+
     public void SwitchWeapon(int weapon)
     {
+        if (weapon > m_availableWeapons.Count)
+            return;
         EquippedWeapon = m_availableWeapons[weapon - 1];
     }
 
@@ -40,19 +90,31 @@ public class PlayerCharacter : MonoBehaviour
         if (!weaponComponent)
             return;
         
-        foreach (var w in m_availableWeapons)
+        foreach (WeaponBase w in m_availableWeapons)
         {
-            if (w.GetType() == weaponComponent.GetType())
-            {
-                Debug.Log("Already have weapon");
-                return;
-            }
+            if (w.GetType() != weaponComponent.GetType())
+                continue;
+            
+            Debug.Log("Already have weapon");
+            return;
         }
 
         GameObject weaponChild = Instantiate(weapon, transform);
         WeaponBase weaponChildComponent = weaponChild.GetComponent<WeaponBase>();
         m_availableWeapons.Add(weaponChildComponent);
-        EquippedWeapon = weaponChildComponent;
+        
+        if (!EquippedWeapon)
+        {
+            EquippedWeapon = weaponChildComponent;
+            m_playerController.EquipWeaponAnimation();
+            return;
+        }
+        
+        if (!m_playerController.GetIsShooting && !EquippedWeapon.GetIsReloading)
+        {
+            EquippedWeapon = weaponChildComponent;
+            m_playerController.EquipWeaponAnimation();
+        }
     }
 
     private void Die()
