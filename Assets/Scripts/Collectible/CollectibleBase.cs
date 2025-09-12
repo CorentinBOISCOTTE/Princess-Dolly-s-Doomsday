@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class CollectibleBase : MonoBehaviour
 {
+    
     protected virtual void OnTriggerEnter(Collider collider)
     {
         GameObject colliderGameObject = collider.gameObject;

@@ -52,10 +52,26 @@ public abstract class WeaponBase : MonoBehaviour
         protected set => m_currentTotalAmmoCount = Mathf.Clamp(value, 0, maxAmmoCount);
     }
 
+    public void SetCurrentTotalAmmoCount(int newCount)
+    {
+        CurrentTotalAmmoCount += newCount;
+    }
+    
+    public int TotalAmmoCount
+    {
+        get => maxAmmoCount;
+    }
+
+
     public int CurrentAmmoCountInMagazine
     {
         get => m_currentAmmoCountInMagazine;
         protected set => m_currentAmmoCountInMagazine = Mathf.Clamp(value, 0, magazineSize);
+    }
+    
+    public int CurrentMagazineSize
+    {
+        get => magazineSize;
     }
 
     public bool GetCanReload => CanReload;

@@ -11,6 +11,10 @@ public class GamePanel : MonoBehaviour
     #endregion
 
     #region Unity Callbacks
+
+    public virtual void Update()
+    {
+    }
     #endregion
 
     #region Custom Methods

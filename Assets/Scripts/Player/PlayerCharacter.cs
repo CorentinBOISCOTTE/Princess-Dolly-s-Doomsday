@@ -26,7 +26,11 @@ public class PlayerCharacter : MonoBehaviour
     }
 
     public WeaponBase GetEquippedWeapon => EquippedWeapon;
-
+    
+    public int CurrentHealth
+    {
+        get => m_life;
+    }
 
     private void Start()
     {
@@ -128,6 +132,20 @@ public class PlayerCharacter : MonoBehaviour
             EquippedWeapon = weaponChildComponent;
             m_playerController.EquipWeaponAnimation();
         }
+    }
+    
+    public void AddHealth(int life)
+    {
+        m_life += life;
+        if (m_life >= m_maxLife)
+            m_life = m_maxLife;
+    }
+    
+    public void AddAmmunitions(int pourcentageAmmuntion)
+    {
+        if (!GetEquippedWeapon)
+            return;
+        GetEquippedWeapon.SetCurrentTotalAmmoCount((GetEquippedWeapon.TotalAmmoCount * pourcentageAmmuntion) / 100);
     }
 
     // ReSharper disable Unity.PerformanceAnalysis
