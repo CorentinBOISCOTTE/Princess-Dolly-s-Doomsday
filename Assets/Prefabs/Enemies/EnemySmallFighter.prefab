@@ -64,7 +64,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 10
+  m_Radius: 85.3
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1321891462982881990
 GameObject:
@@ -309,7 +309,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 5
+  m_Radius: 59
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8551753314680872859
 GameObject:
