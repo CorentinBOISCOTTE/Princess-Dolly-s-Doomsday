@@ -173,6 +173,8 @@ public class AiManager : MonoBehaviour
                 {m_enemyBuffDistancePrefab, 25}
             }
         };
+        m_currentPlayerZone = m_zone1;
+        m_canLaunchNewWave = false;
     }
 
     private void OnDestroy()
