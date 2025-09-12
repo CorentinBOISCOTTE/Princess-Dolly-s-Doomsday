@@ -13,7 +13,7 @@ public class IntroPlayer_FMOD : MonoBehaviour
         GameObject camera = GameObject.Find("Main Camera");
         var videoPlayer = camera.AddComponent<VideoPlayer>();
         
-        videoPlayer.url = "Assets/GA_Assets/IntroScene/IntroVideo.mp4";
+        videoPlayer.url = System.IO.Path.Combine(Application.streamingAssetsPath, "IntroVideo.mp4");
         
 
         // Config VideoPlayer : pas d'audio intégré
