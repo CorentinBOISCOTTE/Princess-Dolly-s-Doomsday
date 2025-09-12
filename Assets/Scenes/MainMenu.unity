@@ -1879,13 +1879,33 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
+      propertyPath: <uiClick>k__BackingField.Path
+      value: event:/UI/UI_Clic
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
       propertyPath: <meleeHit>k__BackingField.Path
       value: event:/SD/WEAPONS/Wand_Hit
       objectReference: {fileID: 0}
     - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
+      propertyPath: <playerHit>k__BackingField.Path
+      value: event:/SD/PLAYER/PLAYER_Hit
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
       propertyPath: <meleeSlash>k__BackingField.Path
       value: event:/SD/WEAPONS/Wand_Slash
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <playerJump>k__BackingField.Path
+      value: event:/SD/PLAYER/PLAYER_Jump
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <playerLand>k__BackingField.Path
+      value: event:/SD/PLAYER/PLAYER_Land
       objectReference: {fileID: 0}
     - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
@@ -1929,6 +1949,26 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
+      propertyPath: <uiClick>k__BackingField.Guid.Data1
+      value: 1144468782
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <uiClick>k__BackingField.Guid.Data2
+      value: 1275714308
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <uiClick>k__BackingField.Guid.Data3
+      value: -171620943
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <uiClick>k__BackingField.Guid.Data4
+      value: -661173438
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
       propertyPath: <meleeHit>k__BackingField.Guid.Data1
       value: 390881580
       objectReference: {fileID: 0}
@@ -1954,6 +1994,26 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
+      propertyPath: <playerHit>k__BackingField.Guid.Data1
+      value: 1378609908
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <playerHit>k__BackingField.Guid.Data2
+      value: 1139695958
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <playerHit>k__BackingField.Guid.Data3
+      value: -1013289802
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <playerHit>k__BackingField.Guid.Data4
+      value: 1064045396
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
       propertyPath: <machineGunReload>k__BackingField.Path
       value: event:/SD/WEAPONS/Gatling_Reload
       objectReference: {fileID: 0}
@@ -1976,6 +2036,46 @@ PrefabInstance:
         type: 3}
       propertyPath: <meleeSlash>k__BackingField.Guid.Data4
       value: -325357887
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <playerJump>k__BackingField.Guid.Data1
+      value: -808017790
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <playerJump>k__BackingField.Guid.Data2
+      value: 1221456981
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <playerJump>k__BackingField.Guid.Data3
+      value: 305091735
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <playerJump>k__BackingField.Guid.Data4
+      value: -340200357
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <playerLand>k__BackingField.Guid.Data1
+      value: 68804665
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <playerLand>k__BackingField.Guid.Data2
+      value: 1180546245
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <playerLand>k__BackingField.Guid.Data3
+      value: 925437869
+      objectReference: {fileID: 0}
+    - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: <playerLand>k__BackingField.Guid.Data4
+      value: 797538096
       objectReference: {fileID: 0}
     - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
