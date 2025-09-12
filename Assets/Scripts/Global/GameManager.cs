@@ -29,7 +29,12 @@ public class GameManager : MonoBehaviour
     public float ySensitivity => m_YSensitivity;
     
     private bool m_isPlaying = false;
-    public bool IsPlaying => m_isPlaying;
+
+    public bool IsPlaying
+    {
+        get => m_isPlaying;
+        set => m_isPlaying = value;
+    }
 
     public void Pause()
     {

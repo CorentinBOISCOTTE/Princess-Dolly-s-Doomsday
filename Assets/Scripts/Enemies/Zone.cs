@@ -17,26 +17,11 @@ public class Zone : MonoBehaviour
     
     public bool GetHasFinishedSpawning => m_hasFinishedSpawning;
     public bool GetAllEnemiesDead => m_allEnemiesDead;
-    
-    private GameManager mGameManager;
-
-    private GameManager m_gameManager
-    {
-        get
-        {
-            if (!mGameManager)
-                mGameManager = GameManager.Instance;
-            return mGameManager;
-        }
-    }
-    void Start()
-    {
-        
-    }
 
     void Update()
     {
-        if (!m_gameManager.IsPlaying && !m_hasWaveStarted && !m_allEnemiesDead)
+        
+        if (!GameManager.Instance.IsPlaying || !m_hasWaveStarted || !m_allEnemiesDead)
             return;
 
         for (int i = m_aliveEnemies.Count - 1; i >= 0; i--)
@@ -61,8 +46,8 @@ public class Zone : MonoBehaviour
 
     public void SpawnWave(Dictionary<GameObject, int> enemies, int count)
     {
-        if (!m_gameManager.IsPlaying && !m_hasWaveStarted && !m_allEnemiesDead)
-            return;
+        //if (!GameManager.Instance.IsPlaying && m_hasWaveStarted || !m_allEnemiesDead)
+        //    return;
         
         m_enemies = enemies;
         m_count = count;
@@ -76,39 +61,55 @@ public class Zone : MonoBehaviour
     
     private IEnumerator SpawnRoutine()
     {
-        for (int i = 0; i < m_count; i++)
-        {
-            GameObject prefab = GetRandomEnemyPrefab(m_enemies);
-            if (prefab)
-            {
-                GameObject spawner = m_spawners[Random.Range(0, m_spawners.Count)];
-                GameObject enemyObj = Instantiate(prefab, spawner.transform.position, Quaternion.identity);
+        List<GameObject> spawnList = BuildEnemyList(m_enemies, m_count);
 
-                EnemyBase enemy = enemyObj.GetComponent<EnemyBase>();
-                if (enemy)
-                    m_aliveEnemies.Add(enemy);
-            }
+        foreach (GameObject prefab in spawnList)
+        {
+            GameObject spawner = m_spawners[Random.Range(0, m_spawners.Count)];
+            GameObject enemyObj = Instantiate(prefab, spawner.transform.position, Quaternion.identity);
+
+            EnemyBase enemy = enemyObj.GetComponent<EnemyBase>();
+            if (enemy)
+                m_aliveEnemies.Add(enemy);
 
             yield return new WaitForSeconds(m_timeBetweenSpawns);
         }
 
         m_hasFinishedSpawning = true;
     }
-    
-    private GameObject GetRandomEnemyPrefab(Dictionary<GameObject, int> pool)
+    private List<GameObject> BuildEnemyList(Dictionary<GameObject, int> pool, int totalCount)
     {
-        int totalWeight = 0;
-        foreach (KeyValuePair<GameObject, int> kvp in pool)
-            totalWeight += kvp.Value;
+        List<GameObject> result = new List<GameObject>();
+        
+        int totalWeight = pool.Values.Sum();
+        int currentCount = 0;
 
-        int rand = Random.Range(0, totalWeight);
         foreach (KeyValuePair<GameObject, int> kvp in pool)
         {
-            if (rand < kvp.Value)
-                return kvp.Key;
-            rand -= kvp.Value;
+            int amount = Mathf.RoundToInt((kvp.Value / (float)totalWeight) * totalCount);
+            currentCount += amount;
+
+            for (int i = 0; i < amount; i++)
+                result.Add(kvp.Key);
         }
 
-        return null;
+        while (result.Count < totalCount)
+        {
+            result.Add(pool.Keys.First());
+        }
+        while (result.Count > totalCount)
+        {
+            result.RemoveAt(result.Count - 1);
+        }
+
+        for (int i = 0; i < result.Count; i++)
+        {
+            GameObject temp = result[i];
+            int randIndex = Random.Range(i, result.Count);
+            result[i] = result[randIndex];
+            result[randIndex] = temp;
+        }
+
+        return result;
     }
 }
