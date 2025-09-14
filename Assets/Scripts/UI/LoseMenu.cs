@@ -40,14 +40,14 @@ public class LoseMenu : GamePanel
         UIManager.Instance.SwitchPanel(UIState.HUD);
 
         GameManager.Instance.State = Gamestate.Playing;
-        AudioManager.instance.PlaySingleTime(FMODEvents.instance.uiClick, transform.position);
+        AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.uiClick, transform.position);
 
         SceneManager.LoadSceneAsync(2);
     }
 
     public void MainMenuButton()
     {
-        AudioManager.instance.PlaySingleTime(FMODEvents.instance.uiClick, transform.position);
+        AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.uiClick, transform.position);
         UIManager.Instance.SwitchPanel(UIState.MainMenu);
         GameManager.Instance.State = Gamestate.Menus;
     }

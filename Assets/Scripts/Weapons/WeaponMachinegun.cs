@@ -12,7 +12,7 @@ public class WeaponMachinegun : WeaponBase
     private void Start()
     {
         m_playerController = FindObjectOfType<PlayerController>();
-        m_shootingInstance = AudioManager.instance.CreateEventInstance(FMODEvents.instance.machineGunShoot);
+        m_shootingInstance = AudioManager.Instance.CreateEventInstance(FMODEvents.Instance.machineGunShoot);
     }
     
     private void Update()
@@ -78,7 +78,7 @@ public class WeaponMachinegun : WeaponBase
         }
 
         CurrentReloadCoroutine = StartCoroutine(ReloadProcess());
-        AudioManager.instance.PlaySingleTime(FMODEvents.instance.machineGunReload, transform.position);
+        AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.machineGunReload, transform.position);
     }
     
     private void UpdateSound()

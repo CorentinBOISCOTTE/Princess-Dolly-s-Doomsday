@@ -10,22 +10,24 @@ public class AudioManager : MonoBehaviour
     
     private Bus m_masterBus;
     
-    private List<EventInstance> m_eventInstances = new List<EventInstance>();
-    private List<StudioEventEmitter> m_eventEmitters = new List<StudioEventEmitter>();
+    private List<EventInstance> m_eventInstances = new();
+    private List<StudioEventEmitter> m_eventEmitters = new();
     
     private EventInstance m_ambientEventInstance;
     private EventInstance m_musicEventInstance;
     
-    public static AudioManager instance { get; private set; }
+    public static AudioManager Instance { get; private set; }
 
 
     private void Awake()
     {
-        if (instance)
-            Debug.LogError("There are multiple instances of AudioManager in the scene!");
+        if (Instance && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
         
-        instance = this;
-        
+        Instance = this;
         m_masterBus = RuntimeManager.GetBus("bus:/");
     }
 

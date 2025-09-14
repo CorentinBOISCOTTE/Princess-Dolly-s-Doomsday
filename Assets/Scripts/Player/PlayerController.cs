@@ -72,8 +72,11 @@ public class PlayerController : MonoBehaviour
 
     private void Start()
     {
-        m_playerFootstepsInstance = AudioManager.instance.CreateEventInstance(FMODEvents.instance.playerFootsteps);
+        m_playerFootstepsInstance = AudioManager.Instance.CreateEventInstance(FMODEvents.Instance.playerFootsteps);
         m_previousGroundedState = m_groundedPlayer;
+        
+        Cursor.lockState =  CursorLockMode.Locked;
+        Cursor.visible =  false;
     }
 
 
@@ -111,7 +114,7 @@ public class PlayerController : MonoBehaviour
 
         m_groundedPlayer = Physics.SphereCast(origin, radius, direction, out RaycastHit hit, distance);
         if (m_groundedPlayer && !m_previousGroundedState)
-            AudioManager.instance.PlaySingleTime(FMODEvents.instance.playerLand, transform.position);
+            AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.playerLand, transform.position);
         m_previousGroundedState = m_groundedPlayer;
     }
 
@@ -135,7 +138,7 @@ public class PlayerController : MonoBehaviour
 
         // Jump
         m_playerVelocity.y = Mathf.Sqrt(m_jumpForce * -2.0f * m_gravityValue);
-        AudioManager.instance.PlaySingleTime(FMODEvents.instance.playerJump, transform.position);
+        AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.playerJump, transform.position);
         m_canJump = false;
     }
 

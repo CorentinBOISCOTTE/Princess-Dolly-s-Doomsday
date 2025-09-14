@@ -19,7 +19,7 @@ public class ScenesManager : MonoBehaviour
     #region Custom Methods
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        AudioManager.instance.Cleanup();
+        AudioManager.Instance.Cleanup();
         UIManager.Instance.cam = Camera.main;
         SwitchScene(scene);
         PlaySceneMusic();
@@ -37,13 +37,13 @@ public class ScenesManager : MonoBehaviour
         switch (GameManager.Instance.Scene)
         {
             case Gamescene.Mainmenu:
-                AudioManager.instance.InitAmbient(FMODEvents.instance.ambMenu);
-                AudioManager.instance.InitMusic(FMODEvents.instance.musicMenu);
+                AudioManager.Instance.InitAmbient(FMODEvents.Instance.ambMenu);
+                AudioManager.Instance.InitMusic(FMODEvents.Instance.musicMenu);
                 break;
 
             case Gamescene.Level1:
-                AudioManager.instance.InitAmbient(FMODEvents.instance.ambGame);
-                AudioManager.instance.InitMusic(FMODEvents.instance.musicGame);
+                AudioManager.Instance.InitAmbient(FMODEvents.Instance.ambGame);
+                AudioManager.Instance.InitMusic(FMODEvents.Instance.musicGame);
                 break;
         }
     }

@@ -17,7 +17,7 @@ public class WeaponRifle : WeaponBase
     private void Start()
     {
         m_playerController = FindObjectOfType<PlayerController>();
-        m_shootingInstance = AudioManager.instance.CreateEventInstance(FMODEvents.instance.riffleShoot);
+        m_shootingInstance = AudioManager.Instance.CreateEventInstance(FMODEvents.Instance.riffleShoot);
     }
     
     private void Update()
@@ -80,7 +80,7 @@ public class WeaponRifle : WeaponBase
         }
 
         CurrentReloadCoroutine = StartCoroutine(ReloadProcess());
-        AudioManager.instance.PlaySingleTime(FMODEvents.instance.riffleReload, transform.position);
+        AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.riffleReload, transform.position);
     }
     
     private void UpdateSound()

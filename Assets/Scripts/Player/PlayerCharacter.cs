@@ -39,7 +39,7 @@ public class PlayerCharacter : MonoBehaviour
     public void TakeDamage(int damage)
     {
         m_life -= damage;
-        AudioManager.instance.PlaySingleTime(FMODEvents.instance.playerHit, transform.position);
+        AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.playerHit, transform.position);
 
         if (m_life <= 0)
             Die();
@@ -53,7 +53,7 @@ public class PlayerCharacter : MonoBehaviour
     public void Melee()
     {
         StartCoroutine(MeleeRoutine());
-        AudioManager.instance.PlaySingleTime(FMODEvents.instance.meleeSlash, transform.position);
+        AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.meleeSlash, transform.position);
         HashSet<GameObject> processed = new HashSet<GameObject>();
         Bounds bounds = m_meleeDetectionBox.bounds;
         Vector3 center = bounds.center;
@@ -71,7 +71,7 @@ public class PlayerCharacter : MonoBehaviour
             else if (root.CompareTag("Enemy"))
             {
                 root.GetComponent<EnemyBase>().ReceiveDamages(m_meleeDamage);
-                AudioManager.instance.PlaySingleTime(FMODEvents.instance.meleeHit, transform.position);
+                AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.meleeHit, transform.position);
                 Debug.Log("Found object: " + root.name);
             }
         }

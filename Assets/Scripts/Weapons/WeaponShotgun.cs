@@ -35,7 +35,7 @@ public class WeaponShotgun : WeaponBase
             HandleHit(hit, defaultDamage);
         }
         
-        AudioManager.instance.PlaySingleTime(FMODEvents.instance.shotgunShoot, transform.position);
+        AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.shotgunShoot, transform.position);
         
         GameObject lineRdr = Instantiate(lineRendererPrefab);
         LineRenderer line = lineRdr.GetComponent<LineRenderer>();
@@ -73,7 +73,7 @@ public class WeaponShotgun : WeaponBase
         }
 
         CurrentReloadCoroutine = StartCoroutine(ReloadProcess());
-        AudioManager.instance.PlaySingleTime(FMODEvents.instance.shotgunReload, transform.position);
+        AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.shotgunReload, transform.position);
     }
 
     private IEnumerator ReloadProcess()

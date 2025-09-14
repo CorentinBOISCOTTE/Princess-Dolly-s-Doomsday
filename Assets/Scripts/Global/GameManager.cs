@@ -59,11 +59,11 @@ public class GameManager : MonoBehaviour
     {
         get
         {
-            if (!instance)
-            {
-                Debug.LogError("There is no existing instance of GameManager!");
-                instance = FindObjectOfType<GameManager>();
-            }
+            if (instance)
+                return instance;
+            
+            Debug.LogError("There is no existing instance of GameManager!");
+            instance = FindObjectOfType<GameManager>();
             return instance;
         }
     }
@@ -115,12 +115,6 @@ public class GameManager : MonoBehaviour
         instance = this;
         DontDestroyOnLoad(gameObject);
         Cursor.lockState = CursorLockMode.Confined;
-    }
-
-    private void OnDestroy()
-    {
-        /*if (data != null)
-            data.onPlayerDeath.RemoveListener(HandlePlayerDeath);*/
     }
     #endregion
 

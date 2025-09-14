@@ -39,7 +39,7 @@ public class EnemyDistance : EnemyBase
         m_detectionBox.OnEnter += OnDetectionBoxEnter;
         m_looseDetectionBox.OnExit += OnLooseDetectionExit;
         
-        m_enemyAttackSound = AudioManager.instance.CreateEventInstance(FMODEvents.instance.enemyAttack);
+        m_enemyAttackSound = AudioManager.Instance.CreateEventInstance(FMODEvents.Instance.enemyAttack);
     }
     
     protected void OnDestroy()

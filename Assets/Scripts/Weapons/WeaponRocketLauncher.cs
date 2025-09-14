@@ -19,7 +19,7 @@ public class WeaponRocketLauncher : WeaponBase
         m_lastShootTime = Time.time;
 
         Ray ray = Cam.ScreenPointToRay(Input.mousePosition);
-        AudioManager.instance.PlaySingleTime(FMODEvents.instance.rocketShoot, transform.position);
+        AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.rocketShoot, transform.position);
         
         GameObject rocket = Instantiate(m_rocketPrefab, ray.origin, Quaternion.LookRotation(ray.direction));
         Debug.Log("ROCKET MAN");
@@ -47,7 +47,7 @@ public class WeaponRocketLauncher : WeaponBase
         }
 
         CurrentReloadCoroutine = StartCoroutine(ReloadProcess());
-        AudioManager.instance.PlaySingleTime(FMODEvents.instance.rocketShoot, transform.position);
+        AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.rocketShoot, transform.position);
     }
 
     protected override void HandleHit(RaycastHit hitTarget, int damage)

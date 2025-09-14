@@ -37,7 +37,7 @@ public class Rocket : MonoBehaviour
         if (collider.gameObject.CompareTag("Player"))
             return;
         
-        AudioManager.instance.PlaySingleTime(FMODEvents.instance.rocketExplode, transform.position);
+        AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.rocketExplode, transform.position);
         Explode();
         Destroy(this.gameObject);
     }
