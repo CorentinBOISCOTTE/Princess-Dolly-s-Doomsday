@@ -5,25 +5,23 @@ using UnityEngine;
 
 public class Zone : MonoBehaviour
 {
-    [SerializeField] private List<GameObject> m_spawners = new List<GameObject>();
+    [SerializeField] private List<GameObject> m_spawners = new();
     [SerializeField] private float m_timeBetweenSpawns = 1f;
     
     private bool m_hasFinishedSpawning = false;
-    private bool m_allEnemiesDead = false;
-    private bool m_hasWaveStarted = false;
-    private List<EnemyBase> m_aliveEnemies = new List<EnemyBase>();
-    private Dictionary<GameObject, int> m_enemies = new Dictionary<GameObject, int>();
+    private List<EnemyBase> m_aliveEnemies = new();
+    private Dictionary<GameObject, int> m_enemies = new();
     private int m_count;
     
-    public bool GetHasFinishedSpawning => m_hasFinishedSpawning;
-    public bool GetAllEnemiesDead => m_allEnemiesDead;
+    public bool HasFinishedSpawning => m_hasFinishedSpawning;
+    public bool AreAllEnemiesDead => m_hasFinishedSpawning && m_aliveEnemies.Count == 0;
 
-    private void Update()
+    private void LateUpdate()
     {
-        if (!GameManager.Instance.IsPlaying || !m_hasWaveStarted || !m_allEnemiesDead)
+        if (!GameManager.Instance.IsPlaying)
             return;
 
-        for (int i = m_aliveEnemies.Count - 1; i >= 0; i--)
+        for (int i = m_aliveEnemies.Count - 1; i >= 0; --i)
         {
             EnemyBase e = m_aliveEnemies[i];
         
@@ -35,25 +33,14 @@ public class Zone : MonoBehaviour
                 m_aliveEnemies.RemoveAt(i);
             }
         }
-
-        if (m_aliveEnemies.Count <= 0 && m_hasFinishedSpawning)
-        {
-            m_allEnemiesDead = true;
-            m_hasWaveStarted = false;
-        }
     }
 
     public void SpawnWave(Dictionary<GameObject, int> enemies, int count)
     {
-        //if (!GameManager.Instance.IsPlaying && m_hasWaveStarted || !m_allEnemiesDead)
-        //    return;
-        
         m_enemies = enemies;
         m_count = count;
 
         m_hasFinishedSpawning = false;
-        m_allEnemiesDead = false;
-        m_hasWaveStarted = true;
 
         StartCoroutine(SpawnRoutine());
     }
@@ -67,7 +54,7 @@ public class Zone : MonoBehaviour
             GameObject spawner = m_spawners[Random.Range(0, m_spawners.Count)];
             GameObject enemyObj = Instantiate(prefab, spawner.transform.position, Quaternion.identity);
 
-            EnemyBase enemy = enemyObj.GetComponent<EnemyBase>();
+            enemyObj.TryGetComponent(out EnemyBase enemy);
             if (enemy)
                 m_aliveEnemies.Add(enemy);
 
@@ -80,7 +67,7 @@ public class Zone : MonoBehaviour
     
     private List<GameObject> BuildEnemyList(Dictionary<GameObject, int> pool, int totalCount)
     {
-        List<GameObject> result = new List<GameObject>();
+        List<GameObject> result = new();
         
         int totalWeight = pool.Values.Sum();
         int currentCount = 0;
@@ -98,12 +85,13 @@ public class Zone : MonoBehaviour
         {
             result.Add(pool.Keys.First());
         }
+        
         while (result.Count > totalCount)
         {
             result.RemoveAt(result.Count - 1);
         }
 
-        for (int i = 0; i < result.Count; i++)
+        for (int i = 0; i < result.Count; ++i)
         {
             GameObject temp = result[i];
             int randIndex = Random.Range(i, result.Count);
