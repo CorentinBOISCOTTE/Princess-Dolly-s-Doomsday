@@ -63,7 +63,7 @@ public class GameManager : MonoBehaviour
                 return instance;
             
             Debug.LogError("There is no existing instance of GameManager!");
-            instance = FindObjectOfType<GameManager>();
+            instance = FindFirstObjectByType<GameManager>();
             return instance;
         }
     }

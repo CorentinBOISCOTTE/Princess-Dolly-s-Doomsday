@@ -6,7 +6,7 @@ public class Rocket : MonoBehaviour
     [SerializeField] private float m_speed = 100.0f;
     [SerializeField] private float m_radius = 10.0f;
     [SerializeField] private float m_lifeTime = 5.0f;
-    [SerializeField] private Rigidbody m_rigidBody = null;
+    [SerializeField] private Rigidbody m_rigidBody;
     [SerializeField] private float m_ejectingForce = 20.0f;
     
     private int m_damage;

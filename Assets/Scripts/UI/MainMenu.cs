@@ -10,11 +10,6 @@ public class MainMenu : GamePanel
     {
         State = UIState.MainMenu; // Update UIState for the UIManager to detect changes
     }
-
-    
-    private void Update()
-    {
-    }
     #endregion
 
     
@@ -46,7 +41,6 @@ public class MainMenu : GamePanel
         
         SceneManager.LoadSceneAsync(2);
         GameManager.Instance.IsPlaying = true;
-        Debug.Log("Click");
         
         UIManager.Instance.SwitchPanel(UIState.HUD);
     }

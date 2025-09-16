@@ -1,5 +1,4 @@
 using System.Collections;
-using FMOD.Studio;
 using UnityEngine;
 
 
@@ -26,30 +25,10 @@ public class WeaponShotgun : WeaponBase
         m_lastShootTime = Time.time;
         
         Ray ray = Cam.ScreenPointToRay(Input.mousePosition);
-        Vector3 startPoint = ray.origin;
-        Vector3 endPoint = startPoint + ray.direction * maxWeaponRange;
-        
         if (Physics.Raycast(ray, out RaycastHit hit, maxWeaponRange, m_hitLayers))
-        {
-            endPoint = hit.point;
             HandleHit(hit, defaultDamage);
-        }
         
         AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.shotgunShoot, transform.position);
-        
-        GameObject lineRdr = Instantiate(lineRendererPrefab);
-        LineRenderer line = lineRdr.GetComponent<LineRenderer>();
-
-        if (lineRdr)
-        {
-            line.positionCount = 2;
-            line.SetPosition(0, startPoint);
-            line.SetPosition(1, endPoint);
-            line.startWidth = 0.1f;
-            line.endWidth = 0.1f;
-        }
-        
-        Destroy(lineRdr, 0.2f);
         
         --CurrentAmmoCountInMagazine;
         CanShoot = true;
@@ -76,7 +55,7 @@ public class WeaponShotgun : WeaponBase
         AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.shotgunReload, transform.position);
     }
 
-    private IEnumerator ReloadProcess()
+    private new IEnumerator ReloadProcess()
     {
         IsReloading = true;
         CanReload = false;

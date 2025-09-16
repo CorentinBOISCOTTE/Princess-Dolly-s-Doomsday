@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class PlayerCharacter : MonoBehaviour
 {
+    private static readonly int Weapon = Animator.StringToHash("Weapon");
     [SerializeField] private int m_maxLife = 100;
     [SerializeField] private List<WeaponBase> m_availableWeapons = new(4);
     [SerializeField] private WeaponBase EquippedWeapon;
@@ -11,37 +12,44 @@ public class PlayerCharacter : MonoBehaviour
     [SerializeField] private int m_meleeDamage = 10;
     [SerializeField] private PlayerController m_playerController;
 
-    private int m_life = 0;
-    
-    private GameManager mGameManager;
+    private GameManager m_gameManager;
 
-    private GameManager m_gameManager
+    private GameManager GameMngr
     {
         get
         {
-            if (!mGameManager)
-                mGameManager = GameManager.Instance;
-            return mGameManager;
+            if (!m_gameManager)
+                m_gameManager = GameManager.Instance;
+            
+            return m_gameManager;
         }
     }
 
     public WeaponBase GetEquippedWeapon => EquippedWeapon;
     
-    public int CurrentHealth
-    {
-        get => m_life;
-    }
+    public int CurrentHealth { get; private set; }
 
+
+    private void Awake()
+    {
+        HUD hud = FindFirstObjectByType<HUD>();
+        if (hud)
+            hud.SetPlayer(this);
+    }
+    
+    
     private void Start()
     {
-        m_life = m_maxLife;
+        CurrentHealth = m_maxLife;
     }
+    
+    
     public void TakeDamage(int damage)
     {
-        m_life -= damage;
+        CurrentHealth -= Mathf.Min(damage, 0);
         AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.playerHit, transform.position);
 
-        if (m_life <= 0)
+        if (CurrentHealth <= 0)
             Die();
     }
 
@@ -54,26 +62,26 @@ public class PlayerCharacter : MonoBehaviour
     {
         StartCoroutine(MeleeRoutine());
         AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.meleeSlash, transform.position);
-        HashSet<GameObject> processed = new HashSet<GameObject>();
+        HashSet<GameObject> processed = new();
         Bounds bounds = m_meleeDetectionBox.bounds;
         Vector3 center = bounds.center;
         Vector3 halfExtents = bounds.extents;
 
         Collider[] colliders = Physics.OverlapBox(center, halfExtents);
 
-        foreach (Collider collider in colliders)
+        foreach (Collider cldr in colliders)
         {
-            GameObject root = collider.transform.root.gameObject;
+            GameObject root = cldr.transform.root.gameObject;
 
             if (!processed.Add(root))
                 return;
+
+            if (!root.CompareTag("Enemy"))
+                continue;
             
-            else if (root.CompareTag("Enemy"))
-            {
-                root.GetComponent<EnemyBase>().ReceiveDamages(m_meleeDamage);
-                AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.meleeHit, transform.position);
-                Debug.Log("Found object: " + root.name);
-            }
+            root.GetComponent<EnemyBase>().ReceiveDamages(m_meleeDamage);
+            AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.meleeHit, transform.position);
+            Debug.Log("Found object: " + root.name);
         }
     }
 
@@ -81,11 +89,11 @@ public class PlayerCharacter : MonoBehaviour
     {
         WeaponBase equippedWeapon = EquippedWeapon;
         EquippedWeapon = null;
-        m_playerController.GetAnimator.SetInteger("Weapon", 4);
+        m_playerController.GetAnimator.SetInteger(Weapon, 4);
         yield return new WaitForSeconds(0.517f);
         if (!equippedWeapon)
         {
-            m_playerController.GetAnimator.SetInteger("Weapon", 5);
+            m_playerController.GetAnimator.SetInteger(Weapon, 5);
         }
         else
         {
@@ -134,25 +142,27 @@ public class PlayerCharacter : MonoBehaviour
         }
     }
     
+    
     public void AddHealth(int life)
     {
-        m_life += life;
-        if (m_life >= m_maxLife)
-            m_life = m_maxLife;
+        CurrentHealth += life;
+        if (CurrentHealth >= m_maxLife)
+            CurrentHealth = m_maxLife;
     }
     
-    public void AddAmmunitions(int pourcentageAmmuntion)
+    
+    public void AddAmmunitions(int ammoPercent)
     {
         if (!GetEquippedWeapon)
             return;
-        GetEquippedWeapon.SetCurrentTotalAmmoCount((GetEquippedWeapon.TotalAmmoCount * pourcentageAmmuntion) / 100);
+        
+        GetEquippedWeapon.SetCurrentTotalAmmoCount(GetEquippedWeapon.TotalAmmoCount * ammoPercent / 100);
     }
-
-    // ReSharper disable Unity.PerformanceAnalysis
+    
+    
     private void Die()
     {
-        Debug.Log("Player Dead");
-        m_gameManager.HandlePlayerDeath();
+        GameMngr.HandlePlayerDeath();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         gameObject.SetActive(false);

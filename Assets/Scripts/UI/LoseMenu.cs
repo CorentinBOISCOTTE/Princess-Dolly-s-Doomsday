@@ -11,10 +11,6 @@ public class LoseMenu : GamePanel
     {
         State = UIState.Lose; // Update UIState for the UIManager to detect changes
     }
-
-    private void Update()
-    {
-    }
     #endregion
 
     #region Custom Methods
@@ -26,13 +22,11 @@ public class LoseMenu : GamePanel
         UIManager.Instance.background.SetActive(false);
 
         EventSystem.current.SetSelectedGameObject(firstButton);
-        //Camera.main.GetComponent<Volume>().enabled = true;
     }
 
     public override void Disable()
     {
         gameObject.SetActive(false);
-        //Camera.main.GetComponent<Volume>().enabled = false;
     }
 
     public void RetryButton()

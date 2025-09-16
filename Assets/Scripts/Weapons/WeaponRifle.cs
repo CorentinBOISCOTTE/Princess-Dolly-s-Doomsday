@@ -3,22 +3,16 @@ using UnityEngine;
 
 public class WeaponRifle : WeaponBase
 {
-    public WeaponRifle() { }
-    
     [Header("Sound Settings")] private EventInstance m_shootingInstance;
-    
     private PlayerController m_playerController;
-
-    protected WeaponRifle(WeaponRifle other) : base(other)
-    {
-        
-    }
+    
 
     private void Start()
     {
-        m_playerController = FindObjectOfType<PlayerController>();
+        m_playerController = FindFirstObjectByType<PlayerController>();
         m_shootingInstance = AudioManager.Instance.CreateEventInstance(FMODEvents.Instance.riffleShoot);
     }
+    
     
     private void Update()
     {
@@ -30,6 +24,7 @@ public class WeaponRifle : WeaponBase
         
         UpdateSound();
     }
+    
     
     public override void Shoot()
     {
@@ -52,8 +47,7 @@ public class WeaponRifle : WeaponBase
         m_lastShootTime = Time.time;
         
         Ray ray = Cam.ScreenPointToRay(Input.mousePosition);
-        Vector3 startPoint = ray.origin;
-        
+
         if (Physics.Raycast(ray, out RaycastHit hit, maxWeaponRange, m_hitLayers))
             HandleHit(hit, defaultDamage);
         
@@ -87,8 +81,7 @@ public class WeaponRifle : WeaponBase
     {
         if (m_playerController.IsShooting)
         {
-            PLAYBACK_STATE playbackState;
-            m_shootingInstance.getPlaybackState(out playbackState);
+            m_shootingInstance.getPlaybackState(out PLAYBACK_STATE playbackState);
 
             if (playbackState.Equals(PLAYBACK_STATE.STOPPED)) m_shootingInstance.start();
         }
