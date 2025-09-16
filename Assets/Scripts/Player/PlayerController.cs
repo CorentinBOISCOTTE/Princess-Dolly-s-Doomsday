@@ -405,15 +405,15 @@ public class PlayerController : MonoBehaviour
         {
             case WeaponRifle:
                 m_animator.SetInteger(m_weaponParameter, 0);
-                return;
+                break;
             
             case WeaponShotgun:
                 m_animator.SetInteger(m_weaponParameter, 1);
-                return;
+                break;
             
             case WeaponMachinegun:
                 m_animator.SetInteger(m_weaponParameter, 2);
-                return;
+                break;
             
             case WeaponRocketLauncher:
                 m_animator.SetInteger(m_weaponParameter, 3);
