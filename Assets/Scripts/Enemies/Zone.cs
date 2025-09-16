@@ -14,8 +14,9 @@ public class Zone : MonoBehaviour
     private List<EnemyBase> m_aliveEnemies = new();
     private Dictionary<GameObject, int> m_enemies = new();
     private int m_count;
+    private bool m_isSpawning = false;
     
-    public bool HasFinishedSpawning { get; private set; } = false;
+    public bool HasFinishedSpawning { get; private set; }
     public bool AreAllEnemiesDead => HasFinishedSpawning && m_aliveEnemies.Count == 0;
 
 
@@ -57,6 +58,11 @@ public class Zone : MonoBehaviour
 
     public void SpawnWave(Dictionary<GameObject, int> enemies, int count)
     {
+        if (m_isSpawning)
+            return;
+        
+        m_isSpawning = true;
+        
         m_enemies = enemies;
         m_count = count;
 
@@ -81,8 +87,8 @@ public class Zone : MonoBehaviour
 
             yield return new WaitForSeconds(m_timeBetweenSpawns);
         }
-
         HasFinishedSpawning = true;
+        m_isSpawning = false;
     }
     
     

@@ -10,11 +10,12 @@ public class AiManager : MonoBehaviour
     [SerializeField] private ZoneGroup zoneGroup;
     [SerializeField] private PlayerController player;
 
-    private int m_currentWave = 0;
-    private bool m_canLaunchNewWave = true;
     private readonly List<Zone> m_activeSpawnZones = new();
-    private int m_finishedZones = 0;
     private Zone m_currentPlayerZone;
+    private bool m_canLaunchNewWave = true;
+    private bool m_isSpawning = false;
+    private int m_currentWave;
+    private int m_finishedZones;
 
     private void Start()
     {
@@ -58,6 +59,11 @@ public class AiManager : MonoBehaviour
 
     private void LaunchWave()
     {
+        if (m_isSpawning)
+            return;
+        
+        m_isSpawning = true;
+        
         ++m_currentWave;
         WaveConfiguration.WaveIntensity intensity = GetCurrentIntensity();
         Dictionary<GameObject, int> pool = GetCurrentEnemyPool(intensity);
@@ -136,6 +142,7 @@ public class AiManager : MonoBehaviour
     {
         yield return new WaitForSeconds(waveConfig.timeBetweenWaves);
         m_canLaunchNewWave = true;
+        m_isSpawning = false;
     }
 
     
