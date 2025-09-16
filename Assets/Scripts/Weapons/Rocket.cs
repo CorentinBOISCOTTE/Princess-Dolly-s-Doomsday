@@ -3,68 +3,69 @@ using UnityEngine;
 
 public class Rocket : MonoBehaviour
 {
-    [SerializeField] private float m_speed;
-    [SerializeField] private float m_radius;
-    [SerializeField] private float m_lifeTime;
-    [SerializeField] private Rigidbody m_rigidBody;
-    [SerializeField] private float m_ejectingForce;
+    [SerializeField] private float m_speed = 100.0f;
+    [SerializeField] private float m_radius = 10.0f;
+    [SerializeField] private float m_lifeTime = 5.0f;
+    [SerializeField] private Rigidbody m_rigidBody = null;
+    [SerializeField] private float m_ejectingForce = 20.0f;
     
     private int m_damage;
 
     private float m_timeAlive = 0f;
     
-    // Start is called before the first frame update
-    void Start()
+    
+    private void Update()
     {
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        m_rigidBody.MovePosition((transform.forward * m_speed * Time.deltaTime) + transform.position);
-        
         m_timeAlive += Time.deltaTime;
+
+        if (!(m_timeAlive >= m_lifeTime))
+            return;
         
-        if (m_timeAlive >= m_lifeTime)
-        {
-            Explode();
-            Destroy(this.gameObject);
-        }
+        Explode();
+        Destroy(gameObject);
     }
 
-    private void OnTriggerEnter(Collider collider)
+
+    private void FixedUpdate()
     {
-        if (collider.gameObject.CompareTag("Player"))
+        m_rigidBody.MovePosition(transform.forward * (m_speed * Time.fixedDeltaTime) + transform.position);
+    }
+
+
+    private void OnTriggerEnter(Collider playerCollider)
+    {
+        if (playerCollider.gameObject.CompareTag("Player"))
             return;
         
         AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.rocketExplode, transform.position);
         Explode();
-        Destroy(this.gameObject);
+        Destroy(gameObject);
     }
 
     private void Explode()
     {
         Collider[] colliders = Physics.OverlapSphere(transform.position, m_radius);
-        HashSet<GameObject> processed = new HashSet<GameObject>();
+        HashSet<GameObject> processed = new();
 
-        foreach (Collider collider in colliders)
+        foreach (Collider objCollider in colliders)
         {
-            GameObject root = collider.transform.root.gameObject;
+            GameObject root = objCollider.transform.root.gameObject;
 
             if (!processed.Add(root))
                 return;
             
             if (root.CompareTag("Player"))
             {
-                PlayerController playerController = root.GetComponent<PlayerController>();
+                root.TryGetComponent(out PlayerController playerController);
                 Vector3 direction = (playerController.gameObject.transform.position - transform.position).normalized;
-                Vector3 force = new Vector3(direction.x * m_ejectingForce * 0.25f, direction.y * m_ejectingForce, direction.z * m_ejectingForce * 0.25f);
+                Vector3 force = new(direction.x * m_ejectingForce * 0.25f, direction.y * m_ejectingForce, direction.z * m_ejectingForce * 0.25f);
                 playerController.AddVelocity(force);
                 Debug.Log(force);
             }
             else if (root.CompareTag("Enemy"))
             {
-                root.GetComponent<EnemyBase>().ReceiveDamages(m_damage);
+                root.TryGetComponent(out EnemyBase enemyBase);
+                enemyBase.ReceiveDamages(m_damage);
             }
         }
     }

@@ -85,7 +85,7 @@ public class WeaponRifle : WeaponBase
     
     private void UpdateSound()
     {
-        if (m_playerController.GetIsShooting)
+        if (m_playerController.IsShooting)
         {
             PLAYBACK_STATE playbackState;
             m_shootingInstance.getPlaybackState(out playbackState);

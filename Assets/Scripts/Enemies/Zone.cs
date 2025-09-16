@@ -1,20 +1,30 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class Zone : MonoBehaviour
 {
+    [SerializeField] private AiManager m_aiManager;
     [SerializeField] private List<GameObject> m_spawners = new();
     [SerializeField] private float m_timeBetweenSpawns = 1f;
-    
-    private bool m_hasFinishedSpawning = false;
+
     private List<EnemyBase> m_aliveEnemies = new();
     private Dictionary<GameObject, int> m_enemies = new();
     private int m_count;
     
-    public bool HasFinishedSpawning => m_hasFinishedSpawning;
-    public bool AreAllEnemiesDead => m_hasFinishedSpawning && m_aliveEnemies.Count == 0;
+    public bool HasFinishedSpawning { get; private set; } = false;
+    public bool AreAllEnemiesDead => HasFinishedSpawning && m_aliveEnemies.Count == 0;
+
+
+    private void Awake()
+    {
+        if (!m_aiManager)
+            m_aiManager = FindFirstObjectByType<AiManager>();
+    }
+
 
     private void LateUpdate()
     {
@@ -24,26 +34,37 @@ public class Zone : MonoBehaviour
         for (int i = m_aliveEnemies.Count - 1; i >= 0; --i)
         {
             EnemyBase e = m_aliveEnemies[i];
-        
-            if (!e || e.GetState() == EnemyBase.State.Dead)
-            {
-                if (e) 
-                    Destroy(e.gameObject);
 
-                m_aliveEnemies.RemoveAt(i);
-            }
+            if (e && e.GetState() != EnemyBase.State.Dead)
+                continue;
+            
+            if (e) 
+                Destroy(e.gameObject);
+
+            m_aliveEnemies.RemoveAt(i);
         }
     }
+
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!other.CompareTag("Player"))
+            return;
+        
+        m_aiManager?.SetCurrentZone(this);
+    }
+    
 
     public void SpawnWave(Dictionary<GameObject, int> enemies, int count)
     {
         m_enemies = enemies;
         m_count = count;
 
-        m_hasFinishedSpawning = false;
+        HasFinishedSpawning = false;
 
         StartCoroutine(SpawnRoutine());
     }
+    
     
     private IEnumerator SpawnRoutine()
     {
@@ -61,36 +82,36 @@ public class Zone : MonoBehaviour
             yield return new WaitForSeconds(m_timeBetweenSpawns);
         }
 
-        m_hasFinishedSpawning = true;
+        HasFinishedSpawning = true;
     }
     
     
     private List<GameObject> BuildEnemyList(Dictionary<GameObject, int> pool, int totalCount)
     {
         List<GameObject> result = new();
-        
         int totalWeight = pool.Values.Sum();
-        int currentCount = 0;
 
         foreach (KeyValuePair<GameObject, int> kvp in pool)
         {
             int amount = Mathf.RoundToInt((kvp.Value / (float)totalWeight) * totalCount);
-            currentCount += amount;
 
-            for (int i = 0; i < amount; i++)
+            for (int i = 0; i < amount; ++i)
                 result.Add(kvp.Key);
         }
 
+        
         while (result.Count < totalCount)
         {
             result.Add(pool.Keys.First());
         }
+        
         
         while (result.Count > totalCount)
         {
             result.RemoveAt(result.Count - 1);
         }
 
+        
         for (int i = 0; i < result.Count; ++i)
         {
             GameObject temp = result[i];

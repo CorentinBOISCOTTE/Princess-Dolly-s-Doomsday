@@ -127,7 +127,7 @@ public class PlayerCharacter : MonoBehaviour
             return;
         }
         
-        if (!m_playerController.GetIsShooting && !EquippedWeapon.GetIsReloading)
+        if (!m_playerController.IsShooting && !EquippedWeapon.GetIsReloading)
         {
             EquippedWeapon = weaponChildComponent;
             m_playerController.EquipWeaponAnimation();

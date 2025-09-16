@@ -2,7 +2,6 @@ using System.Collections;
 using FMOD.Studio;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using STOP_MODE = FMOD.Studio.STOP_MODE;
 
 public class PlayerController : MonoBehaviour
 {
@@ -47,7 +46,7 @@ public class PlayerController : MonoBehaviour
     private float m_yRotation;
 	private bool m_isShooting = false;
 
-    public bool GetIsShooting => m_isShooting;
+    public bool IsShooting => m_isShooting;
     
     public Animator GetAnimator => m_animator;
     
@@ -82,7 +81,6 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        Debug.Log(m_animator.GetInteger("Weapon").ToString());
         if (m_gameManager.State == Gamestate.Menus)
             return;
 
@@ -110,11 +108,12 @@ public class PlayerController : MonoBehaviour
         float height = m_controller.height;
         Vector3 origin = transform.position - new Vector3(0f, height * 0.5f - radius, 0f);
         Vector3 direction = Vector3.down;
-        float distance = 0.1f;
+        const float distance = 0.1f;
 
         m_groundedPlayer = Physics.SphereCast(origin, radius, direction, out RaycastHit hit, distance);
         if (m_groundedPlayer && !m_previousGroundedState)
             AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.playerLand, transform.position);
+        
         m_previousGroundedState = m_groundedPlayer;
     }
 
@@ -125,18 +124,14 @@ public class PlayerController : MonoBehaviour
             m_playerVelocity.y = -1f;
             return;
         }
-
-        // Apply gravity
         m_playerVelocity.y += m_gravityValue * gravityScale * Time.fixedDeltaTime;
     }
 
-    // ReSharper disable Unity.PerformanceAnalysis
     private void Jump()
     {
         if (!m_canJump)
             return;
 
-        // Jump
         m_playerVelocity.y = Mathf.Sqrt(m_jumpForce * -2.0f * m_gravityValue);
         AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.playerJump, transform.position);
         m_canJump = false;
@@ -144,20 +139,18 @@ public class PlayerController : MonoBehaviour
 
     private void ApplyDrag()
     {
-        float drag = 5f;
+        const float drag = 5f;
         m_playerVelocity.x /= 1 + drag * Time.fixedDeltaTime;
         m_playerVelocity.z /= 1 + drag * Time.fixedDeltaTime;
     }
 
     private void Move()
     {
-        // Read input
         Vector2 input = m_moveInput.normalized;
         Vector3 move = transform.right * input.x + transform.forward * input.y;
         move.y = 0f;
         move = Vector3.ClampMagnitude(move, 1f);
 
-        // Combine horizontal and vertical movement
         Vector3 finalMove = move * m_movementSpeed + m_playerVelocity;
         m_controller.Move(finalMove * Time.deltaTime);
     }
@@ -171,7 +164,6 @@ public class PlayerController : MonoBehaviour
     public void AddVelocity(Vector3 velocity)
     {
         m_playerVelocity += velocity;
-        Debug.Log("Added velocity: " + velocity);
     }
 
     private void OnEnable()
@@ -359,7 +351,6 @@ public class PlayerController : MonoBehaviour
         
         m_player.SwitchWeapon(1);
         EquipWeaponAnimation();
-        Debug.Log("Weapon1");
     }
 
     private void OnWeapon2(InputAction.CallbackContext context)
@@ -372,7 +363,6 @@ public class PlayerController : MonoBehaviour
         
         m_player.SwitchWeapon(2);
         EquipWeaponAnimation();
-        Debug.Log("Weapon2");
     }
 
     private void OnWeapon3(InputAction.CallbackContext context)
@@ -385,7 +375,6 @@ public class PlayerController : MonoBehaviour
 
         m_player.SwitchWeapon(3);
         EquipWeaponAnimation();
-        Debug.Log("Weapon3");
     }
 
     private void OnWeapon4(InputAction.CallbackContext context)
@@ -398,7 +387,6 @@ public class PlayerController : MonoBehaviour
         
         m_player.SwitchWeapon(4);
         EquipWeaponAnimation();
-        Debug.Log("Weapon4");
     }
 
     private void OnThrowable(InputAction.CallbackContext context)
@@ -413,25 +401,24 @@ public class PlayerController : MonoBehaviour
         if (!weapon)
             return;
 
-        if (weapon is WeaponRifle)
+        switch (weapon)
         {
-            m_animator.SetInteger(m_weaponParameter, 0);
-            return;
+            case WeaponRifle:
+                m_animator.SetInteger(m_weaponParameter, 0);
+                return;
+            
+            case WeaponShotgun:
+                m_animator.SetInteger(m_weaponParameter, 1);
+                return;
+            
+            case WeaponMachinegun:
+                m_animator.SetInteger(m_weaponParameter, 2);
+                return;
+            
+            case WeaponRocketLauncher:
+                m_animator.SetInteger(m_weaponParameter, 3);
+                break;
         }
-
-        if (weapon is WeaponShotgun)
-        {
-            m_animator.SetInteger(m_weaponParameter, 1);
-            return;
-        }
-
-        if (weapon is WeaponMachinegun)
-        {
-            m_animator.SetInteger(m_weaponParameter, 2);
-            return;
-        }
-
-        if (weapon is WeaponRocketLauncher) m_animator.SetInteger(m_weaponParameter, 3);
     }
 
 
@@ -439,14 +426,12 @@ public class PlayerController : MonoBehaviour
     {
         if (m_controller.velocity.magnitude >= 0.1f && m_groundedPlayer)
         {
-            PLAYBACK_STATE playbackState;
-            m_playerFootstepsInstance.getPlaybackState(out playbackState);
+            m_playerFootstepsInstance.getPlaybackState(out PLAYBACK_STATE playbackState);
 
-            if (playbackState.Equals(PLAYBACK_STATE.STOPPED)) m_playerFootstepsInstance.start();
+            if (playbackState.Equals(PLAYBACK_STATE.STOPPED))
+                m_playerFootstepsInstance.start();
         }
         else
-        {
             m_playerFootstepsInstance.stop(STOP_MODE.ALLOWFADEOUT);
-        }
     }
 }

@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85676db1153090c4bb3a7ab6d9ee5af5, type: 3}
+  m_Name: WaveConfiguration
+  m_EditorClassIdentifier: Assembly-CSharp::WaveConfiguration
+  waveIntensityOrder: 000000000000000001000000000000000000000002000000000000000000000001000000
+  enemyPoolsBeforeThirdLevel:
+  - name: Easy
+    enemies:
+    - prefab: {fileID: 1499786037362994917, guid: 45fafdc6fd57b9b4099607a873aa08fe,
+        type: 3}
+      weight: 60
+    - prefab: {fileID: 1321891462982881990, guid: d8344f62044be3141bff643bf1f5a09b,
+        type: 3}
+      weight: 10
+    - prefab: {fileID: 8570283899928681191, guid: fee0593428cc7ea4b9b5d36ef3be24f9,
+        type: 3}
+      weight: 30
+  - name: Medium
+    enemies:
+    - prefab: {fileID: 8570283899928681191, guid: fee0593428cc7ea4b9b5d36ef3be24f9,
+        type: 3}
+      weight: 20
+    - prefab: {fileID: 7719670921573659960, guid: 6e5beaf01b60a654480c166bdba976ae,
+        type: 3}
+      weight: 10
+    - prefab: {fileID: 1499786037362994917, guid: 45fafdc6fd57b9b4099607a873aa08fe,
+        type: 3}
+      weight: 50
+    - prefab: {fileID: 1321891462982881990, guid: d8344f62044be3141bff643bf1f5a09b,
+        type: 3}
+      weight: 20
+  - name: Hard
+    enemies:
+    - prefab: {fileID: 8570283899928681191, guid: fee0593428cc7ea4b9b5d36ef3be24f9,
+        type: 3}
+      weight: 25
+    - prefab: {fileID: 7719670921573659960, guid: 6e5beaf01b60a654480c166bdba976ae,
+        type: 3}
+      weight: 15
+    - prefab: {fileID: 1321891462982881990, guid: d8344f62044be3141bff643bf1f5a09b,
+        type: 3}
+      weight: 20
+    - prefab: {fileID: 1499786037362994917, guid: 45fafdc6fd57b9b4099607a873aa08fe,
+        type: 3}
+      weight: 20
+    - prefab: {fileID: 8911293321599289055, guid: bc5caba606cf4c546b0f36ee627f0ddd,
+        type: 3}
+      weight: 20
+  enemyPoolsAfterThirdLevel:
+  - name: Easy
+    enemies:
+    - prefab: {fileID: 1499786037362994917, guid: 45fafdc6fd57b9b4099607a873aa08fe,
+        type: 3}
+      weight: 60
+    - prefab: {fileID: 1321891462982881990, guid: d8344f62044be3141bff643bf1f5a09b,
+        type: 3}
+      weight: 10
+    - prefab: {fileID: 8570283899928681191, guid: fee0593428cc7ea4b9b5d36ef3be24f9,
+        type: 3}
+      weight: 30
+  - name: Medium
+    enemies:
+    - prefab: {fileID: 8570283899928681191, guid: fee0593428cc7ea4b9b5d36ef3be24f9,
+        type: 3}
+      weight: 20
+    - prefab: {fileID: 7719670921573659960, guid: 6e5beaf01b60a654480c166bdba976ae,
+        type: 3}
+      weight: 10
+    - prefab: {fileID: 1499786037362994917, guid: 45fafdc6fd57b9b4099607a873aa08fe,
+        type: 3}
+      weight: 50
+    - prefab: {fileID: 1321891462982881990, guid: d8344f62044be3141bff643bf1f5a09b,
+        type: 3}
+      weight: 20
+  - name: Hard
+    enemies:
+    - prefab: {fileID: 8570283899928681191, guid: fee0593428cc7ea4b9b5d36ef3be24f9,
+        type: 3}
+      weight: 25
+    - prefab: {fileID: 7719670921573659960, guid: 6e5beaf01b60a654480c166bdba976ae,
+        type: 3}
+      weight: 15
+    - prefab: {fileID: 1321891462982881990, guid: d8344f62044be3141bff643bf1f5a09b,
+        type: 3}
+      weight: 20
+    - prefab: {fileID: 1499786037362994917, guid: 45fafdc6fd57b9b4099607a873aa08fe,
+        type: 3}
+      weight: 20
+    - prefab: {fileID: 8911293321599289055, guid: bc5caba606cf4c546b0f36ee627f0ddd,
+        type: 3}
+      weight: 20
+  secondLevel: 15
+  thirdLevel: 30
+  enemiesPerZone: 10
+  timeBetweenWaves: 2.5

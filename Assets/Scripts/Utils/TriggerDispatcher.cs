@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class TriggerDispatcher : MonoBehaviour
@@ -9,6 +7,7 @@ public class TriggerDispatcher : MonoBehaviour
     public event TriggerDelegate OnStay;
     public event TriggerDelegate OnExit;
 
+    
     private void OnTriggerEnter(Collider other)
     {
         OnEnter?.Invoke(other);

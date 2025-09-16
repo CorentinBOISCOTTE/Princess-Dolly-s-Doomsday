@@ -13,7 +13,7 @@ OcclusionCullingSettings:
 --- !u!104 &2
 RenderSettings:
   m_ObjectHideFlags: 0
-  serializedVersion: 9
+  serializedVersion: 10
   m_Fog: 0
   m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   m_FogMode: 3
@@ -42,8 +42,8 @@ RenderSettings:
 --- !u!157 &3
 LightmapSettings:
   m_ObjectHideFlags: 0
-  serializedVersion: 12
-  m_GIWorkflowMode: 1
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
   m_GISettings:
     serializedVersion: 2
     m_BounceScale: 1
@@ -66,9 +66,6 @@ LightmapSettings:
     m_LightmapParameters: {fileID: 0}
     m_LightmapsBakeMode: 1
     m_TextureCompression: 1
-    m_FinalGather: 0
-    m_FinalGatherFiltering: 1
-    m_FinalGatherRayCount: 256
     m_ReflectionCompression: 2
     m_MixedBakeMode: 2
     m_BakeBackend: 1
@@ -96,7 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 0}
+  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
   m_LightingSettings: {fileID: 0}
 --- !u!196 &4
 NavMeshSettings:
@@ -148,9 +145,8 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 122475987}
   m_Enabled: 1
-  serializedVersion: 10
+  serializedVersion: 11
   m_Type: 1
-  m_Shape: 0
   m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
   m_Intensity: 1
   m_Range: 10
@@ -200,8 +196,12 @@ Light:
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
   m_ShadowRadius: 0
   m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
 --- !u!4 &122475989
 Transform:
   m_ObjectHideFlags: 0
@@ -229,17 +229,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Version: 3
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
-  m_LightLayerMask: 1
-  m_RenderingLayers: 1
   m_CustomShadowLayers: 0
-  m_ShadowLayerMask: 1
-  m_ShadowRenderingLayers: 1
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
   m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &345324976
 GameObject:
   m_ObjectHideFlags: 0
@@ -286,59 +292,59 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: e3276bdd-ee45-427d-9e09-6faeb543a54d
-    m_ActionName: Ingame/Move[/Keyboard/w,/Keyboard/s,/Keyboard/a,/Keyboard/d]
+    m_ActionName: 'Ingame/Move[/Keyboard/w,/Keyboard/s,/Keyboard/a,/Keyboard/d]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: 30bc053f-4590-44d1-a6e1-3b8fb4caf3bf
-    m_ActionName: Ingame/Jump[/Keyboard/space]
+    m_ActionName: 'Ingame/Jump[/Keyboard/space]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: 5b076993-9760-482d-b778-d72b4056f334
-    m_ActionName: Ingame/Pause_UnPause[/Keyboard/escape]
+    m_ActionName: 'Ingame/Pause_UnPause[/Keyboard/escape]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: ca284a9f-8e33-476b-a720-8a865bc37b04
-    m_ActionName: Ingame/Shoot[/Mouse/leftButton]
+    m_ActionName: 'Ingame/Shoot[/Mouse/leftButton]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: f4f03db3-a6ef-4834-bb17-133d8710b4e1
-    m_ActionName: Ingame/Reload[/Keyboard/r]
+    m_ActionName: 'Ingame/Reload[/Keyboard/r]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: e74880a8-65d0-4d45-9e97-f727e4603fc7
-    m_ActionName: Ingame/Melee[/Keyboard/x]
+    m_ActionName: 'Ingame/Melee[/Keyboard/x]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: 7b00fa02-7441-424a-ab14-c2c4a6b8a620
-    m_ActionName: Ingame/RotateX[/Mouse/delta/y]
+    m_ActionName: 'Ingame/RotateX[/Mouse/delta/y]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: ddae8df7-c942-485a-a782-704c92da972d
-    m_ActionName: Ingame/RotateY[/Mouse/delta/x]
+    m_ActionName: 'Ingame/RotateY[/Mouse/delta/x]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: 0e2f9322-e5f8-4ffb-89ff-d577c3f9d410
-    m_ActionName: Ingame/Weapon1[/Keyboard/1]
+    m_ActionName: 'Ingame/Weapon1[/Keyboard/1]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: f503579c-4cd9-447b-acb1-d4b8cd2b7efe
-    m_ActionName: Ingame/Weapon2[/Keyboard/2]
+    m_ActionName: 'Ingame/Weapon2[/Keyboard/2]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: 8a259b88-bbdf-408f-80b2-58b7ff49b080
-    m_ActionName: Ingame/Weapon3[/Keyboard/3]
+    m_ActionName: 'Ingame/Weapon3[/Keyboard/3]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: 06cbb851-aea4-4a47-89b1-af8050028720
-    m_ActionName: Ingame/Weapon4[/Keyboard/4]
+    m_ActionName: 'Ingame/Weapon4[/Keyboard/4]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: fa234421-663c-4a4e-aba3-b4d7a3b34051
-    m_ActionName: Ingame/Throwable[/Keyboard/g]
+    m_ActionName: 'Ingame/Throwable[/Keyboard/g]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: 54aa9a85-0e6e-420e-80ac-a51b78523ce3
-    m_ActionName: UI/Navigate[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]
+    m_ActionName: 'UI/Navigate[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: 0ffa3a85-a58a-44dc-8042-9fca2f837729
@@ -350,31 +356,31 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: 078e618f-a922-4d66-b717-4c4f43af7265
-    m_ActionName: UI/RightClick[/Mouse/rightButton]
+    m_ActionName: 'UI/RightClick[/Mouse/rightButton]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: c73e3bc1-da47-4660-af52-451a5c32d9f1
-    m_ActionName: UI/MiddleClick[/Mouse/middleButton]
+    m_ActionName: 'UI/MiddleClick[/Mouse/middleButton]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: 3a5f8644-bc4b-4196-bb33-1372864645c4
-    m_ActionName: UI/ScrollWheel[/Mouse/scroll]
+    m_ActionName: 'UI/ScrollWheel[/Mouse/scroll]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: f9acbdce-6847-48e9-be00-00acce28b487
-    m_ActionName: UI/Click[/Mouse/leftButton]
+    m_ActionName: 'UI/Click[/Mouse/leftButton]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: c8d11554-b232-4872-aa77-5a49809986f1
-    m_ActionName: UI/Point[/Mouse/position]
+    m_ActionName: 'UI/Point[/Mouse/position]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: 7dc3f2bd-e3f2-4bf4-bcf9-ac66310c7f44
-    m_ActionName: UI/Cancel[/Keyboard/escape]
+    m_ActionName: 'UI/Cancel[/Keyboard/escape]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: 0ca97568-14aa-4351-90e2-11b5dfad5341
-    m_ActionName: UI/Submit[/Keyboard/enter]
+    m_ActionName: 'UI/Submit[/Keyboard/enter]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: UI
@@ -525,7 +531,6 @@ MonoBehaviour:
   m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
   m_RequiresDepthTexture: 0
   m_RequiresColorTexture: 0
-  m_Version: 2
   m_TaaSettings:
     m_Quality: 3
     m_FrameInfluence: 0.1
@@ -533,6 +538,7 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!114 &1394701146
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -555,6 +561,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 110709068324908707, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: m_Name
+      value: Total Ammo Count Value
+      objectReference: {fileID: 0}
     - target: {fileID: 306666379932312118, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
       propertyPath: m_IsActive
@@ -580,6 +591,16 @@ PrefabInstance:
       propertyPath: m_fontSizeBase
       value: 65
       objectReference: {fileID: 0}
+    - target: {fileID: 856887883994564341, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: m_Name
+      value: Ammo & Health Text
+      objectReference: {fileID: 0}
+    - target: {fileID: 856887883994564341, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1296608384348816946, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
       propertyPath: m_SizeDelta.x
@@ -604,6 +625,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0.0008544922
+      objectReference: {fileID: 0}
+    - target: {fileID: 1563612353926499584, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: m_Name
+      value: Health Value
       objectReference: {fileID: 0}
     - target: {fileID: 1670736992142119515, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
@@ -664,6 +690,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Colors.m_HighlightedColor.r
       value: 0.7058824
+      objectReference: {fileID: 0}
+    - target: {fileID: 2748054300014473225, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: m_Name
+      value: Current Ammo Value
       objectReference: {fileID: 0}
     - target: {fileID: 2925076720894450301, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
@@ -824,6 +855,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4906018343181426355, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: m_Name
+      value: Magazine Size Value
       objectReference: {fileID: 0}
     - target: {fileID: 5043598715617236163, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
@@ -1348,12 +1384,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6951740766868245370, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
-      propertyPath: panelList.Array.data[2]
+      propertyPath: 'panelList.Array.data[2]'
       value: 
       objectReference: {fileID: 6742413727765094720}
     - target: {fileID: 6951740766868245370, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
-      propertyPath: panelList.Array.data[3]
+      propertyPath: 'panelList.Array.data[3]'
       value: 
       objectReference: {fileID: 6742413727765094717}
     - target: {fileID: 6973011450211890761, guid: e37e71410b71b0f4fb182316b7116bdb,
@@ -1395,6 +1431,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_PreserveAspect
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7150142785887331346, guid: e37e71410b71b0f4fb182316b7116bdb,
+        type: 3}
+      propertyPath: m_Name
+      value: Player Face Box
       objectReference: {fileID: 0}
     - target: {fileID: 7302320123494868444, guid: e37e71410b71b0f4fb182316b7116bdb,
         type: 3}
@@ -1528,7 +1569,7 @@ Animation:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6742413727765094715}
   m_Enabled: 1
-  serializedVersion: 3
+  serializedVersion: 4
   m_Animation: {fileID: 7400000, guid: fad49cf1f6d76034bbbf5f80b2b46f9d, type: 2}
   m_Animations:
   - {fileID: 7400000, guid: c521114bc7d9db04093e4c9723927250, type: 2}
@@ -1541,6 +1582,7 @@ Animation:
   m_WrapMode: 0
   m_PlayAutomatically: 1
   m_AnimatePhysics: 0
+  m_UpdateMode: 0
   m_CullingType: 0
 --- !u!114 &6742413727765094717 stripped
 MonoBehaviour:
