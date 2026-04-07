@@ -1,0 +1,97 @@
+using System.Collections.Generic;
+using FMOD.Studio;
+using FMODUnity;
+using UnityEngine;
+
+public class AudioManager : MonoBehaviour
+{
+    [Header("Audio Settings")]
+    [Range(0f, 1f)] public float MasterVolume = 0.5f;
+    
+    private Bus m_masterBus;
+    
+    private List<EventInstance> m_eventInstances = new();
+    private List<StudioEventEmitter> m_eventEmitters = new();
+    
+    private EventInstance m_ambientEventInstance;
+    private EventInstance m_musicEventInstance;
+    
+    public static AudioManager Instance { get; private set; }
+
+
+    private void Awake()
+    {
+        if (Instance && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        
+        Instance = this;
+        m_masterBus = RuntimeManager.GetBus("bus:/");
+    }
+
+
+    public void InitAmbient(EventReference ambientEventRef)
+    {
+        m_ambientEventInstance = CreateEventInstance(ambientEventRef);
+        m_ambientEventInstance.start();
+    }
+
+
+    public void InitMusic(EventReference musicEventRef)
+    {
+        m_musicEventInstance = CreateEventInstance(musicEventRef);
+        m_musicEventInstance.start();
+    }
+
+
+    public void SetAmbientParam(string paramName, float paramValue)
+    {
+        m_ambientEventInstance.setParameterByName(paramName, paramValue);
+    }
+
+
+    public void PlaySingleTime(EventReference soundToPlay, Vector3 worldPos)
+    {
+        RuntimeManager.PlayOneShot(soundToPlay, worldPos);
+    }
+
+
+    public EventInstance CreateEventInstance(EventReference eventRef)
+    {
+        EventInstance newInstance = RuntimeManager.CreateInstance(eventRef);
+        m_eventInstances.Add(newInstance);
+        
+        return newInstance;
+    }
+
+
+    public StudioEventEmitter InitEventEmitter(EventReference eventRef, GameObject emitterObj)
+    {
+        StudioEventEmitter emitter = emitterObj.GetComponent<StudioEventEmitter>();
+        emitter.EventReference = eventRef;
+        m_eventEmitters.Add(emitter);
+        
+        return emitter;
+    }
+    
+    
+    public void Cleanup()
+    {
+        foreach (EventInstance eventInstance in m_eventInstances)
+        {
+            eventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            eventInstance.release();
+        }
+        
+        foreach (StudioEventEmitter emitter in m_eventEmitters)
+            emitter.Stop();
+    }
+
+
+    private void OnDestroy()
+    {
+        Cleanup();
+    }
+}

@@ -1,0 +1,49 @@
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+
+public class LoseMenu : GamePanel
+{
+    #region Parameters
+    #endregion
+
+    #region Unity Callbacks
+    private void Awake()
+    {
+        State = UIState.Lose; // Update UIState for the UIManager to detect changes
+    }
+    #endregion
+
+    #region Custom Methods
+    public override void Enable()
+    {
+        GameManager.Instance.State = Gamestate.Menus;
+
+        gameObject.SetActive(true);
+        UIManager.Instance.background.SetActive(false);
+
+        EventSystem.current.SetSelectedGameObject(firstButton);
+    }
+
+    public override void Disable()
+    {
+        gameObject.SetActive(false);
+    }
+
+    public void RetryButton()
+    {
+        UIManager.Instance.SwitchPanel(UIState.HUD);
+
+        GameManager.Instance.State = Gamestate.Playing;
+        AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.uiClick, transform.position);
+
+        SceneManager.LoadSceneAsync(2);
+    }
+
+    public void MainMenuButton()
+    {
+        AudioManager.Instance.PlaySingleTime(FMODEvents.Instance.uiClick, transform.position);
+        UIManager.Instance.SwitchPanel(UIState.MainMenu);
+        GameManager.Instance.State = Gamestate.Menus;
+    }
+    #endregion
+}
